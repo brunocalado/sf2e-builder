@@ -36,7 +36,7 @@ import { actorExtras, extraFeatSlot, extraPicks, extrasAt, increasesAt } from ".
 
 const ATTRIBUTES = ["str", "dex", "con", "int", "wis", "cha"];
 const RANK_NAMES = ["untrained", "trained", "expert", "master", "legendary"];
-const CHIP_LETTERS = { ancestry: "A", class: "C", skill: "S", general: "G", archetype: "FA" };
+const CHIP_LETTERS = { ancestry: "A", class: "C", skill: "S", general: "G", archetype: "FA", mythic: "M" };
 
 const t = (key, data) => (data ? game.i18n.format(`SF2E_BUILDER.${key}`, data) : game.i18n.localize(`SF2E_BUILDER.${key}`));
 
@@ -244,7 +244,9 @@ export function timelineContext(state, current, compact = false) {
       title: compact ? [t(`Levels.State.${status}`, { level }), ...chips.map(chip => chip.label)].join(" · ") : t(`Levels.State.${status}`, { level })
     });
   }
-  return { columns, compact };
+  // The Mythic variant's slots are explained only where there are any: most tables never see them.
+  const mythic = columns.some(column => column.chips.some(chip => chip.letter === CHIP_LETTERS.mythic));
+  return { columns, compact, mythic };
 }
 
 /** The numbers "At this level" compares. */

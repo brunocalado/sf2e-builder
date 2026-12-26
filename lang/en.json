@@ -629,6 +629,7 @@
         "skill": "Skill feat",
         "general": "General feat",
         "archetype": "Archetype feat",
+        "mythic": "Mythic feat",
         "bonus": "Bonus feat",
         "mechanics-ingenuity": "Ingenuity skill feat"
       },
@@ -890,7 +891,8 @@
         "planned": "Planned",
         "needs": "Needs a choice",
         "empty": "Not started",
-        "keys": "A ancestry · C class · S skill · G general · FA archetype · T trained skill · L language · ↑︎ skill increase · B boosts · Sp spells · D\u00a0drone"
+        "keys": "A ancestry · C class · S skill · G general · FA archetype · T trained skill · L language · ↑︎ skill increase · B boosts · Sp spells · D\u00a0drone",
+        "mythic": "M mythic"
       }
     },
     "Prereq": {

@@ -170,7 +170,7 @@ Some feats need something the builder does not do. When your character has one, 
 
 The **Levels 2–20** step has a timeline with every level. You can use it before or after creating the character, and you do not have to plan them all.
 
-Each level is marked as **On the sheet**, **Planned**, **Needs a choice** or **Not started**. The letters under it say what the level asks for: A for an ancestry feat, C for a class feat, S for a skill feat, G for a general feat, T for a trained skill, L for a language, ↑ for a skill increase, B for boosts, Sp for spells and D for the drone. FA is the archetype feat, when your game uses Free Archetype.
+Each level is marked as **On the sheet**, **Planned**, **Needs a choice** or **Not started**. The letters under it say what the level asks for: A for an ancestry feat, C for a class feat, S for a skill feat, G for a general feat, T for a trained skill, L for a language, ↑ for a skill increase, B for boosts, Sp for spells and D for the drone. FA is the archetype feat, when your game uses Free Archetype, and M is the mythic feat, when it uses the Mythic variant.
 
 ![The Levels 2–20 step open on level 3, with the timeline on top and the feats and skill increase that level asks for](images/level-timeline.webp)
 
