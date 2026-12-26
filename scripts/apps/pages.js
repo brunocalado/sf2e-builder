@@ -417,7 +417,10 @@ function panelContext(state, page, options, eyebrow) {
   if (page.kind === "board") context.board = boardContext(state);
   else if (page.kind === "skills") context.skills = skillsContext(state);
   else if (page.kind === "languages") context.languages = languagesContext(state);
-  else if (page.kind === "review") context.review = reviewOf(state, page);
+  else if (page.kind === "review") {
+    context.review = reviewOf(state, page);
+    if (context.review.start) context.intro = t("Page.review.IntroAt", { level: context.review.start });
+  }
   else if (page.kind === "bonus") {
     context.bonus = bonusContext(state, 1, pageList(state).filter(p => p.step === "feats"), !!state.locked);
   }

@@ -184,6 +184,7 @@
         "Name": "Review and create",
         "Title": "Review and create",
         "Intro": "Everything below is what the character will have at level 1. Creating writes it to the character, then applies your planned levels up to the start level chosen in Equipment; until then nothing is final.",
+        "IntroAt": "The character as it will start, at level {level}. Creating writes level 1, then applies your planned levels up to level {level}; until then nothing is final.",
         "Why": "The character is created in one go, with every choice already answered, so the system never stops to ask. If anything fails, nothing is kept."
       },
       "level": {
@@ -829,6 +830,9 @@
       "Class": "Class",
       "Key": "Key attribute",
       "Features": "Comes with:",
+      "FeaturesLevelOne": "Comes with at level 1:",
+      "LevelOne": "level 1",
+      "LaterLevels": "What levels 2–{level} add is in Levels 2–20.",
       "Perception": "Perception",
       "Skills": "Skills",
       "Languages": "Languages:",

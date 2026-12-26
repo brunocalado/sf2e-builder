@@ -5,7 +5,7 @@
   <section class="review-card">
     <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Origin"}}{{#if review.edit.ancestry}}<button type="button" class="review-edit" data-action="step" data-step="ancestry" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Origin")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
     <dl class="review-list">{{#each review.origin}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
-    {{#if review.features}}<p class="review-note">{{localize "SF2E_BUILDER.Review.Features"}} {{review.features}}</p>{{/if}}
+    {{#if review.features}}<p class="review-note">{{#if review.start}}{{localize "SF2E_BUILDER.Review.FeaturesLevelOne"}}{{else}}{{localize "SF2E_BUILDER.Review.Features"}}{{/if}} {{review.features}}</p>{{/if}}
   </section>
   {{/if}}
   {{#if review.attributes}}
@@ -27,7 +27,7 @@
   {{/if}}
   {{#if (ne review.feats null)}}
   <section class="review-card">
-    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Feats"}}{{#if review.edit.feats}}<button type="button" class="review-edit" data-action="step" data-step="feats" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Feats")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Feats"}}{{#if review.start}} · {{localize "SF2E_BUILDER.Review.LevelOne"}}{{/if}}{{#if review.edit.feats}}<button type="button" class="review-edit" data-action="step" data-step="feats" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Feats")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
     <dl class="review-list">{{#each review.feats}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
   </section>
   {{/if}}
@@ -55,8 +55,9 @@
   {{/if}}
   {{#if review.spells}}
   <section class="review-card is-wide">
-    <h2 class="group-label"><span class="trad-dot trad-{{review.spells.tradition}}"></span>{{localize "SF2E_BUILDER.Review.Spells" tradition=review.spells.label}}{{#if review.edit.spells}}<button type="button" class="review-edit" data-action="step" data-step="spells" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Steps.spells")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <h2 class="group-label"><span class="trad-dot trad-{{review.spells.tradition}}"></span>{{localize "SF2E_BUILDER.Review.Spells" tradition=review.spells.label}}{{#if review.start}} · {{localize "SF2E_BUILDER.Review.LevelOne"}}{{/if}}{{#if review.edit.spells}}<button type="button" class="review-edit" data-action="step" data-step="spells" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Steps.spells")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
     <dl class="review-list">{{#each review.spells.rows}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
   </section>
   {{/if}}
 </div>
+{{#if review.start}}<p class="review-note">{{localize "SF2E_BUILDER.Review.LaterLevels" level=review.start}}</p>{{/if}}

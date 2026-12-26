@@ -7,8 +7,10 @@
  */
 
 /**
- * The Review step: the whole level-1 character as the preview prepares it, and what is left
- * before it can be created. Read-only, like the rest of pages.js.
+ * The Review step: the character as the previews prepare it, and what is left before it can be
+ * created. Read-only, like the rest of pages.js. Its numbers and languages are the start level's, as
+ * the panel's are; the feats, the features and the spells are level 1's and say so when the start is
+ * above it, since the Levels step shows the picks of twenty levels better than a card could.
  *
  * The panel beside it already shows HP, AC, Perception, the attributes, the saves, the class DC
  * and the drone's numbers (its own tab), so Review leaves those out. Attacks are the exception:
@@ -19,7 +21,7 @@ import { bonusSlot, slotsAt, slotLabel } from "../build/feat-slots.js";
 import { casterOf, levelOneLists } from "../build/spellcasting.js";
 import { attributeLabel, skillLabel, creditsText } from "../helpers.js";
 import { previewInfo } from "../build/preview.js";
-import { gearBudget } from "../gear/wealth.js";
+import { gearBudget, startLevelOf } from "../gear/wealth.js";
 import { droneArrival } from "../build/drone.js";
 import { droneReview } from "./drone.js";
 
@@ -58,9 +60,12 @@ export function reviewContext(state, stepIds, canOpen, atStart) {
     { label: t("Review.Key"), value: key ? attributeLabel(key) : "" }
   ];
 
+  // A created character's locked steps show what was written at level 1.
+  const start = state.locked ? 1 : startLevelOf(plan);
+  const shown = state.locked ? preview : atStart;
   const rank = value => game.i18n.localize(CONFIG.PF2E.proficiencyLevels[value] ?? "");
   const skills = [
-    ...Object.entries(preview.skills ?? {})
+    ...Object.entries(shown.skills ?? {})
       .filter(([, skill]) => skill.rank > 0)
       .map(([slug, skill]) => ({ label: skill.lore ? skill.label : skillLabel(slug), rank: rank(skill.rank), value: signed(skill.mod) }))
   ].sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
@@ -76,8 +81,9 @@ export function reviewContext(state, stepIds, canOpen, atStart) {
     .map(feat => feat.name);
 
   const languages = [
-    ...preview.system.build.languages.granted.map(granted => granted.slug),
-    ...plan.languages
+    ...shown.system.build.languages.granted.map(granted => granted.slug),
+    ...plan.languages,
+    ...Object.entries(plan.levels ?? {}).filter(([level]) => (level > 1) && (level <= start)).flatMap(([, data]) => data.languages ?? [])
   ].map(slug => game.i18n.localize(CONFIG.PF2E.languages[(slug === "common") ? game.pf2e.settings.campaign.languages.commonLanguage : slug] ?? slug));
 
   // Each section links to the step it was chosen in, where that step still opens.
@@ -91,6 +97,7 @@ export function reviewContext(state, stepIds, canOpen, atStart) {
     reminders,
     name: issues.find(issue => (issue.step === "review") && (issue.kind === "pending"))?.text ?? "",
     edit,
+    start: (start > 1) ? start : null,
     origin,
     skills,
     feats,
