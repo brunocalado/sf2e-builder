@@ -1,0 +1,90 @@
+<div class="feat-panel">
+  <div class="spell-column feat-list drone-column details-list">
+    {{#if drone.readOnlyText}}<p class="companion-same">{{drone.readOnlyText}}</p>{{/if}}
+    {{#if drone.identity}}
+    <div class="companion-name">
+      {{#if drone.identity.img}}<img src="{{drone.identity.img}}" alt="">{{/if}}
+      <input class="sf-input" type="text" name="droneName" maxlength="100" value="{{drone.identity.name}}" placeholder="{{drone.identity.placeholder}}" aria-label="{{localize "SF2E_BUILDER.Drone.Name"}}" {{#if drone.readOnly}}disabled{{/if}}>
+      {{#if drone.identity.canBrowse}}<button type="button" class="sf-btn" data-action="droneImg" {{#if drone.readOnly}}disabled{{/if}}><span>{{localize "SF2E_BUILDER.Companion.Image"}}</span></button>{{/if}}
+    </div>
+    <div class="drone-choices">
+      <span class="drone-chassis">{{drone.identity.chassis}}</span>
+      {{#each drone.identity.choices}}
+      <label class="drone-choice">
+        <span>{{label}}</span>
+        <span class="sf-select">
+          <select name="droneChoice" data-flag="{{flag}}" {{#if ../drone.readOnly}}disabled{{/if}}>
+            {{#if blank}}<option value="" selected disabled>{{localize "SF2E_BUILDER.Drone.Choose"}}</option>{{/if}}
+            {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          <i class="fa-solid fa-chevron-down" inert></i>
+        </span>
+      </label>
+      {{/each}}
+    </div>
+    {{else if drone.same}}
+    <p class="companion-same">{{drone.same}}</p>
+    {{/if}}
+    {{#if drone.from}}<p class="drone-from">{{drone.from}}</p>{{/if}}
+    {{#if drone.advancement}}
+    <div class="feat-row is-granted" data-uuid="{{drone.advancementUuid}}" data-details tabindex="0" aria-disabled="true">
+      <div class="feat-head"><i class="fa-solid fa-lock state-lock" aria-hidden="true"></i><span class="feat-name" data-detail-name>{{drone.advancement}}</span></div>
+    </div>
+    {{/if}}
+    {{#if drone.path}}
+    <div class="spell-head"><span>{{localize "SF2E_BUILDER.Drone.PathTitle"}}</span></div>
+    <ol class="drone-list">
+      {{#each drone.path}}
+      <li class="feat-row{{#if selected}} is-selected{{/if}}{{#if off}} is-unavailable{{/if}}" data-action="dronePath" data-path="{{path}}" data-uuid="{{uuid}}" data-details role="button" tabindex="0" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">
+        <div class="feat-head">
+          <span class="feat-name" data-detail-name>{{name}}</span>
+          {{#if selected}}<span class="choice-flag">{{localize "SF2E_BUILDER.Card.Selected"}}</span>{{/if}}
+        </div>
+        <div class="feat-meta" data-detail>{{meta}}</div>
+      </li>
+      {{/each}}
+    </ol>
+    {{/if}}
+    {{#each drone.sections}}
+    <div class="spell-head">
+      <span>{{label}}</span>
+      <span class="spell-count">{{count}}</span>
+    </div>
+    {{#if picked.length}}
+    <ul class="drone-picked">
+      {{#each picked}}
+      <li class="drone-pick{{#if ../misfit}} is-misfit{{/if}}">
+        <span class="drone-pick-name">{{name}}</span>
+        {{> "modules/sf2e-builder/templates/builder/prereqs.hbs" prerequisites=prerequisites}}
+        {{#if choice}}
+        <span class="sf-select">
+          <select name="dronePickChoice" data-key="{{key}}" data-index="{{index}}" aria-label="{{choice.label}}" {{#if ../../drone.readOnly}}disabled{{/if}}>
+            {{#if choice.blank}}<option value="" selected disabled>{{choice.label}}</option>{{/if}}
+            {{#each choice.options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          <i class="fa-solid fa-chevron-down" inert></i>
+        </span>
+        {{/if}}
+        <button type="button" class="drone-remove" data-action="droneRemove" data-key="{{key}}" data-index="{{index}}" aria-label="{{localize "SF2E_BUILDER.Drone.Remove"}}" {{#if ../../drone.readOnly}}disabled{{/if}}><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+    {{#if rows.length}}
+    <ol class="drone-list">
+      {{#each rows}}
+      <li class="feat-row{{#if selected}} is-selected{{/if}}{{#if off}} is-unavailable{{/if}}" data-action="dronePick" data-kind="{{kind}}" data-slug="{{slug}}" data-uuid="{{uuid}}" data-search="{{search}}" data-details role="button" tabindex="0" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">
+        <div class="feat-head">
+          <span class="feat-name" data-detail-name>{{name}}</span>
+          {{#if selected}}<span class="choice-flag">{{localize "SF2E_BUILDER.Card.Selected"}}</span>{{/if}}
+        </div>
+        {{#if meta}}<div class="feat-meta" data-detail>{{meta}}</div>{{/if}}
+        {{> "modules/sf2e-builder/templates/builder/prereqs.hbs" prerequisites=prerequisites}}
+      </li>
+      {{/each}}
+    </ol>
+    {{/if}}
+    {{/each}}
+  </div>
+  {{> "modules/sf2e-builder/templates/builder/details.hbs" details=page.details}}
+</div>

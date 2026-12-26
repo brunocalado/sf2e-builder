@@ -1,0 +1,159 @@
+{
+  "_id": "Gvg1IMoG7iqMa8B9",
+  "_key": "!items!Gvg1IMoG7iqMa8B9",
+  "name": "Powerful Chassis",
+  "type": "ancestry",
+  "img": "systems/sf2e/icons/default-icons/ancestry.svg",
+  "system": {
+    "slug": "powerful-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Strike",
+        "category": "unarmed",
+        "label": "Hydraulic Fist",
+        "slug": "hydraulic-fist",
+        "traits": [],
+        "damage": {
+          "base": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d8"
+          }
+        },
+        "replaceBasicUnarmed": true
+      },
+      {
+        "key": "Strike",
+        "category": "unarmed",
+        "label": "Serrated Blade",
+        "slug": "serrated-blade",
+        "traits": [],
+        "damage": {
+          "base": {
+            "damageType": "slashing",
+            "dice": 1,
+            "die": "d8"
+          }
+        }
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 3,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.int.mod",
+        "value": -4,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.cha.mod",
+        "value": -1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.intimidation.rank",
+        "value": 1,
+        "priority": 10
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "chassisSize",
+        "prompt": "Select the chassis's size.",
+        "choices": [
+          {
+            "label": "Medium",
+            "value": "med"
+          },
+          {
+            "label": "Large",
+            "value": "lg"
+          }
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "{item|flags.system.rulesSelections.chassisSize}"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.kSBb31PLuu1BmNgj"
+      }
+    ],
+    "description": {
+      "value": "<p>Your companion is built for raw strength and power.</p><p><strong>Size</strong> Medium or Large<br><strong>Unarmed Attacks</strong> hydraulic fist, 1d8 bludgeoning; serrated blade, 1d8 slashing<br><strong>Attribute Modifiers</strong> Str +3, Dex +1, Con +2, Int –4, Wis +2, Cha –1<br><strong>Hit Points</strong> 8<br><strong>Skill</strong> Intimidation<br><strong>Senses</strong> low-light vision<br><strong>Speed</strong> 30 feet</p><p><strong>Support Benefit</strong> Your robot companion mercilessly tears with its blade. Until the start of your next turn, your Strikes that damage creatures within your robot companion's melee reach also deal 1d6 persistent bleed damage. If your robot companion is burly or deft, the persistent bleed damage increases to 2d6.</p><p><strong>Advanced Maneuver</strong> Hydraulic Flipper</p><p><em>The attribute modifiers come from this chassis's rules: the robot companion keeps its own attribute modifiers at 0 (manual mode).</em></p>"
+    },
+    "hp": 8,
+    "size": "med",
+    "speed": 30,
+    "reach": 5,
+    "hands": 2,
+    "vision": "low-light-vision",
+    "traits": {
+      "value": [
+        "minion",
+        "construct",
+        "robot",
+        "tech"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "drone-chassis"
+      ]
+    },
+    "boosts": {},
+    "flaws": {},
+    "items": {},
+    "languages": {
+      "value": [],
+      "custom": ""
+    },
+    "additionalLanguages": {
+      "count": 0,
+      "value": [],
+      "custom": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

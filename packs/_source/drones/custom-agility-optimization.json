@@ -1,0 +1,70 @@
+{
+  "_id": "KtdpwvT9w6M9ieEV",
+  "_key": "!items!KtdpwvT9w6M9ieEV",
+  "name": "Agility Optimization",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "agility-optimization",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.skills.acrobatics.rank",
+        "value": 1,
+        "priority": 45
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.acrobatics.rank",
+        "value": 2,
+        "priority": 46
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "downgrade",
+        "path": "system.skills.acrobatics.rank",
+        "value": 3,
+        "priority": 47
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your robot companion is agile and graceful. Its movement doesn't trigger reactions. Its proficiency rank in Acrobatics increases to expert (or master, if it was already expert).</p><p><em>Superior customization: the robot companion must be specialized (superior). Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "superior"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

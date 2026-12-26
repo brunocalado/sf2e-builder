@@ -1,0 +1,129 @@
+{
+  "_id": "wCFFxU0w0zqk4qBT",
+  "_key": "!items!wCFFxU0w0zqk4qBT",
+  "name": "Superior Robot Companion",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "superior-robot-companion",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.proficiencies.attacks.unarmed.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.proficiencies.attacks.simple.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.proficiencies.attacks.martial.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.fortitude.rank",
+        "value": 3
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.reflex.rank",
+        "value": 3
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.will.rank",
+        "value": 3
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.perception.rank",
+        "value": 3
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.int.mod",
+        "value": 2,
+        "priority": 20
+      },
+      {
+        "key": "DamageDice",
+        "selector": "unarmed-damage",
+        "override": {
+          "diceNumber": 3
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "unarmed-damage",
+        "slug": "superior-companion-burly",
+        "value": 3,
+        "predicate": [
+          "feature:advanced-robot-companion-burly"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "unarmed-damage",
+        "slug": "superior-companion-deft",
+        "value": 2,
+        "predicate": [
+          "feature:advanced-robot-companion-deft"
+        ]
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your advanced robot companion becomes a superior robot companion (a specialized companion). It also gains a specialization, which is a separate item.</p><ul><li>Its proficiency rank for unarmed attacks increases to expert (and so do simple and martial weapons).</li><li>Its proficiency ranks for saving throws and Perception increase to master.</li><li>Increase its Dexterity modifier by 1 and its Intelligence modifier by 2.</li><li>Its unarmed attack damage increases from two dice to three dice, and its additional damage with unarmed attacks increases from 2 to 4 or from 3 to 6.</li><li>It gains one superior customization.</li></ul>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-advancement"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

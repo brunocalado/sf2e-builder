@@ -1,0 +1,62 @@
+{{!-- The cards of Review, also what a created character's locked level-1 steps show (lockedCards in
+     review.js). A card a locked step leaves out is null: on Review an empty list keeps its card. --}}
+<div class="review-grid">
+  {{#if (ne review.origin null)}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Origin"}}{{#if review.edit.ancestry}}<button type="button" class="review-edit" data-action="step" data-step="ancestry" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Origin")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <dl class="review-list">{{#each review.origin}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+    {{#if review.features}}<p class="review-note">{{localize "SF2E_BUILDER.Review.Features"}} {{review.features}}</p>{{/if}}
+  </section>
+  {{/if}}
+  {{#if review.attributes}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Steps.attributes"}}</h2>
+    <table class="review-skills">
+      <tbody>{{#each review.attributes}}<tr><th scope="row">{{label}}</th><td>{{key}}</td><td class="review-mod">{{value}}</td></tr>{{/each}}</tbody>
+    </table>
+  </section>
+  {{/if}}
+  {{#if (ne review.skills null)}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Skills"}}{{#if review.edit.skills}}<button type="button" class="review-edit" data-action="step" data-step="skills" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Skills")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <table class="review-skills">
+      <tbody>{{#each review.skills}}<tr><th scope="row">{{label}}</th><td>{{rank}}</td><td class="review-mod">{{value}}</td></tr>{{/each}}</tbody>
+    </table>
+    {{#if review.languages}}<p class="review-note">{{localize "SF2E_BUILDER.Review.Languages"}} {{review.languages}}</p>{{/if}}
+  </section>
+  {{/if}}
+  {{#if (ne review.feats null)}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Feats"}}{{#if review.edit.feats}}<button type="button" class="review-edit" data-action="step" data-step="feats" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Feats")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <dl class="review-list">{{#each review.feats}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+  </section>
+  {{/if}}
+  {{#if review.gear}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Gear"}}{{#if review.edit.equipment}}<button type="button" class="review-edit" data-action="step" data-step="equipment" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Gear")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <table class="review-skills">
+      <tbody>{{#each review.gear}}<tr><th scope="row">{{label}}</th><td class="review-mod">{{value}}</td></tr>{{/each}}</tbody>
+    </table>
+  </section>
+  {{/if}}
+  {{#if review.attacks.length}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Attacks"}}{{#if review.edit.equipment}}<button type="button" class="review-edit" data-action="step" data-step="equipment" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Attacks")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <table class="review-skills">
+      <tbody>{{#each review.attacks}}<tr><th scope="row">{{label}}</th><td class="review-mod">{{value}}</td></tr>{{/each}}</tbody>
+    </table>
+  </section>
+  {{/if}}
+  {{#if review.drone}}
+  <section class="review-card">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Drone"}}{{#if review.edit.drone}}<button type="button" class="review-edit" data-action="step" data-step="drone" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Review.Drone")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <dl class="review-list">{{#each review.drone}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+  </section>
+  {{/if}}
+  {{#if review.spells}}
+  <section class="review-card is-wide">
+    <h2 class="group-label"><span class="trad-dot trad-{{review.spells.tradition}}"></span>{{localize "SF2E_BUILDER.Review.Spells" tradition=review.spells.label}}{{#if review.edit.spells}}<button type="button" class="review-edit" data-action="step" data-step="spells" aria-label="{{localize "SF2E_BUILDER.Review.EditLabel" section=(localize "SF2E_BUILDER.Steps.spells")}}">{{localize "SF2E_BUILDER.Review.Edit"}}</button>{{/if}}</h2>
+    <dl class="review-list">{{#each review.spells.rows}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}</dl>
+  </section>
+  {{/if}}
+</div>

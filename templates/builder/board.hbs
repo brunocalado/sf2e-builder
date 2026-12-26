@@ -1,0 +1,46 @@
+<div class="board">
+  {{!-- It changes the table, so it reads before it, where no scroll can hide it. --}}
+  {{#if board.hasAncestry}}
+  <label class="sf-check-row board-toggle">
+    <input class="sf-check" type="checkbox" data-action="alternate" {{#if board.alternate}}checked{{/if}}>
+    <span>{{localize "SF2E_BUILDER.Board.Alternate"}}</span>
+  </label>
+  {{/if}}
+  <table class="board-table">
+    <thead>
+      <tr>
+        <td></td>
+        {{#each board.columns}}<th scope="col" title="{{label}}">{{short}}</th>{{/each}}
+        <td></td>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each board.rows}}
+      <tr class="board-row{{#if optional}} is-optional{{/if}}" data-row="{{id}}">
+        <th scope="row">
+          <span class="board-row-label">{{label}}</span>
+          <span class="board-row-source">{{source}}</span>
+          {{#if offer}}<span class="board-row-offer">{{offer}}</span>{{/if}}
+        </th>
+        {{#each cells}}
+        <td>
+          {{#if clickable}}
+          <button type="button" class="board-cell is-{{status}}" data-action="boost" data-row="{{../id}}" data-attribute="{{attribute}}" aria-pressed="{{#if (eq status "selected")}}true{{else}}false{{/if}}" aria-label="{{label}}"{{#if note}} data-tooltip="{{note}}"{{/if}}>{{#if text}}{{text}}{{else}}<span class="board-ring" aria-hidden="true"></span>{{/if}}</button>
+          {{else}}
+          <span class="board-cell is-{{status}}" role="img" aria-label="{{label}}" data-tooltip="{{note}}">{{#if (eq status "granted")}}<i class="fa-solid fa-lock state-lock" aria-hidden="true"></i>{{/if}}{{text}}</span>
+          {{/if}}
+        </td>
+        {{/each}}
+        <td class="board-left">{{#if left}}<span class="board-left-count">{{localize "SF2E_BUILDER.Board.Left" count=left}}</span>{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{localize "SF2E_BUILDER.Board.Total"}}</th>
+        {{#each board.totals}}<td><span class="board-total">{{text}}{{#if half}}<span class="board-half" title="{{localize "SF2E_BUILDER.Board.Half"}}">½</span>{{/if}}</span></td>{{/each}}
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

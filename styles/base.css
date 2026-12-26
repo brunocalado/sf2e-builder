@@ -1,0 +1,14 @@
+/*!
+ * SF2e Character Builder
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+.sf2e-builder {
+  /* This module's own tokens: interface effects. */
+  --fx-sweep: color-mix(in srgb, var(--accent) 22%, transparent); /* the band that crosses a card just picked */
+  --fx-scan: color-mix(in srgb, var(--accent) 85%, transparent); /* the bright segment on the header's line */
+  --fx-dust: rgba(255, 255, 255, 0.05); /* the drifting dots behind the step body: neutral, never violet */
+}

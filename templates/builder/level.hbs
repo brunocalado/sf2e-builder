@@ -1,0 +1,133 @@
+<div class="level-panel">
+  {{#if level.blocked}}
+  <p class="step-empty">{{level.blocked}}</p>
+  {{else}}
+  {{#if level.readOnly}}<p class="level-note">{{level.readOnlyText}}</p>{{/if}}
+  {{#if level.items.length}}
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Levels.Choices"}}</h2>
+  <ul class="level-items">
+    {{#each level.items}}
+    <li>
+      <button type="button" class="level-item is-{{status}}" data-action="goPage" data-page="{{page}}">
+        <span class="level-item-label">{{label}}</span>
+        <span class="level-item-value">{{value}}</span>
+        <i class="fa-solid fa-chevron-right" inert></i>
+      </button>
+      {{#each prereqs}}
+      <div class="feat-prereq is-{{state}}"><span class="prereq-state">{{#if (eq state "met")}}✓{{else if (eq state "unmet")}}✗{{else}}?{{/if}}</span><span>{{text}}</span><span class="prereq-label">{{reason}}</span></div>
+      {{/each}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{> "modules/sf2e-builder/templates/builder/bonus-feats.hbs" bonus=level.bonus}}
+
+  {{#if level.training}}
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Levels.Training"}} <span class="group-count">{{level.training.count}}</span></h2>
+  <div data-section="training">
+    <ul class="skill-list level-skills">
+      {{#each level.training.rows}}
+      <li>
+        <button type="button" class="skill-row{{#if picked}} is-{{status}}{{/if}}" data-action="skill" data-skill="{{slug}}" aria-pressed="{{#if picked}}true{{else}}false{{/if}}" {{#if ../level.readOnly}}disabled{{/if}}>
+          {{#if (eq status "duplicate")}}<i class="fa-solid fa-triangle-exclamation skill-warn" aria-hidden="true"></i>{{else}}<span class="skill-mark" aria-hidden="true"></span>{{/if}}
+          <span class="skill-name">{{label}}</span>
+        </button>
+      </li>
+      {{/each}}
+      {{#each level.training.lores}}
+      <li><div class="skill-row {{#if duplicate}}is-duplicate{{else}}is-selected{{/if}}" data-tooltip="{{name}}">{{#if duplicate}}<i class="fa-solid fa-triangle-exclamation skill-warn" aria-hidden="true"></i>{{else}}<span class="skill-mark" aria-hidden="true"></span>{{/if}}<span class="skill-name">{{name}}</span><span class="skill-source"></span>{{#unless ../level.readOnly}}<button type="button" class="lore-remove" data-action="removeLore" data-index="{{index}}" aria-label="{{localize "SF2E_BUILDER.Skills.RemoveLore" name=name}}"><i class="fa-solid fa-xmark" inert></i></button>{{/unless}}</div></li>
+      {{/each}}
+    </ul>
+    {{#unless level.readOnly}}
+    <div class="lore-add">
+      <input class="sf-input" type="text" maxlength="60" placeholder="{{localize "SF2E_BUILDER.Skills.LorePlaceholder"}}" aria-label="{{localize "SF2E_BUILDER.Skills.LorePlaceholder"}}">
+      <button type="button" class="sf-btn" data-action="addLore"><span>{{localize "SF2E_BUILDER.Skills.AddLore"}}</span></button>
+    </div>
+    {{/unless}}
+  </div>
+  {{/if}}
+
+  {{#if level.languages}}
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Levels.Languages"}} <span class="group-count">{{level.languages.count}}</span></h2>
+  <div data-section="languages">
+    {{#each level.languages.groups}}
+    <h3 class="group-label">{{label}}</h3>
+    <div class="language-grid">
+      {{#each languages}}
+      <button type="button" class="language-chip is-{{status}}" data-action="language" data-language="{{slug}}" aria-pressed="{{#if (eq status "available")}}false{{else}}true{{/if}}" {{#if ../../level.readOnly}}disabled{{/if}}><i class="fa-solid {{#if (eq status "duplicate")}}fa-triangle-exclamation skill-warn{{else}}fa-check state-check{{/if}}" aria-hidden="true"></i>{{label}}</button>
+      {{/each}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if level.increases}}
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Levels.Increase"}} <span class="group-count">{{level.increases.count}} · {{level.increases.cap}}</span></h2>
+  <ul class="skill-list level-skills" data-section="increases">
+    {{#each level.increases.rows}}
+    <li>
+      <button type="button" class="skill-row{{#if picked}} is-selected{{else if blocked}} is-unavailable{{/if}}" data-action="increase" data-skill="{{slug}}" aria-pressed="{{#if picked}}true{{else}}false{{/if}}" {{#if blocked}}disabled title="{{title}}"{{/if}} {{#if ../level.readOnly}}disabled{{/if}}>
+        <span class="skill-mark" aria-hidden="true"></span>
+        <span class="skill-name">{{label}}</span>
+        <span class="skill-source">{{before}}{{#if after}} → {{after}}{{/if}}</span>
+        <span class="skill-mod">{{#if blocked}}{{title}}{{/if}}</span>
+      </button>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#each level.extraIncreases as |group|}}
+  <h2 class="group-label">{{group.title}} <span class="group-count">{{group.count}} · {{group.cap}}</span></h2>
+  <ul class="skill-list level-skills" data-section="increases:{{group.key}}">
+    {{#each group.rows}}
+    <li>
+      <button type="button" class="skill-row{{#if picked}} is-selected{{else if blocked}} is-unavailable{{/if}}" data-action="increase" data-extra="{{group.key}}" data-skill="{{slug}}" aria-pressed="{{#if picked}}true{{else}}false{{/if}}" {{#if blocked}}disabled title="{{title}}"{{/if}} {{#if group.readOnly}}disabled{{/if}}>
+        <span class="skill-mark" aria-hidden="true"></span>
+        <span class="skill-name">{{label}}</span>
+        <span class="skill-source">{{before}}{{#if after}} → {{after}}{{/if}}</span>
+        <span class="skill-mod">{{#if blocked}}{{title}}{{/if}}</span>
+      </button>
+    </li>
+    {{/each}}
+  </ul>
+  {{/each}}
+
+  {{#if level.boosts}}
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Levels.Boosts"}} <span class="group-count">{{level.boosts.count}}</span></h2>
+  <div class="level-boosts" data-section="boosts">
+    {{#each level.boosts.cells}}
+    <button type="button" class="level-boost{{#if picked}} is-selected{{else if taken}} is-unavailable{{/if}}" data-action="levelBoost" data-attribute="{{attribute}}" aria-pressed="{{#if picked}}true{{else}}false{{/if}}" title="{{title}}" {{#if taken}}disabled{{/if}} {{#if ../level.readOnly}}disabled{{/if}}>
+      <span class="level-boost-name">{{short}}</span>
+      <span class="level-boost-mod">{{before}}{{#if picked}} → {{after}}{{#if partial}}<span class="board-half" title="{{localize "SF2E_BUILDER.Board.Half"}}">½</span>{{/if}}{{/if}}</span>
+    </button>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if level.warnings.length}}
+  <section class="sheet-reminders">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Sheet.Warnings"}}</h2>
+    <p>{{localize "SF2E_BUILDER.Sheet.WarningsNote"}}</p>
+    <ul>{{#each level.warnings}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
+
+  {{#if level.reminders.length}}
+  <section class="sheet-reminders">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Reminders.Title"}}</h2>
+    <ul>{{#each level.reminders}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
+
+  {{#if level.compare}}
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Levels.AtThisLevel"}}</h2>
+  <dl class="level-compare">
+    {{#each level.compare}}
+    <div class="level-stat{{#if changed}} is-changed{{/if}}"><dt>{{label}}</dt><dd>{{before}} → <b>{{value}}</b></dd></div>
+    {{/each}}
+  </dl>
+  {{/if}}
+  {{/if}}
+</div>

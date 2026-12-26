@@ -1,0 +1,54 @@
+<div class="review">
+  {{#if review.open.length}}
+  <section class="review-open">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Review.Open"}}</h2>
+    {{#each review.open}}
+    <div class="review-open-step">
+      <button type="button" class="sf-btn" data-action="step" data-step="{{step}}"><span>{{label}}</span></button>
+      <ul>{{#each items}}<li><span class="review-dot" aria-hidden="true"></span><span>{{this}}</span></li>{{/each}}</ul>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+  <section class="review-card review-identity">
+    <div class="review-portrait">
+      <img src="{{@root.portrait.img}}" alt="">
+      {{#if @root.portrait.canBrowse}}<button type="button" class="sf-btn" data-action="portrait"><span>{{localize "SF2E_BUILDER.Review.Portrait"}}</span></button>{{/if}}
+    </div>
+    <div class="review-fields">
+      <label class="review-name">
+        <span class="group-label">{{localize "SF2E_BUILDER.Header.Name"}}</span>
+        <input class="sf-input" type="text" name="name" value="{{@root.name}}" placeholder="{{@root.defaultName}}" required aria-required="true"{{#if review.name}} aria-invalid="true" aria-describedby="review-name-open"{{/if}} spellcheck="false">
+        {{#if review.name}}<span class="review-name-open" id="review-name-open"><span class="review-dot" aria-hidden="true"></span>{{review.name}}</span>{{/if}}
+      </label>
+      <div class="review-details">
+        {{#each @root.identity}}
+        <label class="review-detail">
+          <span class="group-label">{{localize label}}</span>
+          <input class="sf-input" type="text" name="system.details.{{field}}.value" value="{{value}}" maxlength="100" spellcheck="false">
+        </label>
+        {{/each}}
+      </div>
+      {{#if @root.ownCharacter}}
+      <label class="sf-check-row review-own">
+        <input class="sf-check" type="checkbox" data-action="ownCharacter" {{#if @root.ownCharacter.checked}}checked{{/if}}>
+        <span>{{localize "SF2E_BUILDER.Review.Own"}}</span>
+      </label>
+      {{/if}}
+    </div>
+  </section>
+  {{> "modules/sf2e-builder/templates/builder/review-cards.hbs" review=review}}
+  {{#if review.warnings.length}}
+  <section class="sheet-reminders">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Sheet.Warnings"}}</h2>
+    <p>{{localize "SF2E_BUILDER.Sheet.WarningsNote"}}</p>
+    <ul>{{#each review.warnings}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
+  {{#if review.reminders.length}}
+  <section class="sheet-reminders">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Reminders.Title"}}</h2>
+    <ul>{{#each review.reminders}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
+</div>

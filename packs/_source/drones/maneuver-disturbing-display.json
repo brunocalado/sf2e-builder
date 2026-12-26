@@ -1,0 +1,42 @@
+{
+  "_id": "S195Su6N3LhI5PyN",
+  "_key": "!items!S195Su6N3LhI5PyN",
+  "name": "Disturbing Display",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "disturbing-display",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "offensive",
+    "description": {
+      "value": "<p>The robot companion morphs its features to reveal the machinery writhing beneath its synthetic skin. The robot companion attempts to Demoralize a creature using Deception instead of Intimidation; this display gains the visual trait and doesn't require a language. While frightened by this ability, the target is off-guard to your robot companion.</p><p><em>Advanced maneuver of the imitator chassis: the robot companion learns it when it becomes burly or deft.</em></p>"
+    },
+    "traits": {
+      "value": [
+        "visual"
+      ],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

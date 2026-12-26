@@ -1,0 +1,42 @@
+{
+  "_id": "bi9hBKNonbWKjD4j",
+  "_key": "!items!bi9hBKNonbWKjD4j",
+  "name": "Blinding Spotlight",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/TwoActions.webp",
+  "system": {
+    "slug": "blinding-spotlight",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "offensive",
+    "description": {
+      "value": "<p>Your robot companion shines a powerful spotlight on a creature it can see within 60 feet. The target becomes dazzled until the end of your next turn or until it uses the Avert Gaze action, whichever comes first. This Points Out the creature if it was undetected by you or one or more of your allies.</p><p><em>Advanced maneuver of the surveillance chassis: the robot companion learns it when it becomes burly or deft.</em></p>"
+    },
+    "traits": {
+      "value": [
+        "light"
+      ],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

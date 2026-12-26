@@ -1,0 +1,66 @@
+{
+  "_id": "w2ZFDhk5ZhXU317A",
+  "_key": "!items!w2ZFDhk5ZhXU317A",
+  "name": "Expertise Module",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "expertise-module",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "expertiseModule",
+        "prompt": "PF2E.SpecificRule.Prompt.Skill",
+        "choices": {
+          "config": "skills",
+          "predicate": [
+            "skill:{choice|value}:rank:1"
+          ]
+        }
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.{item|flags.system.rulesSelections.expertiseModule}.rank",
+        "value": 2
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Choose a skill your robot companion is trained in (even if this proficiency is granted by a customization such as skill module). Your robot companion becomes expert in the chosen skill. You can select this customization repeatedly, choosing a different skill each time.</p><p><em>Tactical customization: the robot companion must be tactical or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "tactical"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

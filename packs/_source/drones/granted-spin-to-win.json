@@ -1,0 +1,42 @@
+{
+  "_id": "x32Hy0q2X1FtD2FU",
+  "_key": "!items!x32Hy0q2X1FtD2FU",
+  "name": "Spin to Win",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/TwoActions.webp",
+  "system": {
+    "slug": "spin-to-win",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "offensive",
+    "description": {
+      "value": "<p>Your drone reconfigures itself into a gyroscope and spins around, colliding with anything in range. Your drone makes a melee Strike against each enemy within a @Template[emanation|distance:15]. Each attack counts toward your multiple attack penalty, but you don't increase your penalty until the drone has made all its attacks.</p><p><em>From the Mechanic's Spinning Blades feat.</em></p>"
+    },
+    "traits": {
+      "value": [
+        "flourish"
+      ],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_id": "TdYztv5G8Nhyy6ZW",
+  "_key": "!items!TdYztv5G8Nhyy6ZW",
+  "name": "Echolocation",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "echolocation",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Sense",
+        "selector": "echolocation",
+        "acuity": "precise",
+        "range": 30
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your robot companion can use hearing as a precise sense within 30 feet.</p><p><em>Tactical customization: the robot companion must be tactical or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "tactical"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

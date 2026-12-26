@@ -1,0 +1,132 @@
+{
+  "_id": "QPyTnEXld2GfzX8G",
+  "_key": "!items!QPyTnEXld2GfzX8G",
+  "name": "Advanced Robot Companion (Deft)",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "advanced-robot-companion-deft",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 2,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.acrobatics.rank",
+        "value": 2
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "unarmed-damage",
+        "slug": "deft-companion",
+        "value": 2
+      },
+      {
+        "key": "AdjustStrike",
+        "mode": "add",
+        "property": "traits",
+        "value": "magical",
+        "definition": [
+          "item:category:unarmed"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.S195Su6N3LhI5PyN",
+        "predicate": [
+          "self:ancestry:imitator-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.zXbCjj1rgGBHOGXy",
+        "predicate": [
+          "self:ancestry:agile-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.0pVRQCghFzIteJXN",
+        "predicate": [
+          "self:ancestry:powerful-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.bi9hBKNonbWKjD4j",
+        "predicate": [
+          "self:ancestry:surveillance-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.LIuuddf4tn9eCmxO",
+        "predicate": [
+          "self:ancestry:tank-chassis"
+        ]
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your tactical robot companion becomes an advanced robot companion, a deft companion.</p><ul><li>Increase its Dex modifier by 2 and its Str, Con and Wis modifiers by 1.</li><li>Increase its proficiency rank in Acrobatics to expert.</li><li>It deals 2 additional damage with its unarmed attacks. Its attacks become magical for the purpose of ignoring resistances.</li><li>It learns the advanced maneuver for its chassis.</li><li>It gains one advanced customization.</li></ul>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-advancement"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

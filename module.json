@@ -1,0 +1,60 @@
+{
+  "id": "sf2e-builder",
+  "title": "SF2e Character Builder",
+  "description": "A guided character builder and level planner for Starfinder Second Edition.",
+  "version": "0.0.1",
+  "authors": [
+    {
+      "name": "Mestre Digital",
+      "url": "http://youtube.com/@mestredigital"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "1.7.2"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "sf2e-toolkit",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    {
+      "src": "styles/base.css"
+    },
+    {
+      "src": "styles/builder-app.css"
+    }
+  ],
+  "packs": [
+    {
+      "name": "drones",
+      "label": "Drones",
+      "path": "packs/drones",
+      "type": "Item",
+      "system": "sf2e"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

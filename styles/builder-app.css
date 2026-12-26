@@ -1,0 +1,2745 @@
+/*!
+ * SF2e Character Builder
+ * 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
+/* Violet (--accent) marks the player's own picks (every selected card, row, chip, cell and
+   tab, through the shared "Choice states" rules at the end of this file), the current step's
+   marker, the primary button, the "Why it matters" icon and the current level of the level plan,
+   and decorates one thing: the header's bottom line. Gold (--pending) marks only what blocks
+   progress. */
+
+.sf2e-builder {
+  /* The builder's own window, not the module's dialogs, which carry the scope class as well.
+     :where keeps the exclusion out of the specificity. */
+  &:where(:not(.dialog)) .window-content {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 316px;
+    grid-template-rows: 52px minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-app-edge);
+    color: var(--text-2);
+    font-family: var(--font-text);
+    font-size: 14px;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    border: none;
+    color: var(--text-1);
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  /* Content only: the frame's header controls draw their icon with the Font Awesome family set
+     on the button itself, and any font-family here would replace it and blank the icon. :where
+     keeps the specificity it had, so class rules below still win. */
+  :where(.window-content) button {
+    width: auto;
+    margin: 0;
+    font-family: var(--font-text);
+    cursor: pointer;
+  }
+
+  /* Keyboard focus: one ring on every control, never violet, so a focused thing and a selected
+     thing never look alike. Core draws its own focus as a box-shadow; the selected glow, set in
+     "Choice states", keeps its own. */
+  :is(button, input, select, textarea, summary, a, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* A disabled control must not pass for an enabled one. The command buttons are the shared
+     .sf-btn, which mutes its own text, border and fill as well. */
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* The control a checklist item led to: a focus outline that fades, static under reduced motion. */
+  .is-flagged {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    animation: sf2e-builder-flag 1.6s var(--ease-out) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-flagged { animation: none; }
+  }
+
+  /* A level's section keeps its label in view when a checklist item leads to it. */
+  .level-panel [data-section] { scroll-margin-top: 44px; }
+
+  /* ---------------------------------------- */
+  /*  Header                                  */
+  /* ---------------------------------------- */
+
+  /* The panels (header, rail, sheet) sit above the center column and cast --shadow-panel on it;
+     the center keeps 20px or more of padding where the shadow falls, and its surface stays solid. */
+  .builder-header,
+  .builder-rail,
+  .builder-sheet {
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--shadow-panel);
+  }
+  .builder-header { z-index: 3; }
+
+  /* The header: the panel colour darkened toward the app's edge (a solid mix, no backdrop blur:
+     a blur re-samples the canvas behind the window every frame), and a violet line along its
+     bottom that fades out by 60% of the width. That line is decoration, the one place violet
+     decorates (design-notes). */
+  .builder-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    background: color-mix(in srgb, var(--bg-panel) 60%, var(--bg-app-edge));
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent 60%);
+      pointer-events: none;
+    }
+  }
+
+  .header-mark { color: var(--text-2); flex-shrink: 0; }
+
+  .header-title {
+    color: var(--text-1);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .header-sep { color: var(--text-4); }
+
+  /* The name is a field: a pencil beside it and an underline say so before it is clicked. */
+  .header-name-field {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-2);
+    cursor: text;
+    &:hover, &:focus-within { color: var(--text-1); }
+  }
+
+  .header-name {
+    width: 220px;
+    height: 30px;
+    padding: 0 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom-color: var(--border-strong);
+    border-radius: 4px 4px 0 0;
+    color: var(--text-1);
+    font-family: var(--font-text);
+    font-size: 14px;
+
+    &::placeholder { color: var(--text-3); }
+    &:hover { border-bottom-color: var(--text-3); }
+    &:focus { border-bottom-color: var(--text-2); background: var(--bg-card); box-shadow: none; }
+  }
+
+  .header-name-pencil { flex-shrink: 0; }
+
+  .header-level {
+    padding: 3px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .header-spacer { flex-grow: 1; }
+
+  /* Why the header button, or the Review step's Create button, waits, in words beside it: a
+     tooltip needs a hover nobody knows to make. */
+  .header-reason, .foot-reason {
+    max-width: 320px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  .save-state {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-2);
+    font-size: 13px;
+    white-space: nowrap;
+
+    &[data-status="saving"] svg { visibility: hidden; }
+    &[data-status="failed"] { color: var(--pending); }
+  }
+
+  .header-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: var(--text-2);
+
+    &:hover { color: var(--text-1); background: var(--bg-card); }
+  }
+
+  /* ---------------------------------------- */
+  /*  Rail                                    */
+  /* ---------------------------------------- */
+
+  .builder-rail {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 14px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-divider);
+  }
+
+  .rail-label,
+  .sheet-label {
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .rail-label { padding: 0 10px 10px; }
+
+  .rail-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rail-step {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: var(--text-2);
+    text-align: left;
+    line-height: 1.35;
+
+    &:not(:disabled):hover { background: var(--bg-card); }
+  }
+
+  .rail-marker {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+  }
+
+  .rail-text { display: flex; flex-direction: column; min-width: 0; }
+  .rail-name { font-weight: 500; }
+  .rail-line { color: var(--text-2); font-size: 13px; overflow-wrap: anywhere; }
+  .rail-lock { margin-left: auto; flex-shrink: 0; }
+
+  .rail-step.is-done {
+    .rail-marker { background: var(--bg-raised); border-color: var(--bg-raised); color: var(--text-3); }
+  }
+
+  /* An optional step (Levels 2–20, and Equipment while the cart is empty) shows its number, never
+     a check, until it is complete. */
+  .rail-step.is-optional .rail-marker { border-style: dashed; }
+
+  .rail-step.is-current {
+    background: var(--bg-nav-active);
+    box-shadow: inset 2px 0 0 var(--accent);
+    .rail-marker { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+    .rail-name { color: var(--text-1); font-weight: 600; }
+  }
+
+  .rail-step.is-pending {
+    .rail-marker { border: 1.5px solid var(--pending); color: var(--pending); }
+    .rail-name { color: var(--text-1); }
+  }
+
+  /* What a step still needs ("2 skill picks left") is gold wherever the step is, the current one
+     included; the words name the unit, so the colour is never the only signal (D1). */
+  .rail-step .rail-line.is-left { color: var(--pending); }
+
+  /* ---------------------------------------- */
+  /*  Center column                           */
+  /* ---------------------------------------- */
+
+  /* The lists get every pixel the head and the foot leave: the gaps are the smallest that still
+     separate, the text keeps its size.
+     The center is solid (--bg-app-edge), so its head, tools and foot never sit on depth. Depth
+     lives in the well behind the step body: a radial glow and a generated grain, drawn by
+     ::before and ::after in the body's own grid row, under it. The glow is closest-side, so it
+     reaches --bg-app-edge exactly at the well's edges and leaves no seam; the grain fades with
+     it. Rows hold the parts in order; an absent timeline takes no space, because the spacing is
+     margins, not a grid gap. The dot grid is gone: the column has no empty gutter at any size. */
+  .builder-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px 32px 16px;
+    overflow: hidden;
+    background: var(--bg-app-edge);
+
+    /* Explicit column too: auto-placement would move the body beside the well that shares its
+       cell, into a new implicit column. */
+    > * { grid-column: 1; }
+    > .step-head { grid-row: 1; }
+    > .timeline { grid-row: 2; margin-top: 12px; }
+    > .step-body { grid-row: 3; position: relative; z-index: 1; margin-top: 12px; }
+    > .step-foot { grid-row: 4; margin-top: 12px; }
+    > .create-done { grid-row: 1 / -1; }
+
+    &:has(> .step-body)::before,
+    &:has(> .step-body)::after {
+      content: "";
+      grid-row: 3;
+      grid-column: 1;
+      margin-top: 12px;
+      pointer-events: none;
+    }
+    &::before {
+      background: radial-gradient(ellipse closest-side, var(--bg-app-center), var(--bg-app-edge));
+    }
+    /* SVG feTurbulence, white noise whose alpha is the noise: generated, nothing downloaded. */
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      opacity: var(--grain-opacity);
+      mask-image: radial-gradient(ellipse closest-side, black, transparent);
+    }
+  }
+
+  /* Three short rows: the eyebrow, then the title with the page's tools beside it, then the intro
+     as body text. The eyebrow stays (12px, as every mono label since the legibility audit): on a
+     sub-page it is the only place the parent choice is named. The title and the tools are one
+     wrapping flex row, which breaks on its items' max-content widths: the tools drop under the
+     title exactly when both no longer fit, and the title never shrinks. Placing the header's
+     children straight on the column's grid (display: contents) was tried and dropped: the title
+     ran over the filter at a 1334px window.
+
+     Which row the tools take depends on the width of the step, never on the length of the title.
+     Left to the wrapping alone, a title that fits at one window size and not at the next moved
+     the filter 33px: at a 1230px window Ancestry kept it beside the title and Background put it
+     below, and Ancestry's feat page switched rows between 1248 and 1250px, the size a 1280px
+     screen gives. So below 700px of step the tools always take a row of their own, from the left
+     with the filter filling it, and above that they sit beside the title as before. Measured on
+     Foundry 14.371: the filter at one y on every page from 960 to 1400px, and the head of
+     Equipment 44px shorter at 960px. The container does not put the "Why it matters" popover
+     under the step body (checked at 960px, with and without a z-index on the head).
+     What lost: never wrapping (`nowrap`), because at 1100px the Equipment title was squeezed to
+     32px; and a row of its own at every size, because it costs 33px of list on a wide window. */
+  .step-head {
+    container: sf2e-builder-head / inline-size;
+    .eyebrow {
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+    }
+    h1 {
+      margin: 4px 0;
+      font-size: 25px;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    > p {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    > p + p { margin-top: 6px; }
+  }
+
+  .step-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    /* 3px, not 4: the 36px tools already set the title 3.5px lower inside the row, and the step
+       body then starts 91px under the eyebrow on a one-line intro. */
+    margin: 3px 0;
+    h1 { flex: 1 1 auto; margin: 0; }
+  }
+
+  /* Wrapped, under the title or onto a second line of their own, the tools keep to the right, so
+     "Why it matters", always the last, keeps its popover inside the column. */
+  .step-tools {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+    &:not(:has(*)) { display: none; }
+  }
+
+  /* "Why it matters" is an icon button whose text opens over the page, so reading it moves
+     nothing. The text is an absolutely placed child of the <details>, which needs neither the
+     Popover API nor CSS anchor positioning (neither confirmed for the browsers Foundry 14
+     supports). It grows leftwards from the button's right edge and stays inside .builder-main,
+     which clips: at 340px it still does in a 960px builder window (measured on 14.371). */
+  .why {
+    position: relative;
+    flex: 0 0 auto;
+    background: var(--bg-callout);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      color: var(--text-1);
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker { display: none; }
+      &::marker { content: ""; }
+      &:hover .why-chevron { color: var(--text-1); }
+    }
+
+    .why-icon { flex-shrink: 0; color: var(--accent); }
+    .why-chevron { flex-shrink: 0; color: var(--text-3); transition: transform var(--motion-fast) var(--ease-out); }
+    &[open] .why-chevron { transform: rotate(90deg); }
+
+    > p {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 30;
+      width: 340px;
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border-lit);
+      border-radius: 6px;
+      box-shadow: var(--shadow-panel);
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .why-chevron { transition: none; }
+  }
+
+  /* As tall as "Affordable only" and "Why it matters", which stand beside it. */
+  .choice-filter {
+    flex: 0 1 230px;
+    .sf-input { height: 36px; }
+  }
+
+  /* Every select stands in a line of 28px controls. The padding leaves "Commercial" whole in the
+     113px a cart line keeps for a lone grade. */
+  .sf-select select { height: 28px; padding: 0 24px 0 8px; font-size: 13px; }
+  /* The label beside it wraps first: the wrapper, unlike a bare select, would shrink below its value. */
+  :is(.gear-start, .drone-choice) > .sf-select { flex: none; }
+
+  /* After the tools' own rules, which it overrides at the same specificity. */
+  @container sf2e-builder-head (width < 700px) {
+    .step-title-row h1,
+    .step-tools { flex: 1 0 100%; }
+    .step-tools { flex-wrap: nowrap; margin: 0; }
+    .choice-filter { flex: 1 1 auto; }
+  }
+
+  /* The container a card page asks for its width: the window can be any size on any screen, so
+     the step body's own width, not the viewport's, decides whether the details panel fits beside
+     the cards. */
+  .step-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    margin-right: -12px;
+    padding-right: 12px;
+    container: sf2e-builder-step / inline-size;
+  }
+
+  .group-label {
+    margin: 16px 0 10px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    &:first-child { margin-top: 0; }
+  }
+  /* A section label of the step body sits on the well's glow: it carries its own solid back. */
+  .step-body h2.group-label:not(.review-card *) {
+    width: fit-content;
+    padding: 2px 8px;
+    background: var(--bg-panel);
+    border-radius: 4px;
+  }
+
+  /* Card pages: the cards, and the details panel beside them. Each scrolls on its own. The panel
+     holds the longest text in the window, so it takes the width a 45–75 character line needs at
+     15px (420px: 53 characters a line on the Android description, measured on 14.371) and the
+     cards give way, down to one column. Feat pages keep their two equal columns (.feat-panel).
+     The panel shows only once an option is read (.is-reading, BuilderApp#bindPanels): empty, it
+     took 420px for one line and left a single whole card at 1366×768. */
+  .choice-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 24px;
+    column-gap: 16px;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    > .details-panel { grid-row: 1 / -1; grid-column: 2; }
+    &.is-reading { grid-template-columns: minmax(0, 1fr) clamp(420px, 45%, 520px); }
+    &:not(.is-reading) > .details-panel { display: none; }
+  }
+  /* 420px panel + 16px gap + a 230px card + the column's 10px padding = 676px. Narrower, a card
+     no longer fits beside the panel, and the panel goes under the cards instead of squeezing them.
+     With the window at its default size that is a screen under Foundry's 1366px minimum, so at
+     every supported size the panel stays beside the list, where a hover shows a card's text
+     without moving the list. Stacked, both halves keep their own scroll, so the panel stays in
+     view under the list and still follows the hover. The list takes three fifths: at half, a row
+     of two cards (178–248px) was taller than its half and the page opened on no whole card. The
+     split is set here only: a fixed first row outside this query gave the side-by-side grid a
+     second, empty row and cut its list by a third, and a fixed height guarantees nothing when a
+     row can be 248px. The cue's 24px row stays between the two. */
+  @container sf2e-builder-step (width < 676px) {
+    .choice-panel.is-reading {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 3fr) 24px minmax(0, 2fr);
+      row-gap: 8px;
+      > .details-panel { grid-row: 3; grid-column: 1; }
+    }
+  }
+
+  /* One column of cards beside the panel (a step under 800px wide: two columns need 230px each,
+     the panel 420px and the gap 16px, about 940px): the panel holds the description, a click
+     away, so the card keeps its title, meta and boosts and another whole card fits. Only while
+     reading: before a pick the cards are all the page shows and keep their blurb. A card whose
+     blurb is its only line under the name (heritages, exocortexes) keeps it: a bare title tells
+     nothing. The boosts stay because they are what a player compares between cards, and the panel
+     is not narrowed to make room for two columns: there it would be too thin to read. */
+  @container sf2e-builder-step (width < 800px) {
+    .choice-panel.is-reading .choice-inner:has(> :not(.choice-title, .choice-blurb)) > .choice-blurb { display: none; }
+  }
+
+  /* A list that goes on below fades its last 40px and says "More below" (BuilderApp#updateMore).
+     The cue is not inside the scroller, so the mask that fades the list's end does not fade it.
+     It has a row of its own under the list: sharing the list's cell, it sat on the text of the
+     card under it. The row is there with or without the cue, which is only hidden, so the list's
+     height never changes with it (the ResizeObserver on the list would fire again). A mask needs
+     no colour, so the fade is right over the well's glow too. Rows differ in height, so no list
+     height or scroll snap shows only whole rows: snapping also swallowed wheel notches shorter
+     than half a card, and the list could not be scrolled with a wheel. */
+  :is(.choice-panel, .feat-panel) > .details-list { grid-row: 1; grid-column: 1; }
+  .feat-panel:has(> .more-below) {
+    grid-template-rows: minmax(0, 1fr) 24px;
+    row-gap: 0;
+    > .details-panel { grid-row: 1 / -1; grid-column: 2; }
+  }
+  .more-below {
+    visibility: hidden;
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    justify-self: center;
+    box-sizing: border-box;
+    height: 22px;
+    margin: 0;
+    padding: 1px 8px;
+    line-height: 17.6px;
+    pointer-events: none;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .has-more > .details-list { mask-image: linear-gradient(black calc(100% - 40px), transparent); }
+  .has-more > .more-below { visibility: visible; }
+  /* Five options in a narrow window leave a column about 70px wide: "Choose" keeps its word whole
+     on a slimmer button rather than breaking letter by letter. */
+  @container sf2e-builder-step (width < 676px) {
+    .compare .compare-choose { padding-inline: 4px; }
+    /* So "Surveillance" (89px) fits a 101px column without breaking. */
+    .compare thead th { padding-inline: 6px; }
+  }
+
+  .choice-column {
+    min-height: 0;
+    padding: 2px 8px 2px 2px;
+    overflow-y: auto;
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  /* A rarity or heritage group the filter emptied goes with its label. */
+  .choice-grid[hidden],
+  .choice-column > .group-label[hidden] { display: none; }
+
+  /* A card is raised: its 1px padding shows a border gradient (--border-lit at the top to
+     --border), which keeps the radius and the selected chamfer that border-image would break,
+     and it casts --shadow-card. The inner box is solid --bg-card under all its text; the card's
+     vertical gradient and top highlight are a ::before inside its top padding, where no text
+     sits. Hover lifts it 1px (rules.md), except the selected card, which already stands out. */
+  .choice {
+    position: relative;
+    box-sizing: border-box;
+    padding: 1px;
+    background: linear-gradient(var(--border-lit), var(--border));
+    border-radius: 6px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+
+    &[hidden] { display: none; }
+    &:not(.is-selected):hover { background: var(--border-lit); }
+  }
+
+  .choice-inner {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 15px;
+    background: var(--bg-card);
+    border-radius: 5px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 15px;
+      background: linear-gradient(var(--bg-card-top), var(--bg-card));
+      border-radius: 5px 5px 0 0;
+      box-shadow: inset 0 1px 0 var(--highlight-inset);
+      pointer-events: none;
+    }
+  }
+
+  .choice-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    h3 { font-size: 18px; line-height: 1.25; }
+    /* With an icon the title centres on it. A narrow card has no room for icon, name and flag
+       on one line: the flag then drops under them, to the right. */
+    &:has(.choice-icon) {
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      h3 { flex: 1 0 auto; max-width: calc(100% - 42px); }
+      :is(.choice-flag, .choice-rarity) { margin-left: auto; }
+    }
+  }
+
+  /* The item's own art, muted until it is picked, or its kind's glyph. Decoration: the name
+     beside it is the label. */
+  .choice-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+  }
+  img.choice-icon {
+    object-fit: cover;
+    border: 0;
+    filter: grayscale(0.7) brightness(0.85);
+  }
+  .choice-icon.is-glyph {
+    display: grid;
+    place-items: center;
+    background: var(--bg-raised);
+    color: var(--text-3);
+    font-size: 15px;
+  }
+  .choice.is-selected {
+    img.choice-icon { filter: none; box-shadow: 0 0 0 1px var(--accent); }
+    .choice-icon.is-glyph { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  }
+
+  .choice-flag,
+  .choice-rarity {
+    flex-shrink: 0;
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .choice-rarity { color: var(--text-2); }
+
+  .choice-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 10px;
+    color: var(--text-2);
+    font-size: 13px;
+    .sep { color: var(--text-4); }
+  }
+
+  .trad-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: var(--text-3);
+    &.trad-occult { background: var(--trad-occult); }
+    &.trad-primal { background: var(--trad-primal); }
+    &.trad-divine { background: var(--trad-divine); }
+    &.trad-arcane { background: var(--trad-arcane); }
+  }
+
+  .choice-meta .trad-dot { margin-right: 0; }
+
+  /* A card keeps its text short; the details panel shows all of it. The blurb is one whole
+     sentence or none (cardBlurb in pages.js), so it is never clamped: a clamp cut it mid-word. */
+  .choice-blurb {
+    margin: 0 0 10px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .choice-detail {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  /* A labelled line of the description, cut on the card: the panel shows it whole. */
+  .choice-detail.is-clipped {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .choice-fit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-strong);
+    color: var(--text-1);
+    font-size: 13px;
+    svg { flex-shrink: 0; color: var(--text-2); }
+  }
+
+  /* The selected card: the shared selected look (violet border, tint, glow, SELECTED and its fit
+     check) drawn through the chamfer. The card itself is not clipped, so its drop-shadow glow
+     follows the chamfered layers inside it and its focus ring is not cut off. */
+  .choice.is-selected {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 0 12px var(--accent-glow));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    }
+    .choice-inner {
+      position: relative;
+      border-radius: 0;
+      background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+      box-shadow: inset 3px 0 0 var(--accent);
+      clip-path: polygon(0 0, calc(100% - 15.6px) 0, 100% 15.6px, 100% 100%, 0 100%);
+      /* The tint runs to the top edge: no sheen over it. */
+      &::before { background: none; box-shadow: none; }
+    }
+    .choice-flag { margin-right: 8px; }
+    .choice-fit svg { color: var(--accent); }
+  }
+
+  /* The comparison opens and closes from the tools row, which stays above the scrolling body on
+     both views: a button under the table sat 800px down a long one, and a card at the end of the
+     list below the fold. A sticky footer button was weighed and left out, since the tools row
+     already stays put and one control in one place serves both views. */
+  .compare {
+    table {
+      width: 100%;
+      table-layout: fixed;
+      margin: 0;
+      /* A sticky cell loses collapsed borders; each cell draws its own bottom border anyway. */
+      border-collapse: separate;
+      border-spacing: 0;
+      /* Foundry's table styles clip with overflow: hidden, which makes the table the scroller
+         its sticky head holds to, and the head then scrolls away with it. */
+      overflow: visible;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    /* The head sticks to the top of the step body, the scroller, so every column keeps its name
+       and its Choose button below the fold. */
+    thead :is(th, td) {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--bg-callout);
+    }
+    tr, tr:nth-child(even), tr:hover { background: transparent; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-2);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    /* A body word that does not fit its column breaks at a hyphen, and only a word of ten letters
+       or more (at least four before and after the break) is eligible: plain `hyphens: auto` split
+       "finesse" into "fi-nesse" although it fits. `anywhere` above stays only for the head.
+       Chromium never hyphenates a capitalised word, so one too long for its column ("Intimidation"
+       under about 1250px of window) still falls back to break-word without a hyphen. */
+    tbody td {
+      overflow-wrap: break-word;
+      hyphens: auto;
+      hyphenate-limit-chars: 10 4 4;
+    }
+    /* The option chosen is marked down its whole column. The fill is a solid token, since text
+       sits on it, and the head's violet edge is the selection mark the design rules allow. */
+    :is(th, td).is-chosen { background: var(--bg-raised); }
+    thead th.is-chosen { box-shadow: inset 0 2px 0 var(--accent); }
+    .compare-wide dt.is-chosen { color: var(--accent); }
+    /* The fixed layout takes the label column's width from this cell: its longest label word in
+       the labels' mono face (1ch a letter, plus the tracking) and the padding, never under 120px. */
+    thead td {
+      width: max(120px, calc(var(--label-chars) * (1ch + 0.12em) + 26px));
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-data);
+      font-size: 12px;
+    }
+    /* Names keep their words ("Surveillance" broke inside the word under about 113px of column)
+       and sit at the bottom of their cell, so every Choose button shares one line whether its
+       name takes one line or two. */
+    thead th {
+      vertical-align: bottom;
+      overflow-wrap: normal;
+      hyphens: auto;
+      color: var(--text-1);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .compare-choose {
+      display: flex;
+      margin-top: 8px;
+      overflow-wrap: normal;
+      /* The chosen column: current state, so the picks' border and tint, never the primary's fill. */
+      &.is-selected,
+      &.is-selected:hover:not(:disabled) {
+        --sf-line: var(--accent);
+        --sf-fill: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--bg-card);
+      }
+    }
+    tbody th {
+      overflow-wrap: normal;
+      hyphens: auto;
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    td { font-size: 13px; }
+    td div + div { margin-top: 2px; }
+    /* A long text, or one fewer than half the options have, spans the table: one paragraph per
+       option that has it, side by side where the width allows. */
+    .compare-wide {
+      h3.group-label { margin: 0 0 8px; }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px 24px;
+        margin: 0;
+      }
+      dt { color: var(--text-1); font-family: var(--font-heading); font-size: 14px; font-weight: 600; }
+      dd { max-width: 75ch; margin: 2px 0 0; font-size: 14px; }
+    }
+  }
+
+  .step-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-divider);
+
+    p {
+      flex-grow: 1;
+      margin: 0;
+      color: var(--text-2);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .sf-btn { flex-shrink: 0; height: 44px; padding: 0 18px; }
+    .sf-btn.is-primary { --sf-cut: 12px; padding: 0 22px 0 20px; }
+  }
+
+  /* ---------------------------------------- */
+  /*  Live sheet                              */
+  /* ---------------------------------------- */
+
+  .builder-sheet {
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-divider);
+
+    section { padding: 18px 20px; border-bottom: 1px solid var(--border-divider); }
+    section:last-child { border-bottom: 0; }
+  }
+
+  .sheet-name {
+    color: var(--text-1);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .sheet-sub {
+    margin-top: 4px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .sheet-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* A HUD readout: corner brackets inside the padding, top left and bottom right (the chamfer
+     takes the top right), so they never reach the number or the label. */
+  .tile {
+    position: relative;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    box-shadow: inset 0 0 0 1px var(--border);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border: 0 solid var(--text-4);
+      pointer-events: none;
+    }
+    &::before { top: 3px; left: 3px; border-width: 1px 0 0 1px; }
+    &::after { right: 3px; bottom: 3px; border-width: 0 1px 1px 0; }
+  }
+
+  .tile-value {
+    color: var(--text-1);
+    font-family: var(--font-data);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .tile-label,
+  .attribute-label {
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sheet-attributes {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 12px;
+    font-family: var(--font-data);
+    text-align: center;
+  }
+
+  .attribute {
+    padding: 6px 0;
+    border-radius: 4px;
+    .attribute-value { color: var(--text-2); font-size: 15px; }
+    .attribute-label { margin-top: 2px; letter-spacing: 0; }
+
+    /* The class's key attribute: a violet frame and a notch above the number, which stays
+       near-white (numbers are never violet). */
+    &.is-key {
+      position: relative;
+      background: var(--bg-card);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      .attribute-value { color: var(--text-1); font-weight: 500; }
+      .attribute-label { color: var(--text-1); }
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: calc(50% - 6px);
+        width: 12px;
+        height: 2px;
+        background: var(--accent);
+      }
+    }
+  }
+
+  .sheet-key {
+    margin-top: 8px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .sheet-coach {
+    .sheet-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .sheet-label svg { color: var(--text-2); }
+    p { margin: 0 0 10px; color: var(--text-2); line-height: 1.55; }
+    p:first-of-type { color: var(--text-1); }
+    p:last-child { margin-bottom: 0; }
+    b { color: var(--text-1); font-weight: 600; }
+  }
+
+  .sheet-kept {
+    .sheet-label { margin-bottom: 8px; }
+    p { margin: 0 0 8px; color: var(--text-2); line-height: 1.5; }
+    ul { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0 0 0 16px; color: var(--text-2); line-height: 1.45; }
+  }
+
+  /* "To finish level 1": steps done and a neutral bar (completion is not celebrated in colour),
+     the open items under their step, conflicts marked by icon and left border, the warnings with the
+     icon alone, and the finished steps folded away in normal text: nothing struck through or faded. */
+  .sheet-finish {
+    .sheet-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .finish-count { color: var(--pending); font-size: 12px; letter-spacing: 0.12em; }
+    .finish-progress-text { margin-bottom: 6px; color: var(--text-1); font-size: 14px; }
+    .finish-bar {
+      height: 3px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: var(--bg-raised);
+      border-radius: 1px; /* 2px would round a 3px bar into a pill */
+      span { display: block; width: var(--done); height: 100%; background: var(--text-3); }
+    }
+    ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; line-height: 1.45; }
+    .finish-group + .finish-group,
+    .finish-group + .finish-done-group,
+    .finish-bar + .finish-done-group { margin-top: 12px; }
+    .finish-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .finish-note { margin: 0 0 4px; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+    .finish-new {
+      padding: 0 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .finish-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 10px;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      padding: 6px 8px;
+      background: transparent;
+      border: 0;
+      border-left: 3px solid transparent;
+      border-radius: 4px;
+      color: var(--text-1);
+      font-family: var(--font-text);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+
+      &:hover { background: var(--bg-card); }
+      &.is-conflict { border-left-color: var(--warning); }
+    }
+    .finish-dot {
+      flex-shrink: 0;
+      box-sizing: border-box;
+      width: 10px;
+      height: 10px;
+      margin-top: 5px;
+      border: 1.5px solid var(--text-3);
+      border-radius: 999px;
+    }
+    .finish-icon { flex-shrink: 0; width: 10px; margin-top: 3px; color: var(--warning); font-size: 12px; }
+    .finish-done-group summary {
+      cursor: pointer;
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .finish-done-group ul { gap: 6px; margin-top: 8px; padding-left: 11px; }
+    .finish-done { display: flex; gap: 10px; color: var(--text-2); }
+    .finish-done svg { flex-shrink: 0; margin-top: 4px; color: var(--text-3); }
+    .finish-done-step { margin-right: 6px; color: var(--text-2); font-weight: 500; }
+  }
+}
+
+/* -------------------------------------------- */
+/*  Attributes, skills, languages, feats        */
+/* -------------------------------------------- */
+
+.sf2e-builder {
+  /* Picks on these pages are marked by fill and weight, not colour: violet stays on the selected
+     feat (the one "selected card" of a feat page), gold on what is still to choose. */
+
+  /* The board sits on the well: a solid callout box under the toggle and the table. */
+  .board {
+    padding: 14px 16px 10px;
+    background: var(--bg-callout);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .board-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: none;
+    border: none;
+    color: var(--text-2);
+
+    thead th {
+      padding: 0 0 8px;
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+    /* Core styles every table with a framed header and a tinted footer. */
+    thead, tfoot, tr, th, td { background: none; }
+    thead, tfoot { border: none; text-shadow: none; }
+    tbody tr { border-top: 1px solid var(--border-divider); }
+    tfoot tr { border-top: 1px solid var(--border-strong); }
+    td { padding: 3px; text-align: center; }
+    tbody th, tfoot th {
+      width: 34%;
+      padding: 8px 12px 8px 0;
+      text-align: left;
+      font-weight: 400;
+    }
+  }
+
+  .board-row-label { display: block; color: var(--text-1); font-weight: 500; }
+  .board-row-source { display: block; color: var(--text-2); font-size: 13px; }
+  .board-row-offer { display: block; color: var(--text-2); font-size: 13px; }
+  .board-row.is-optional .board-row-label { color: var(--text-2); font-weight: 400; }
+
+  /* The whole cell is the target: at least 46 × 34, wider when the column is. States come from
+     "Choice states"; an available cell is a raised box with an empty square. */
+  .board-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 46px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: none;
+    color: var(--text-1);
+    font-family: var(--font-data);
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  button.board-cell {
+    border-color: var(--border-strong);
+    background: var(--bg-card);
+    &:hover { border-color: var(--text-3); }
+  }
+
+  /* An empty spot that can take a boost: a square that shows "+" when pointed at or focused. */
+  .board-ring {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--text-3);
+    border-radius: 2px;
+    color: var(--text-1);
+    font-size: 12px;
+    line-height: 1;
+  }
+  button.board-cell:is(:hover, :focus-visible) .board-ring {
+    border-color: var(--text-1);
+    &::after { content: "+"; }
+  }
+
+  .board-left { width: 72px; text-align: right; }
+  .board-left-count,
+  .skill-left {
+    color: var(--pending);
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .board-total {
+    color: var(--text-1);
+    font-family: var(--font-data);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .board-half { margin-left: 2px; color: var(--text-2); font-size: 13px; font-weight: 400; vertical-align: super; }
+
+  .board-toggle { display: flex; min-height: 20px; margin-bottom: 12px; cursor: pointer; }
+
+  /* Skills */
+  .skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-row {
+    display: grid;
+    /* The name keeps its longest word; a long "Granted by" chip wraps instead of covering it. */
+    grid-template-columns: 14px minmax(min-content, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 40px;
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-1);
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.3;
+
+    &:hover { border-color: var(--border-strong); }
+    /* A pick something else already trains: a conflict, by icon and left border (rules.md). */
+    &.is-duplicate { padding-left: 10px; border-left: 3px solid var(--warning); color: var(--text-1); }
+  }
+
+  .skill-warn { color: var(--warning); font-size: 12px; text-align: center; }
+
+  .skill-mark {
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--text-3);
+    border-radius: 999px;
+  }
+  .is-selected .skill-mark { background: var(--accent); border-color: var(--accent); }
+
+  .skill-name { color: inherit; }
+  .skill-attr { margin-left: 4px; color: var(--text-2); font-family: var(--font-data); font-size: 12px; letter-spacing: 0.12em; }
+  .skill-source { color: var(--text-2); font-size: 13px; text-align: right; }
+  .skill-mod { color: var(--text-1); font-family: var(--font-data); font-size: 13px; }
+
+  /* On the skills page every row is one line tall. A skill trained by two sources ("Granted by
+     Mechanic and Dataphile") used to wrap its chip, so one row was 54px to 109px among 40px rows
+     and widening the cell only moved the problem. The name keeps its width up to the row and the
+     source takes what is left, cut with an ellipsis; the whole text is the row's tooltip (on the
+     row, not the chip: core makes the children of a button ignore the pointer, and core shows a
+     tooltip on hover only, so the row also opens it on focus). A typed Lore's long name gets the
+     same ellipsis, or it would push past the row. Dropping the words and keeping the lock alone
+     was rejected: who trains the skill is the reason it cannot be unpicked. Scoped here because
+     the level overview's rows have other columns. */
+  .skill-panel .skill-row { grid-template-columns: 14px minmax(0, max-content) minmax(0, 1fr) auto; }
+  .skill-panel .skill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .skill-panel .skill-source { min-width: 0; }
+  .skill-panel .granted-chip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  :is(.lore-remove, .bonus-remove) {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--text-2);
+    &:hover { color: var(--text-1); }
+  }
+
+  .lore-add {
+    display: flex;
+    gap: 8px;
+    max-width: 480px;
+    margin-top: 10px;
+    .sf-input { flex: 1 1 auto; height: 34px; }
+    .sf-input:disabled { cursor: not-allowed; }
+    /* As tall as the field. The input gives way, never the button: a flex item may shrink below
+       its label. */
+    .sf-btn { flex: none; height: 34px; }
+  }
+  .lore-full { margin: 8px 0 0; color: var(--text-2); font-size: 13px; }
+
+  /* Languages */
+  .language-known {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .language-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .language-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-1);
+    font-size: 13px;
+    line-height: 1;
+
+    &:hover { border-color: var(--border-strong); }
+  }
+
+  /* Feats: a list over the index, and the description of the one pointed at */
+  .step-body.is-feats {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .feat-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .feat-list {
+    min-height: 0;
+    margin: 0;
+    padding: 0 8px 0 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .feat-row {
+    margin-bottom: 4px;
+    padding: 6px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+
+    &[hidden] { display: none; }
+    &:hover { border-color: var(--border-strong); }
+  }
+
+  .feat-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .feat-name { color: var(--text-1); font-weight: 600; }
+  .feat-meta { margin-top: 2px; color: var(--text-2); font-size: 13px; }
+  /* A feat row's level and traits sit beside its name, and wrap under it when the row is narrow. */
+  .feat-row > .feat-head {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px 10px;
+    > .feat-meta { flex: 1 1 auto; margin-top: 0; }
+  }
+
+  .feat-prereq {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--text-2);
+    font-size: 13px;
+  }
+  .prereq-state {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 12px;
+    line-height: 14px;
+    text-align: center;
+  }
+  .prereq-label { margin-left: auto; color: var(--text-2); font-size: 13px; text-align: right; }
+  /* On a card and in the details panel the reason goes under the prerequisite: beside it, in a
+     column that narrow, both wrapped a word per line. */
+  :is(.choice, .details-facts) .feat-prereq {
+    flex-wrap: wrap;
+    .prereq-label { flex-basis: 100%; margin-left: 22px; text-align: left; }
+  }
+  .feat-prereq.is-met .prereq-state { border-color: var(--text-3); color: var(--text-2); }
+  /* An unmet prerequisite is grey, name and reason both, on a row nobody picked: on a class page
+     half the rows would carry a colour. The row stays pickable (solid border, no not-allowed, no
+     opacity); a list shows what is out of reach on purpose, so unmet feats are not hidden. Once the
+     feat is picked it is a warning, in the colour of its item under "Check with your GM": a picked
+     row or card, the level overview's chosen feat, and the details panel showing a picked feat
+     (.is-picked, set where the panel copies the lines out of the row). Never the pending gold, which
+     is for what blocks progress. A bonus feat is the GM's own call and in no list, so on the
+     overview it stays grey. */
+  .feat-prereq.is-unmet .prereq-state { border-color: var(--border-strong); color: var(--text-3); }
+  .feat-prereq.is-unmet .prereq-label { color: var(--text-3); }
+  :is(.feat-row, .choice).is-selected .feat-prereq.is-unmet,
+  .level-items:not(.bonus-items) .feat-prereq.is-unmet,
+  .details-facts.is-picked .feat-prereq.is-unmet {
+    .prereq-state { border-color: var(--warning); color: var(--warning); }
+    .prereq-label { color: var(--warning); }
+  }
+  .feat-row.is-unmet :is(.feat-name, .feat-meta) { color: var(--text-3); }
+
+  .feat-empty { color: var(--text-2); }
+  .step-empty { margin: 0 0 12px; color: var(--text-2); line-height: 1.5; }
+  /* On the well, an empty-state line is a solid callout. */
+  :is(.choice-column, .level-panel) > .step-empty { padding: 12px 16px; background: var(--bg-callout); border-radius: 6px; }
+
+  /* A filter that hides every row: what was typed, and a button that clears it. */
+  .filter-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 16px;
+    background: var(--bg-callout);
+    border-radius: 6px;
+    color: var(--text-2);
+    line-height: 1.5;
+    &[hidden] { display: none; }
+  }
+
+  /* A control whose click is still being worked on: a spinner beside it, its text untouched. A
+     button grows by the spinner, a card or row holds it in its corner, a rail step in its marker.
+     A command button's own ::before and ::after draw its chamfer, so its spinner is on its label.
+     :where keeps the exclusion out of the specificity. */
+  [aria-busy="true"] { position: relative; cursor: progress; }
+  [aria-busy="true"]:where(:not(.sf-btn))::after,
+  .sf-btn[aria-busy="true"] > span::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sf2e-builder-spin 0.7s linear infinite;
+  }
+  .rail-step[aria-busy="true"] {
+    &::after { right: auto; bottom: calc(50% - 7px); left: 14px; }
+    .rail-marker { color: transparent; }
+    .rail-marker svg { visibility: hidden; }
+  }
+  .sf-btn[aria-busy="true"] > span::after {
+    position: static;
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: -2px;
+  }
+  .builder-main.is-loading { cursor: progress; }
+
+  /* A new page fades in; a pick on the same page re-renders without it. */
+  .step-body.is-entering > * { animation: sf2e-builder-enter 150ms ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .step-body.is-entering > * { animation: none; }
+  }
+
+  .feat-detail {
+    min-height: 0;
+    padding: 16px;
+    overflow-y: auto;
+    background: var(--bg-callout);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    h3 { font-size: 18px; }
+  }
+  /* An item's description, in the details panel and under an equipment row: 15px, the size the
+     design rules give a description. */
+  .feat-detail-body {
+    max-width: 75ch;
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.55;
+    &.is-loading { opacity: 0.5; }
+    p { margin: 0 0 10px; }
+    a { color: var(--text-1); }
+    hr { border-color: var(--border-strong); }
+  }
+}
+
+/* -------------------------------------------- */
+/*  Details panel                               */
+/* -------------------------------------------- */
+
+/* One panel on every choice page: the option shown (its lines copied from the card or row, then
+   its whole description), or, with nothing chosen, why the page matters and the Coach's hint. */
+.sf2e-builder {
+  .details-panel {
+    h3.feat-detail-name { margin: 0 0 8px; }
+    .details-shown[hidden],
+    .details-empty[hidden] { display: none; }
+  }
+
+  .details-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    &:empty { display: none; }
+    > * { margin: 0; }
+    .choice-meta { margin: 0; }
+    .choice-detail,
+    .choice-fit { color: var(--text-2); font-size: 13px; }
+    .choice-fit { margin-top: 4px; }
+    .feat-prereq { margin-top: 0; }
+  }
+
+  .details-empty {
+    max-width: 75ch;
+    color: var(--text-2);
+    line-height: 1.55;
+    /* "Fits what you have (prerequisites met)" takes two lines in a narrow panel. */
+    .group-label { margin: 0 0 8px; font-size: 12px; line-height: 1.5; }
+    p { margin: 0 0 14px; }
+    b { color: var(--text-1); font-weight: 600; }
+    /* In here, or the rule for every paragraph above takes its margin. */
+    .details-more { margin: 8px 0 0; color: var(--text-2); font-size: 13px; }
+  }
+
+  .details-picks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* Core gives every item but the last 4px, which would add to the gap, and show under the picks
+       when the filter hides the last one. */
+    > li { margin: 0; }
+  }
+  .details-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    height: auto;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: left;
+    &:hover { border-color: var(--border-strong); }
+  }
+
+  /* Equipment: the name opens the row's description under it; Add stays its own button. */
+  .gear-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--text-1);
+    font-size: 14px;
+    text-align: left;
+    &:hover { text-decoration: underline; }
+    .why-chevron { flex-shrink: 0; color: var(--text-3); transition: transform var(--motion-fast) var(--ease-out); }
+    &[aria-expanded="true"] .why-chevron { transform: rotate(90deg); }
+  }
+  .gear-desc {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    &[hidden] { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gear-more .why-chevron { transition: none; }
+  }
+}
+
+/* -------------------------------------------- */
+/*  Spells                                      */
+/* -------------------------------------------- */
+
+.sf2e-builder {
+  .spell-column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .spell-head {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-1);
+    font-weight: 500;
+  }
+
+  .spell-count {
+    margin-left: auto;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 13px;
+  }
+
+  .spell-group {
+    display: flex;
+    align-items: baseline;
+    margin: 14px 0 8px;
+    &:first-child { margin-top: 0; }
+    .group-label { margin: 0; }
+  }
+
+  .spell-misfit { margin-top: 4px; color: var(--pending); font-size: 13px; }
+
+  /* ------------------------------------------ */
+  /*  Review                                    */
+  /* ------------------------------------------ */
+
+  /* While the character is being created nothing else may change the plan or the draft. */
+  &.is-creating :is(.builder-rail, .builder-main, .builder-sheet, .builder-header button) { pointer-events: none; }
+
+  .review-open {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--bg-callout);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .review-open-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    & + & { margin-top: 12px; }
+    /* As wide as the longest step name, "Skills and languages", so every list starts on one line. */
+    .sf-btn { flex-shrink: 0; min-width: 178px; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { display: flex; gap: 8px; color: var(--text-1); line-height: 1.5; }
+  }
+
+  /* An open item blocks creating: the same gold ring as the right panel's list. */
+  .review-dot {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    border: 1.5px solid var(--pending);
+    border-radius: 50%;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .review-card {
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    &.is-wide { grid-column: 1 / -1; }
+    .group-label { display: flex; align-items: center; margin-top: 0; }
+  }
+
+  .review-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 16px;
+    margin: 0;
+    dt { color: var(--text-2); }
+    dd { margin: 0; color: var(--text-1); }
+  }
+
+  .review-note { margin: 10px 0 0; color: var(--text-2); line-height: 1.5; }
+
+  /* Notes for what the sheet has to finish: information, so neither the pending gold nor the accent. */
+  .sheet-reminders {
+    margin-top: 20px;
+    padding: 2px 0 2px 14px;
+    border-left: 2px solid var(--border);
+    p { margin: 0 0 6px; color: var(--text-2); line-height: 1.5; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { color: var(--text-2); line-height: 1.5; }
+    li + li { margin-top: 6px; }
+  }
+
+  /* An Edit link sits at the far end of its section's label. */
+  .review-card .group-label .review-edit {
+    margin-left: auto;
+    padding: 2px 4px;
+    background: none;
+    border: none;
+    color: var(--text-2);
+    font-family: var(--font-text);
+    font-size: 13px;
+    letter-spacing: normal;
+    text-decoration: underline;
+    text-transform: none;
+    &:hover { color: var(--text-1); }
+  }
+
+  .review-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .review-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      background: var(--bg-callout);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+  }
+
+  .review-fields {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 12px;
+  }
+
+  .review-own { cursor: pointer; }
+
+  .review-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Beside the portrait, two columns in a step under 480px are narrower than "Gender/Pronouns" (130px),
+     which ran into the next label. */
+  @container sf2e-builder-step (width < 480px) {
+    .review-details { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .review-name,
+  .review-detail {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 8px;
+    .group-label { margin: 0; }
+    .sf-input { height: 40px; }
+    .sf-input[aria-invalid="true"] { border-color: var(--pending); }
+  }
+
+  .review-detail .sf-input { height: 36px; }
+
+  /* The name blocks creating: the same gold ring as "Still to finish". */
+  .review-name-open {
+    display: flex;
+    gap: 8px;
+    color: var(--text-1);
+    line-height: 1.5;
+  }
+
+  /* Shown for a moment after creation, between the last step and the sheet. */
+  .create-done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    color: var(--text-1);
+    font-family: var(--font-heading);
+    font-size: 18px;
+    text-align: center;
+    svg { color: var(--text-2); }
+    p { margin: 0; }
+  }
+
+  .review-skills {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-collapse: collapse;
+    background: none;
+    tbody, tr, th, td { background: none; border: none; }
+    th { padding: 3px 0; color: var(--text-1); font-weight: 400; text-align: left; }
+    td { padding: 3px 0 3px 12px; color: var(--text-2); }
+    .review-mod { color: var(--text-1); font-family: var(--font-data); text-align: right; }
+  }
+}
+
+/* -------------------------------------------- */
+/*  Equipment                                   */
+/* -------------------------------------------- */
+
+.sf2e-builder {
+  .gear-panel {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    &.is-read-only { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* The step's height goes to the list and the cart. The tabs carry a label, and a count while
+     filtering: at 1456 × 836 an icon each wrapped them to three rows and the list showed three
+     whole items; without, two rows. At 1366 × 768 the counts alone made three rows; without them,
+     two, and the list shows seven whole items once scrolled past the suggestion. "Affordable only"
+     sits on the filter's row (main.hbs), out of the tabs. */
+  .gear-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .gear-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    height: 28px;
+    padding: 0 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-1);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover { border-color: var(--border-strong); }
+  }
+  .step-tools > .sf-switch { flex-shrink: 0; }
+  /* The counts show only while the filter has text (`is-filtering`, builder-app.js): then they say
+     which tabs hold the matches, and removing them would lose that. With an empty filter they only
+     cost room: at 1366 × 768 they wrapped the tabs to three rows. */
+  .gear-count { color: var(--text-2); font-family: var(--font-data); font-size: 12px; font-weight: 400; }
+  .gear-tabs:not(.is-filtering) .gear-count { display: none; }
+
+  /* One line where the width allows: name, level and bulk, then price and Add; the proficiency
+     line under the name; the description, once opened, under all of it. The rows keep the size of
+     the other lists' rows: fitting more items by shrinking them would cost their readability. */
+  .gear-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 12px;
+    cursor: default;
+    .feat-head {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 2px 10px;
+      .feat-meta,
+      .gear-fit { margin-top: 0; }
+    }
+    > .gear-desc { grid-column: 1 / -1; }
+  }
+  .gear-price { margin-left: auto; color: var(--text-1); font-family: var(--font-data); font-size: 13px; white-space: nowrap; }
+  .gear-fit { margin-top: 2px; color: var(--text-2); font-size: 13px; }
+  .gear-add { flex-shrink: 0; }
+
+  /* "Suggested for <class>": a fact about the class's training, on a solid panel that is the list's
+     first item, so it scrolls away with the items instead of holding the list's top, and is hidden
+     while the filter has text. Folded to its title once the cart holds an armor or a weapon
+     (equipment.js). "Add both" stays out of the summary: a button inside the toggle would be a
+     control inside a control. */
+  .gear-suggest-row { margin-bottom: 4px; }
+  .gear-suggest {
+    background: var(--bg-callout);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    > summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      list-style: none;
+      cursor: pointer;
+      &::-webkit-details-marker { display: none; }
+      &::marker { content: ""; }
+      &:hover .why-chevron { color: var(--text-1); }
+      .group-label { margin: 0; font-size: 12px; }
+    }
+    .why-chevron { flex-shrink: 0; color: var(--text-3); transition: transform var(--motion-fast) var(--ease-out); }
+    &[open] .why-chevron { transform: rotate(90deg); }
+    &[open] > summary { padding-bottom: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gear-suggest .why-chevron { transition: none; }
+  }
+  .gear-suggest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 10px;
+    padding: 0 12px;
+    .gear-add { margin-left: auto; }
+  }
+  .gear-suggest-rule { flex: 1 1 16em; margin: 0; color: var(--text-2); font-size: 13px; }
+  .gear-suggest-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 12px 6px;
+    list-style: none;
+    li {
+      display: flex;
+      margin: 0;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 10px;
+    }
+  }
+
+  /* Only the cart's lines scroll: Starting, In cart and Left stay at its foot. The lines keep a
+     floor, so on a very short window the whole cart scrolls instead of the lines vanishing. */
+  .gear-cart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    h3.group-label { margin: 0; font-size: 12px; }
+    > * { flex: 0 0 auto; }
+  }
+
+  .gear-start {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    .group-label { margin: 0; font-size: 12px; }
+  }
+
+  .gear-note { margin: 0; color: var(--text-2); font-size: 12px; line-height: 1.5; }
+
+  .gear-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gear-slot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text-1);
+    font-size: 13px;
+    span:first-child { color: var(--text-2); font-family: var(--font-data); white-space: nowrap; }
+    span:last-child { text-align: right; }
+    &.is-empty span:last-child { color: var(--text-2); }
+  }
+
+  .gear-cart > .gear-lines {
+    flex: 1 1 auto;
+    min-height: 96px;
+    margin: 0;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+  /* Name and price on one row, the controls on the next. Sharing a row with the name when it fit
+     put "−" at a different x on every line (813, 784, 932 px) and dropped armor's × to a third row
+     (97 px); on rows of their own the five kinds of line are 57 to 63 px, and the list shows five
+     whole lines at 1440 × 900. */
+  .gear-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    /* Core gives every li a bottom margin; the border already parts the lines. */
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    &:first-child { padding-top: 0; }
+    > .feat-head { flex: 1 1 auto; min-width: 0; }
+    > .feat-meta { flex-basis: 100%; margin-top: 0; }
+    /* A line that blocks creating: the step's one gold mark. */
+    &.is-open .feat-name { color: var(--pending); }
+  }
+
+  /* The controls take a row of their own, in fixed places: quantity, the selects (the rest of the
+     width), Worn, ×. A control a line lacks leaves its place empty, so "−" and "×" sit at one x on
+     every line. Where the cart is too narrow for armor's four, Worn goes under the selects and ×
+     keeps its place: armor's four need 213px beside a select that shows "Commercial" whole (113px). */
+  .gear-cart > .gear-lines { container: gear-lines / inline-size; }
+  .gear-controls {
+    display: grid;
+    flex: 1 0 100%;
+    grid-template-columns: 28px 20px 28px minmax(0, 1fr) auto 28px;
+    grid-template-areas: "less qty more selects worn remove";
+    align-items: center;
+    gap: 4px;
+
+    > [data-delta="-1"] { grid-area: less; }
+    > .gear-qty { grid-area: qty; }
+    > [data-delta="1"] { grid-area: more; }
+    > .gear-selects { grid-area: selects; }
+    > .sf-switch { grid-area: worn; }
+    > .gear-remove { grid-area: remove; }
+  }
+  @container gear-lines (width < 335px) {
+    .gear-controls {
+      grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
+      grid-template-areas: "less qty more selects remove" ". . . worn .";
+      > .sf-switch { justify-self: start; }
+    }
+  }
+  /* Narrower still, the selects take a row of their own under the buttons and Worn moves up beside
+     the quantity. "Paid with" needs 179px for "Free · item level 14 slot", which armor's row only
+     leaves from 392px of cart line; a lone grade needs 113px, which the row above leaves from
+     233px. */
+  @container gear-lines (width < 400px) {
+    .gear-controls:has(.gear-slot-select) {
+      grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
+      grid-template-areas: "less qty more worn remove" "selects selects selects selects selects";
+      > .sf-switch { justify-self: start; }
+    }
+  }
+  @container gear-lines (width < 240px) {
+    .gear-controls {
+      grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
+      grid-template-areas: "less qty more worn remove" "selects selects selects selects selects";
+      > .sf-switch { justify-self: start; }
+    }
+  }
+  /* Under 213px the buttons, Worn and × no longer fit one row: Worn takes the next one. */
+  @container gear-lines (width < 215px) {
+    .gear-controls:has(> .sf-switch) {
+      grid-template-areas: "less qty more . remove" "worn worn worn worn worn" "selects selects selects selects selects";
+    }
+  }
+  /* Grade and slot side by side only where both read whole: each starts at the width of its
+     longest option, so they wrap before either is cut. Short labels ("Com") would fit, but a value
+     the player cannot read whole is the very thing this avoids. */
+  .gear-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+    .sf-select { flex: 1 1 auto; min-width: 0; }
+  }
+  /* Core's button colours (a red hover) do not belong here: the shared button's fill and border, unchamfered. */
+  .gear-step {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text-1);
+    font-family: var(--font-data);
+    line-height: 1;
+    &:is(:hover, :focus-visible) { background: var(--bg-card); border-color: var(--text-3); color: var(--text-1); }
+  }
+  .gear-qty { color: var(--text-1); font-family: var(--font-data); text-align: center; }
+
+  .gear-sum {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px 12px;
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-strong);
+    dt { color: var(--text-2); }
+    dd { margin: 0; color: var(--text-1); font-family: var(--font-data); text-align: right; }
+    dd.is-over { color: var(--pending); }
+  }
+
+  .sheet-gear {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin-top: 8px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 13px;
+    .is-over { color: var(--pending); }
+  }
+
+  /* ---------------------------------------- */
+  /*  Level plan                              */
+  /* ---------------------------------------- */
+
+  /* Done levels are grey, planned ones filled, a level that still needs a choice has a dashed
+     gold outline, an empty one is raised; the level shown is the one violet column.
+
+     Why the bar looks like this. The button used to centre its content, so a level with five
+     chips had its number 33px above one with two: content now starts at the top and the 20
+     numbers share one baseline. The bar is about 188px tall and leaves the level itself little
+     room at 1366x768, so nothing here may grow. The chip letters are 13px, one step over the
+     shared 12px mono labels, because the columns are only about 19-23px wide and 13px is what
+     makes the letters readable there; the chip's `line-height` keeps it at the 19.6px it was,
+     border included. The legend's marks are 8x16px, a column in small, because 12px squares
+     with a border read as checkboxes.
+     What lost: full words on the chips (they do not fit a column, and each chip has its name
+     as a tooltip); one row of chips per kind of choice so that S always lines up with S (up to
+     nine rows, most of them empty); larger columns in two rows of ten (twice the height). */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-columns {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline-level {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    justify-content: flex-start;
+    min-height: 92px;
+    padding: 4px 3px 6px;
+    background: var(--bg-raised);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--text-2);
+
+    &:hover { border-color: var(--border-strong); }
+    &.is-done { background: var(--bg-card); color: var(--text-3); }
+    &.is-planned { background: var(--fill-planned); color: var(--text-1); }
+    &.is-needs { background: var(--bg-card); border: 1px dashed var(--pending); }
+    &.is-current { border: 1px solid var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
+    /* Not violet: on a planned level's fill violet is under 4.5:1, and the border already says current. */
+    &.is-current .timeline-number { color: var(--text-1); }
+  }
+
+  /* Where a choice is made the bar is only the level numbers, so the list below it keeps the
+     height. Level state still shows: the columns keep their fills and borders, and the current
+     one its violet top edge. The overview, which is where the chips are read, keeps them. The bar
+     itself stays on these pages: it is how a player moves between levels and sees where they are. */
+  .timeline.is-compact {
+    .timeline-level { min-height: 0; padding-bottom: 4px; }
+  }
+
+  .timeline-number {
+    font-family: var(--font-data);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .timeline-chips {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .chip {
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    color: var(--text-2);
+    font-family: var(--font-data);
+    font-size: 13px;
+    line-height: 17.6px;
+    text-align: center;
+
+    &.is-planned { background: var(--bg-app); border-color: var(--bg-app); color: var(--text-1); }
+    &.is-pending { border-style: dashed; border-color: var(--pending); color: var(--pending); }
+  }
+
+  .timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    color: var(--text-2);
+    font-size: 13px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-swatch {
+    width: 8px;
+    height: 16px;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: var(--bg-raised);
+    &.is-done { background: var(--bg-card); border: 1px solid var(--border-strong); }
+    &.is-planned { background: var(--fill-planned); }
+    &.is-needs { background: var(--bg-card); border: 1px dashed var(--pending); }
+  }
+  /* The keys line is a sentence, so it takes the text font; the data font is for numbers and
+     short labels. The mono labels beside it stay at 11–12px: the shared SF2e design rules set
+     that size for every module, and a change to it is made there, not here. */
+  .legend-keys { margin-left: auto; font-family: var(--font-text); font-size: 13px; }
+
+  .level-note { margin: 0 0 12px; color: var(--text-2); }
+  .group-count { margin-left: 8px; color: var(--text-2); letter-spacing: 0.04em; text-transform: none; }
+
+  .level-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    .feat-prereq { padding: 0 12px; }
+  }
+
+  .level-item {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 42px;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-2);
+    text-align: left;
+
+    &:hover { border-color: var(--border-strong); }
+    &.is-open { border: 1px dashed var(--pending); }
+    &.is-open .level-item-value { color: var(--pending); }
+    i { color: var(--text-3); font-size: 12px; }
+  }
+  .level-item-label { color: var(--text-2); font-family: var(--font-data); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .level-item-value { color: var(--text-1); font-weight: 500; }
+
+  /* Bonus feats: a GM's grant, with the plan's note on why */
+  .bonus-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0 12px;
+    color: var(--text-2);
+    .sf-input { flex: 1 1 auto; }
+  }
+  /* Block-level, as core's own buttons are: inline, its margin stops collapsing with the list below. */
+  .bonus-add { display: flex; margin-top: 8px; }
+
+  .level-skills .skill-row .skill-mod { color: var(--text-2); font-family: var(--font-text); font-size: 13px; }
+
+  .level-boosts {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .level-boost {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: auto;
+    padding: 10px 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-2);
+
+    &:hover { border-color: var(--border-strong); }
+  }
+  .level-boost-name { font-family: var(--font-data); font-size: 12px; letter-spacing: 0.12em; }
+  .level-boost-mod { font-family: var(--font-data); font-size: 14px; }
+
+  .level-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+  .level-stat {
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    dt { color: var(--text-2); font-family: var(--font-data); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    dd { margin: 2px 0 0; color: var(--text-2); font-family: var(--font-data); font-size: 14px; }
+    b { color: var(--text-2); font-weight: 500; }
+    &.is-changed b { color: var(--text-1); font-weight: 600; }
+  }
+}
+
+/* -------------------------------------------- */
+/*  Companions                                  */
+/* -------------------------------------------- */
+
+.sf2e-builder {
+  .companion-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .sf-input { flex: 1 1 auto; height: 34px; }
+    .sf-btn { height: 34px; }
+    img {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+  }
+  .companion-same { margin: 0; color: var(--text-2); }
+}
+
+/* -------------------------------------------- */
+/*  Drone                                       */
+/* -------------------------------------------- */
+
+.sf2e-builder {
+  /* One scrolling column: the picks, then each grade's list. */
+  .drone-column { padding-right: 8px; }
+  .drone-list { margin: 0; padding: 0; list-style: none; }
+  .drone-from { margin: 0; color: var(--text-2); font-size: 13px; }
+
+  .drone-choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .drone-chassis { color: var(--text-1); font-weight: 600; }
+  .drone-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+  }
+
+  .drone-picked {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .drone-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    /* One line's height whether or not it holds a select or a mark, so answering its choice moves nothing. */
+    height: 42px;
+    padding: 6px 6px 6px 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    .sf-select { flex: 0 1 auto; min-width: 0; }
+    /* A requirement's mark sits on the line beside the name; its reason is on the option's row. */
+    .feat-prereq { flex: 0 1 auto; min-width: 0; margin-top: 0; white-space: nowrap; }
+    .feat-prereq > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
+    .prereq-label { display: none; }
+    /* A pick this level no longer gives blocks finishing it. */
+    &.is-misfit { border-color: var(--pending); }
+  }
+  /* The name keeps its width; a requirement's mark gives way first. */
+  .drone-pick-name { flex: 1 0 auto; white-space: nowrap; color: var(--text-1); }
+  .drone-remove {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-2);
+    line-height: 1;
+    cursor: pointer;
+    &:hover { border-color: var(--border-strong); color: var(--text-1); }
+    /* Read-only once the drone has this level: nothing to remove. */
+    &:disabled { display: none; }
+  }
+  /* Read-only answers read as text, not as menus to open. */
+  :is(.drone-choices, .drone-pick) .sf-select:has(select:disabled) {
+    select {
+      padding-right: 8px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-2);
+      cursor: default;
+    }
+    > i { display: none; }
+  }
+
+  /* The live sheet's Character and drone tabs. */
+  .sheet-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 12px 20px 0;
+  }
+  .sheet-empty { margin: 0; color: var(--text-2); line-height: 1.5; }
+  .sheet-stats {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    margin: 16px 0 0;
+    dt {
+      color: var(--text-2);
+      font-family: var(--font-data);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+    dd { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+  }
+  .drone-num { color: var(--text-1); font-family: var(--font-data); }
+
+  /* ---------------------------------------- */
+  /*  Choice states                           */
+  /* ---------------------------------------- */
+
+  /* One look per state on every control that holds a choice, after the components so it wins
+     over their own hover and base rules. Selected by the player: violet border, tint and glow,
+     plus a check, filled dot or SELECTED flag. Granted by a source: a lock and a "Granted by"
+     chip, full-contrast text, nothing to click. Available is the control as drawn above.
+     Unavailable is dashed and says why on hover; its text is never faded below --text-3. The
+     selected card draws the same look through its chamfer (.choice.is-selected). A conflict is
+     the warning of the checklist (.is-duplicate). */
+  :is(.feat-row, .skill-row, .language-chip, .board-cell, .gear-tab, .level-boost) {
+    &.is-selected {
+      background-color: var(--bg-card);
+      background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      color: var(--text-1);
+    }
+    &.is-granted {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+      color: var(--text-1);
+      cursor: default;
+    }
+    &.is-unavailable {
+      /* Solid, not transparent: the dust drifts behind the page and text never sits on it. --bg-callout is
+         darker than the --bg-card of an available row, so it reads as recessed next to it. */
+      background: var(--bg-callout);
+      border: 1px dashed var(--border-dashed);
+      box-shadow: none;
+      color: var(--text-3);
+      cursor: not-allowed;
+      opacity: 1;
+      &:hover { border-color: var(--border-dashed); }
+    }
+  }
+  .is-unavailable :is(.feat-name, .skill-name, .feat-meta, .skill-attr, .skill-source) { color: var(--text-3); }
+  .is-selected .choice-flag { color: var(--accent); }
+  /* The "Selected" flag must not make its row taller than the unselected ones: a pick would move every row under it. */
+  .feat-head .choice-flag { line-height: 1; }
+
+  /* A spell pick that no longer fits blocks finishing: its border is the page's one gold. */
+  .feat-row.is-misfit { border-color: var(--pending); }
+
+  .state-check { color: var(--accent); font-size: 12px; }
+  /* A language chip always holds its check, hidden until selected, so selecting one resizes nothing. */
+  .language-chip:not(.is-selected) .state-check { visibility: hidden; }
+  .state-lock { color: var(--text-2); font-size: 12px; }
+  .state-ban { color: var(--text-3); font-size: 12px; }
+  .feat-head > :is(.state-lock, .state-ban) { align-self: center; }
+
+  .granted-chip {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* Hover on a row that can be picked lifts it 1px and lights its border (rules.md). Selected,
+     granted and unavailable rows do not move; a conflict or misfit keeps its coloured border. */
+  :is(.feat-row, .skill-row, .level-item, .level-boost):not(.is-selected, .is-granted, .is-unavailable, .is-duplicate, .is-misfit, .is-open):hover {
+    border-color: var(--border-lit);
+  }
+
+  /* The lift itself exists only without a reduced-motion preference: no transform, no transition. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.choice, .feat-row, .skill-row, .level-item, .level-boost) { transition: transform var(--motion-fast) var(--ease-out); }
+    .choice:not(.is-selected):hover,
+    :is(.feat-row, .skill-row, .level-item, .level-boost):not(.is-selected, .is-granted, .is-unavailable):hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Interface effects (rules.md, Motion): one-shot answers to a page opening and a pick, off with
+     the "Interface effects" setting (.no-fx) and under reduced motion. The busy spinner, the page
+     fade and the hover lift are feedback, not effects: neither switch governs them. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* A page's cards rise in once. The gate is .is-entering, which only a page opening sets and
+       which goes once the cards are up (or at the first keystroke in the filter): a pick, a
+       re-render and a card a filter shows again rebuild or reveal the same cards without it. Only
+       the first eight of a group: a page can hold 170, and the rest are below the fold. */
+    &:not(.no-fx) .step-body.is-entering .choice-grid > .choice:nth-child(-n+8) {
+      animation: sf2e-builder-card-in 320ms var(--ease-out) both;
+      animation-delay: calc(min(var(--card-order), 6) * 40ms);
+    }
+
+    /* The card just picked is crossed once by a violet band. z-index -1 inside the isolated inner
+       box paints it over the box's own background and under its text; the selected box's chamfer
+       clip-path clips it. */
+    &:not(.no-fx) .choice.is-just-picked .choice-inner { isolation: isolate; }
+    &:not(.no-fx) .choice.is-just-picked .choice-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(100deg, transparent 30%, var(--fx-sweep) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: sf2e-builder-sweep 1.1s 50ms var(--ease-out) forwards;
+      pointer-events: none;
+    }
+  }
+
+  /* A number of the summary that changed fades in once (it never counts: the whole panel changes in
+     one task). .is-changed sits only on elements the render just created, so nothing replays. */
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(.no-fx) .builder-sheet [data-number].is-changed { animation: sf2e-builder-number 300ms ease-out; }
+  }
+
+  /* The two loops are decoration, so each runs where no text is and moves with transform alone
+     (animating background-position would repaint its whole box every frame, and the dust's box is
+     most of the center column). They sit under the same two switches as the one-shots. Effects
+     are never killed by one blanket "animation: none !important": that would also stop the busy
+     spinner, which is feedback. They are written as the effect, so reduced motion and
+     "Interface effects" off leave them undrawn instead of stopped. Not done on purpose: a fill on
+     the rail's current step (the rail already says what is left in words and the summary has a
+     steps bar) and a shimmer on Continue (decoration on the one button that must read as stable). */
+  .fx-dust { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A bright segment travels along the header's violet line; the line's own ::after stays.
+       .window-content clips what leaves the header. 460% = 100% / 28% + 100% of its own width. */
+    &:not(.no-fx) .builder-header::before {
+      content: "";
+      position: absolute;
+      inset: auto auto 0 0;
+      width: 28%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--fx-scan), transparent);
+      transform: translateX(-100%);
+      pointer-events: none;
+      animation: sf2e-builder-scan 8s linear infinite;
+    }
+
+    /* Dust sits in the step body's grid cell, under it, like the well's glow and grain. The center
+       column's head, tools and foot are text on a solid fill, so dust on .builder-main itself
+       would sit under text. It shows only where the well shows (between cards, between the list
+       and the details panel, on a short page). Neutral on purpose: violet decorates one thing, the
+       header's line. Each layer moves by whole tiles, so the loop has no jump. */
+    &:not(.no-fx) .fx-dust {
+      display: block;
+      grid-column: 1;
+      grid-row: 3;
+      margin-top: 12px;
+      position: relative;
+      overflow: hidden;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse closest-side, black, transparent);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -166px;
+        background-image: radial-gradient(var(--fx-dust) 1px, transparent 1.2px);
+        animation: 90s linear infinite;
+      }
+      &::before { background-size: 46px 46px; animation-name: sf2e-builder-dust-a; }
+      &::after { background-size: 83px 83px; animation-name: sf2e-builder-dust-b; }
+    }
+  }
+}
+
+@keyframes sf2e-builder-number {
+  from { opacity: 0.4; transform: translateY(-3px); }
+}
+
+@keyframes sf2e-builder-scan {
+  to { transform: translateX(460%); }
+}
+
+@keyframes sf2e-builder-dust-a {
+  to { transform: translate(46px, 92px); }
+}
+
+@keyframes sf2e-builder-dust-b {
+  to { transform: translate(-83px, 166px); }
+}
+
+@keyframes sf2e-builder-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes sf2e-builder-sweep {
+  to { transform: translateX(100%); }
+}
+
+@keyframes sf2e-builder-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sf2e-builder-flag {
+  0%, 60% { outline-color: var(--focus); }
+  100% { outline-color: transparent; }
+}
+
+@keyframes sf2e-builder-enter {
+  from { opacity: 0; }
+}
+
+/* The dialog "Create character" opens over the user's unfinished drafts: the shared dialog, with
+   one draft per row, since a row of buttons wraps each draft's name and progress. The newest draft
+   is the primary and stays on top, where the shared footer would put it last. */
+.sf2e-builder-resume {
+  max-width: 480px;
+
+  .form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* A long name wraps: on one line it pushed every button past the dialog's edge. */
+  .form-footer .sf-btn {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 32px;
+    padding-block: 6px;
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
+  }
+  &.sf-window.dialog .form-footer .sf-btn.is-primary { order: 0; }
+}
+
+/* The Actor Directory's button when no GM is connected: it keeps taking the click, which explains
+   itself in a notification, so Foundry's own "disabled" class (which swallows the click) is not
+   used. Outside the module's scope class, so no token reaches it: opacity and a dashed border,
+   no colour. */
+.sf2e-builder-unavailable {
+  opacity: 0.6;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+/* "Create character" while the draft and the window's first render are on their way. */
+.sf2e-builder-create[aria-busy="true"] { cursor: progress; }

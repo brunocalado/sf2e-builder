@@ -1,0 +1,19 @@
+<div class="feat-panel">
+  <ol class="feat-list details-list">
+    {{#each feats.rows}}
+    <li class="feat-row{{#if selected}} is-selected{{else if (eq prereqState "unmet")}} is-unmet{{/if}}" data-action="choose" data-index="{{index}}" data-uuid="{{uuid}}" data-search="{{search}}" data-details role="button" tabindex="0" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">
+      <div class="feat-head">
+        <span class="feat-name" data-detail-name>{{name}}</span>
+        <div class="feat-meta" data-detail>{{localize "SF2E_BUILDER.Feats.Level" level=level}}{{#if cost}} · {{cost}}{{/if}}{{#if traits}} · {{traits}}{{/if}}</div>
+        {{#if selected}}<span class="choice-flag">{{localize "SF2E_BUILDER.Card.Selected"}}</span>{{else if rarity}}<span class="choice-rarity">{{rarity}}</span>{{/if}}
+      </div>
+      {{> "modules/sf2e-builder/templates/builder/prereqs.hbs" prerequisites=prerequisites}}
+    </li>
+    {{else}}
+    <li class="feat-empty">{{localize "SF2E_BUILDER.Feats.None"}}</li>
+    {{/each}}
+    <li class="feat-empty filter-empty" data-noun="feats" hidden><span class="filter-empty-text"></span> <button type="button" class="sf-btn filter-clear" data-action="clearFilter"><span>{{localize "SF2E_BUILDER.Filter.Clear"}}</span></button></li>
+  </ol>
+  <p class="more-below" aria-hidden="true">{{localize "SF2E_BUILDER.List.MoreBelow"}}</p>
+  {{>"modules/sf2e-builder/templates/builder/details.hbs" details=page.details}}
+</div>

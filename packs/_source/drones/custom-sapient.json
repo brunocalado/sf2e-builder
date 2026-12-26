@@ -1,0 +1,56 @@
+{
+  "_id": "7LIsGHPVJrfJ50nj",
+  "_key": "!items!7LIsGHPVJrfJ50nj",
+  "name": "Sapient",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "sapient",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.abilities.int.mod",
+        "value": 0,
+        "priority": 60
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your robot companion has achieved sapience, though it has yet to become a fully autonomous being or gain a soul. It's no longer immune to mental damage, its Intelligence increases to +0, and it can attempt actions that require Intelligence, Wisdom, and Charisma. It can speak Common. Due to the stress of combat, you must still Command your robot companion in battle for it to act.</p><p><em>Advanced customization: the robot companion must be burly or deft (advanced) or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "advanced"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

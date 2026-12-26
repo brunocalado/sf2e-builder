@@ -1,0 +1,48 @@
+{
+  "_id": "HgOBoeYDKmt0qN4p",
+  "_key": "!items!HgOBoeYDKmt0qN4p",
+  "name": "Assistant",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "assistant",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Select one skill both you and your robot companion are trained in. If your robot companion is within reach, you gain a +1 circumstance bonus to checks with the selected skill.</p><p><em>Tactical customization: the robot companion must be tactical or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "tactical"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

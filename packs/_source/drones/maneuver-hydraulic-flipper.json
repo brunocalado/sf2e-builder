@@ -1,0 +1,40 @@
+{
+  "_id": "0pVRQCghFzIteJXN",
+  "_key": "!items!0pVRQCghFzIteJXN",
+  "name": "Hydraulic Flipper",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/TwoActions.webp",
+  "system": {
+    "slug": "hydraulic-flipper",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "offensive",
+    "description": {
+      "value": "<p>The robot companion makes a melee Strike. On a successful hit, it knocks the target prone.</p><p><em>Advanced maneuver of the powerful chassis: the robot companion learns it when it becomes burly or deft.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "BUxfbGffrGExPd8u",
+  "_key": "!items!BUxfbGffrGExPd8u",
+  "name": "Support (Tank Chassis)",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "support-tank-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "offensive",
+    "description": {
+      "value": "<p><strong>Requirements</strong> The creature is a robot companion.</p><p>Your robot companion supports you. You gain the following benefit. If the companion uses the Support action, the only other actions it can use on this turn are basic move actions to get into position to take advantage of the Support benefits; if it has already used any other action this turn, it can't Support you.</p><p><strong>Support Benefit</strong> Your robot companion assists you in battle. You gain a +1 circumstance bonus on your next attack roll to Strike a foe within the robot companion's melee reach. The bonus lasts until the first time you Strike or until the beginning of your next turn, whichever comes first.</p>"
+    },
+    "traits": {
+      "value": [],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "HbX96xap0ilzQoDN",
+  "_key": "!items!HbX96xap0ilzQoDN",
+  "name": "Support (Imitator Chassis)",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "support-imitator-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "offensive",
+    "description": {
+      "value": "<p><strong>Requirements</strong> The creature is a robot companion.</p><p>Your robot companion supports you. You gain the following benefit. If the companion uses the Support action, the only other actions it can use on this turn are basic move actions to get into position to take advantage of the Support benefits; if it has already used any other action this turn, it can't Support you.</p><p><strong>Support Benefit</strong> Your robot companion focuses on your target, distracting one enemy within the first range increment of its weapon or within its reach. Until the start of your next turn, your Strikes against that target that deal damage make the target off-guard until the start of your next turn.</p>"
+    },
+    "traits": {
+      "value": [],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

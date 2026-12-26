@@ -1,0 +1,148 @@
+{
+  "_id": "pEvynE76p0JpbKRS",
+  "_key": "!items!pEvynE76p0JpbKRS",
+  "name": "Advanced Robot Companion (Burly)",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "advanced-robot-companion-burly",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 2,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.athletics.rank",
+        "value": 2
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "unarmed-damage",
+        "slug": "burly-companion",
+        "value": 3
+      },
+      {
+        "key": "AdjustStrike",
+        "mode": "add",
+        "property": "traits",
+        "value": "magical",
+        "definition": [
+          "item:category:unarmed"
+        ]
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "robot-companion-burly-growth",
+        "toggleable": true,
+        "value": false,
+        "label": "Burly: grow one size"
+      },
+      {
+        "key": "CreatureSize",
+        "value": 1,
+        "maximumSize": "lg",
+        "predicate": [
+          "robot-companion-burly-growth"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.S195Su6N3LhI5PyN",
+        "predicate": [
+          "self:ancestry:imitator-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.zXbCjj1rgGBHOGXy",
+        "predicate": [
+          "self:ancestry:agile-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.0pVRQCghFzIteJXN",
+        "predicate": [
+          "self:ancestry:powerful-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.bi9hBKNonbWKjD4j",
+        "predicate": [
+          "self:ancestry:surveillance-chassis"
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.LIuuddf4tn9eCmxO",
+        "predicate": [
+          "self:ancestry:tank-chassis"
+        ]
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your tactical robot companion becomes an advanced robot companion, a burly companion.</p><ul><li>If it's Medium or smaller, it can grow by one size: this increase is optional for a robot companion (toggle it on the sheet).</li><li>Increase its Str modifier by 2 and its Dex, Con and Wis modifiers by 1.</li><li>Increase its proficiency rank in Athletics to expert.</li><li>It deals 3 additional damage with its unarmed attacks. Its attacks become magical for the purpose of ignoring resistances.</li><li>It learns the advanced maneuver for its chassis.</li><li>It gains one advanced customization.</li></ul>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-advancement"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

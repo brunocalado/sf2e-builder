@@ -1,0 +1,35 @@
+<div class="skill-panel">
+  <ul class="skill-list">
+    {{#each skills.rows}}
+    <li>
+      {{#if (eq status "unavailable")}}
+      <div class="skill-row is-unavailable" data-tooltip="{{localize "SF2E_BUILDER.State.Full.skills"}}">
+      {{else}}
+      <button type="button" class="skill-row is-{{status}}" data-action="skill" data-skill="{{slug}}" aria-pressed="{{#if (or (eq status "selected") (eq status "duplicate"))}}true{{else}}false{{/if}}"{{#if (eq status "granted")}} aria-disabled="true"{{/if}}{{#if source}} data-tooltip="{{source}}"{{/if}}{{#if (eq status "duplicate")}} aria-describedby="finish-skill-{{slug}}"{{/if}}>
+      {{/if}}
+        {{#if (eq status "duplicate")}}<i class="fa-solid fa-triangle-exclamation skill-warn" aria-hidden="true"></i>{{else if (eq status "granted")}}<i class="fa-solid fa-lock state-lock" aria-hidden="true"></i>{{else if (eq status "unavailable")}}<i class="fa-solid fa-ban state-ban" aria-hidden="true"></i>{{else}}<span class="skill-mark" aria-hidden="true"></span>{{/if}}
+        <span class="skill-name">{{label}} <span class="skill-attr">{{attribute}}</span></span>
+        <span class="skill-source">{{#if source}}<span class="granted-chip">{{source}}</span>{{/if}}</span>
+        <span class="skill-mod">{{mod}}</span>
+      {{#if (eq status "unavailable")}}</div>{{else}}</button>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Skills.Lores"}}</h2>
+  <ul class="skill-list">
+    {{#each skills.fixedLores}}
+    <li><div class="skill-row is-granted" tabindex="0" data-tooltip="{{source}}"><i class="fa-solid fa-lock state-lock" aria-hidden="true"></i><span class="skill-name">{{name}}</span><span class="skill-source"><span class="granted-chip">{{source}}</span></span><span class="skill-mod"></span></div></li>
+    {{/each}}
+    {{#each skills.lores}}
+    <li><div class="skill-row {{#if duplicate}}is-duplicate{{else}}is-selected{{/if}}" data-lore="{{index}}" data-tooltip="{{name}}"{{#if duplicate}} aria-describedby="finish-lore-{{index}}"{{/if}}>{{#if duplicate}}<i class="fa-solid fa-triangle-exclamation skill-warn" aria-hidden="true"></i>{{else}}<span class="skill-mark" aria-hidden="true"></span>{{/if}}<span class="skill-name">{{name}}</span><span class="skill-source"></span><button type="button" class="lore-remove" data-action="removeLore" data-index="{{index}}" aria-label="{{localize "SF2E_BUILDER.Skills.RemoveLore" name=name}}"><i class="fa-solid fa-xmark" inert></i></button></div></li>
+    {{/each}}
+  </ul>
+  {{!-- Without a class there is no pick to use or to free, so no field either. --}}
+  {{#if skills.allowed}}
+  <div class="lore-add">
+    <input class="sf-input" type="text" maxlength="60"{{#unless skills.canAddLore}} disabled{{/unless}} placeholder="{{localize "SF2E_BUILDER.Skills.LorePlaceholder"}}" aria-label="{{localize "SF2E_BUILDER.Skills.LorePlaceholder"}}">
+    <button type="button" class="sf-btn" data-action="addLore"{{#unless skills.canAddLore}} disabled{{/unless}}><span>{{localize "SF2E_BUILDER.Skills.AddLore"}}</span></button>
+  </div>
+  {{#unless skills.canAddLore}}<p class="lore-full">{{localize "SF2E_BUILDER.Skills.LoreFull"}}</p>{{/unless}}
+  {{/if}}
+</div>

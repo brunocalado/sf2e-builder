@@ -1,0 +1,48 @@
+{
+  "_id": "3xX5idycUxKcGMAn",
+  "_key": "!items!3xX5idycUxKcGMAn",
+  "name": "Integrated Weapon Mount",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "integrated-weapon-mount",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your robot companion has one weapon mount. You can install (or uninstall) a weapon into this weapon mount as a 10-minute activity with the manipulate trait. A one-handed weapon requires one weapon mount, while a two-handed weapon requires two weapon mounts. When a weapon is installed in this weapon mount, your robot companion is wielding the weapon, can't be Disarmed of the weapon, and can Interact to reload the weapon (when it does, Interact loses the manipulate trait and doesn't require hands). You can take this customization repeatedly, gaining an additional weapon mount each time.</p><p><em>Commercial customization: any robot companion can have it. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "commercial"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_id": "fni4bo1JxLlXDBfl",
+  "_key": "!items!fni4bo1JxLlXDBfl",
+  "name": "Emergency Repair",
+  "type": "feat",
+  "img": "systems/sf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "emergency-repair",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "description": {
+      "value": "<p>Once every 10 minutes, your robot companion can use a single action to initiate an emergency repair sequence, restoring Hit Points equal to its level. If your robot companion is superior, it instead restores Hit Points equal to twice its level.</p><p><em>Advanced customization: the robot companion must be burly or deft (advanced) or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "advanced"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

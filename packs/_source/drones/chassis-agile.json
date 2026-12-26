@@ -1,0 +1,154 @@
+{
+  "_id": "K9vTdyXYbO5AWjZR",
+  "_key": "!items!K9vTdyXYbO5AWjZR",
+  "name": "Agile Chassis",
+  "type": "ancestry",
+  "img": "systems/sf2e/icons/default-icons/ancestry.svg",
+  "system": {
+    "slug": "agile-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Strike",
+        "category": "unarmed",
+        "label": "Blade",
+        "slug": "blade",
+        "traits": [
+          "agile",
+          "finesse",
+          "versatile-p"
+        ],
+        "damage": {
+          "base": {
+            "damageType": "slashing",
+            "dice": 1,
+            "die": "d6"
+          }
+        },
+        "replaceBasicUnarmed": true
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 3,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.int.mod",
+        "value": -4,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.cha.mod",
+        "value": -1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 1,
+        "priority": 10
+      },
+      {
+        "key": "BaseSpeed",
+        "selector": "climb",
+        "value": 20
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "chassisSize",
+        "prompt": "Select the chassis's size.",
+        "choices": [
+          {
+            "label": "Small",
+            "value": "sm"
+          },
+          {
+            "label": "Medium",
+            "value": "med"
+          }
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "{item|flags.system.rulesSelections.chassisSize}"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.IhtA75uTnoGn8x64"
+      }
+    ],
+    "description": {
+      "value": "<p>Your companion is lightweight and built for agility.</p><p><strong>Size</strong> Small or Medium<br><strong>Unarmed Attacks</strong> blade (agile, finesse, versatile-p), 1d6 slashing<br><strong>Attribute Modifiers</strong> Str +1, Dex +3, Con +2, Int –4, Wis +2, Cha –1<br><strong>Hit Points</strong> 6<br><strong>Skill</strong> Stealth<br><strong>Senses</strong> low-light vision<br><strong>Speed</strong> 40 feet, climb 20 feet</p><p><strong>Support Benefit</strong> An item or weapon the robot companion is carrying is launched up to 20 feet into the air. You Interact to catch the item.</p><p><strong>Advanced Maneuver</strong> Surgical Strike</p><p><em>The attribute modifiers come from this chassis's rules: the robot companion keeps its own attribute modifiers at 0 (manual mode).</em></p>"
+    },
+    "hp": 6,
+    "size": "med",
+    "speed": 40,
+    "reach": 5,
+    "hands": 2,
+    "vision": "low-light-vision",
+    "traits": {
+      "value": [
+        "minion",
+        "construct",
+        "robot",
+        "tech"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "drone-chassis"
+      ]
+    },
+    "boosts": {},
+    "flaws": {},
+    "items": {},
+    "languages": {
+      "value": [],
+      "custom": ""
+    },
+    "additionalLanguages": {
+      "count": 0,
+      "value": [],
+      "custom": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

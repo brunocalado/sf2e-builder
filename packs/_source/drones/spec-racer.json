@@ -1,0 +1,86 @@
+{
+  "_id": "qKLnsRBdbssnCscy",
+  "_key": "!items!qKLnsRBdbssnCscy",
+  "name": "Specialization: Racer",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "racer-specialization",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "racerSpeed",
+        "prompt": "Select the Speed that gains the bonus.",
+        "choices": [
+          {
+            "label": "Land",
+            "value": "land"
+          },
+          {
+            "label": "Swim",
+            "value": "swim"
+          },
+          {
+            "label": "Fly",
+            "value": "fly"
+          }
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "{item|flags.system.rulesSelections.racerSpeed}-speed",
+        "type": "status",
+        "value": 10
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.fortitude.rank",
+        "value": 4
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 1,
+        "priority": 20
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your companion races. It gains a +10-foot status bonus to its land Speed, swim Speed, or fly Speed (your choice). Its proficiency in Fortitude saves increases to legendary, and its Constitution modifier increases by 1.</p><p><em>A robot companion gains a specialization when it becomes superior; Superior Drone taken again adds a different one.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-specialization"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

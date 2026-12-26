@@ -1,0 +1,18 @@
+<div class="language-panel">
+  <h2 class="group-label">{{localize "SF2E_BUILDER.Languages.Known"}}</h2>
+  <ul class="language-known">
+    {{#each languages.granted}}<li class="language-chip is-granted"><i class="fa-solid fa-lock state-lock" aria-hidden="true"></i><span class="language-name">{{label}}</span><span class="granted-chip">{{localize "SF2E_BUILDER.State.GrantedBy" source=source}}</span></li>{{/each}}
+  </ul>
+  {{#each languages.groups}}
+  <h2 class="group-label">{{label}}</h2>
+  <div class="language-grid">
+    {{#each languages}}
+    {{#if (eq status "unavailable")}}
+    <span class="language-chip is-unavailable" data-tooltip="{{localize "SF2E_BUILDER.State.Full.languages"}}"><i class="fa-solid fa-ban state-ban" aria-hidden="true"></i>{{label}}</span>
+    {{else}}
+    <button type="button" class="language-chip is-{{status}}" data-action="language" data-language="{{slug}}" aria-pressed="{{#if (eq status "selected")}}true{{else}}false{{/if}}"><i class="fa-solid fa-check state-check" aria-hidden="true"></i>{{label}}</button>
+    {{/if}}
+    {{/each}}
+  </div>
+  {{/each}}
+</div>

@@ -1,0 +1,120 @@
+{
+  "_id": "xF5fGrUvMV7rrQxM",
+  "_key": "!items!xF5fGrUvMV7rrQxM",
+  "name": "Surveillance Chassis",
+  "type": "ancestry",
+  "img": "systems/sf2e/icons/default-icons/ancestry.svg",
+  "system": {
+    "slug": "surveillance-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Strike",
+        "category": "unarmed",
+        "label": "Spark",
+        "slug": "spark",
+        "traits": [],
+        "damage": {
+          "base": {
+            "damageType": "electricity",
+            "dice": 1,
+            "die": "d4"
+          }
+        },
+        "replaceBasicUnarmed": true,
+        "range": {
+          "increment": 30
+        }
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 3,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.int.mod",
+        "value": -4,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 3,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 1,
+        "priority": 10
+      },
+      {
+        "key": "BaseSpeed",
+        "selector": "fly",
+        "value": 20
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.i7py00cZsZLIsBLc"
+      }
+    ],
+    "description": {
+      "value": "<p>Your companion is small and lightweight to enable flight and more easily pass unseen.</p><p><strong>Size</strong> Small<br><strong>Unarmed Attacks</strong> spark, 1d4 electricity, range increment 30 feet<br><strong>Attribute Modifiers</strong> Str +0, Dex +3, Con +1, Int –4, Wis +3, Cha +0<br><strong>Hit Points</strong> 4<br><strong>Skill</strong> Stealth<br><strong>Senses</strong> darkvision<br><strong>Speed</strong> 25 feet, fly 20 feet</p><p><strong>Support Benefit</strong> Your robot companion is alert and ready to warn you of danger. Until the end of your next turn, creatures adjacent to the surveillance chassis can't flank you or cause you to become off-guard.</p><p><strong>Advanced Maneuver</strong> Blinding Spotlight</p><p><em>The attribute modifiers come from this chassis's rules: the robot companion keeps its own attribute modifiers at 0 (manual mode).</em></p>"
+    },
+    "hp": 4,
+    "size": "sm",
+    "speed": 25,
+    "reach": 5,
+    "hands": 2,
+    "vision": "darkvision",
+    "traits": {
+      "value": [
+        "minion",
+        "construct",
+        "robot",
+        "tech"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "drone-chassis"
+      ]
+    },
+    "boosts": {},
+    "flaws": {},
+    "items": {},
+    "languages": {
+      "value": [],
+      "custom": ""
+    },
+    "additionalLanguages": {
+      "count": 0,
+      "value": [],
+      "custom": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

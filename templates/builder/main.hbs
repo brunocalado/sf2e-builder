@@ -1,0 +1,129 @@
+<main class="builder-main">
+  {{#if created}}
+  <div class="create-done" role="status">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+    <p>{{created}}</p>
+  </div>
+  {{else if locked}}
+  <header class="step-head">
+    <h1>{{locked.title}}</h1>
+    <p>{{locked.text}}</p>
+    {{#if locked.where}}<p>{{locked.where}}</p>{{/if}}
+  </header>
+  <div class="step-body">
+    {{> "modules/sf2e-builder/templates/builder/review-cards.hbs" review=locked.cards}}
+  </div>
+  {{else}}
+  <header class="step-head">
+    <div class="eyebrow">{{page.eyebrow}}</div>
+    <div class="step-title-row">
+      <h1>{{page.title}}</h1>
+      <div class="step-tools">
+        {{#if page.filter}}
+        <label class="sf-search choice-filter">
+          <i class="fa-solid fa-magnifying-glass" inert></i>
+          <input class="sf-input" type="search" value="{{filter}}" placeholder="{{page.filterLabel}}" aria-label="{{page.filterLabel}}">
+        </label>
+        {{#if page.gear}}<button type="button" class="sf-switch" role="switch" data-action="gearAffordable" aria-checked="{{#if page.gear.affordable}}true{{else}}false{{/if}}"><span class="track"><span class="knob"></span></span>{{localize "SF2E_BUILDER.Gear.Affordable"}}</button>{{/if}}
+        {{/if}}
+        {{#if page.canCompare}}<button type="button" class="sf-btn" data-action="compare" aria-pressed="{{#if page.compare}}true{{else}}false{{/if}}"><span>{{#if page.compare}}{{localize "SF2E_BUILDER.Compare.Close"}}{{else}}{{localize "SF2E_BUILDER.Compare.Open"}}{{/if}}</span></button>{{/if}}
+        {{!-- Last of the tools, so its popover, anchored to its right edge, opens leftwards over the page.
+             The tooltip goes up: below, it would sit on the open popover's text. --}}
+        {{#unless page.timeline}}
+        <details class="why">
+          <summary aria-label="{{localize "SF2E_BUILDER.Page.WhyLabel"}}" data-tooltip="{{localize "SF2E_BUILDER.Page.WhyLabel"}}" data-tooltip-direction="UP">
+            <svg class="why-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+            <svg class="why-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </summary>
+          <p>{{page.why}}</p>
+        </details>
+        {{/unless}}
+      </div>
+    </div>
+    {{#if page.intro}}<p>{{page.intro}}</p>{{/if}}
+  </header>
+  {{#if page.timeline}}
+  {{> "modules/sf2e-builder/templates/builder/timeline.hbs" timeline=page.timeline}}
+  {{/if}}
+  <div class="fx-dust" aria-hidden="true"></div>
+  <div class="step-body{{#if page.cards}} is-feats{{/if}}{{#if page.feats}} is-feats{{/if}}{{#if page.spells}} is-feats{{/if}}{{#if page.gear}} is-feats{{/if}}{{#if page.companion}} is-feats{{/if}}{{#if page.drone}} is-feats{{/if}}">
+    {{#if page.board}}
+    {{> "modules/sf2e-builder/templates/builder/board.hbs" board=page.board}}
+    {{else if page.skills}}
+    {{> "modules/sf2e-builder/templates/builder/skills.hbs" skills=page.skills}}
+    {{else if page.languages}}
+    {{> "modules/sf2e-builder/templates/builder/languages.hbs" languages=page.languages}}
+    {{else if page.gear}}
+    {{> "modules/sf2e-builder/templates/builder/equipment.hbs" gear=page.gear}}
+    {{else if page.level}}
+    {{> "modules/sf2e-builder/templates/builder/level.hbs" level=page.level}}
+    {{else if page.bonus}}
+    <div class="level-panel">{{> "modules/sf2e-builder/templates/builder/bonus-feats.hbs" bonus=page.bonus}}</div>
+    {{else if page.review}}
+    {{> "modules/sf2e-builder/templates/builder/review.hbs" review=page.review}}
+    {{else if page.spells}}
+    {{> "modules/sf2e-builder/templates/builder/spells.hbs" spells=page.spells}}
+    {{else if page.companion}}
+    {{> "modules/sf2e-builder/templates/builder/companion.hbs" companion=page.companion}}
+    {{else if page.drone}}
+    {{> "modules/sf2e-builder/templates/builder/drone.hbs" drone=page.drone}}
+    {{else if page.feats}}
+    {{> "modules/sf2e-builder/templates/builder/feats.hbs" feats=page.feats}}
+    {{else if page.compare}}
+    <div class="compare">
+      <table>
+        <thead><tr><td style="--label-chars: {{page.compare.labelChars}}"></td>{{#each page.compare.columns}}<th scope="col"{{#if selected}} class="is-chosen"{{/if}}><span>{{name}}</span><button type="button" class="sf-btn compare-choose{{#if selected}} is-selected{{/if}}" data-action="choose" data-index="{{index}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"><span>{{#if selected}}{{localize "SF2E_BUILDER.Card.Selected"}}{{else}}{{localize "SF2E_BUILDER.Compare.Choose"}}{{/if}}</span></button></th>{{/each}}</tr></thead>
+        <tbody>
+          {{#each page.compare.rows}}
+          {{#if wide}}
+          <tr class="compare-wide"><td colspan="{{@root.page.compare.span}}">
+            <h3 class="group-label">{{label}}</h3>
+            <dl>{{#each cells}}{{#if lines.length}}<div><dt{{#if chosen}} class="is-chosen"{{/if}}>{{name}}</dt><dd>{{#each lines}}<div>{{#if (and @first ../tradition)}}<span class="trad-dot trad-{{../tradition}}"></span>{{/if}}{{this}}</div>{{/each}}</dd></div>{{/if}}{{/each}}</dl>
+          </td></tr>
+          {{else}}
+          <tr><th scope="row">{{label}}</th>{{#each cells}}<td{{#if chosen}} class="is-chosen"{{/if}}>{{#each lines}}<div>{{#if (and @first ../tradition)}}<span class="trad-dot trad-{{../tradition}}"></span>{{/if}}{{this}}</div>{{/each}}</td>{{/each}}</tr>
+          {{/if}}
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <div class="choice-panel{{#if reading}} is-reading{{/if}}">
+      <div class="choice-column details-list">
+        {{#if page.empty}}<p class="step-empty">{{page.empty}}</p>{{/if}}
+        {{#each page.groups}}
+        {{#if label}}<h2 class="group-label">{{label}}</h2>{{/if}}
+        <div class="choice-grid">
+          {{#each cards}}
+          <article class="choice{{#if selected}} is-selected{{/if}}" data-action="choose" data-index="{{index}}" {{#if uuid}}data-uuid="{{uuid}}" {{/if}}data-search="{{search}}" data-details role="button" tabindex="0" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" style="--card-order: {{@index}}">
+            <div class="choice-inner">
+              <div class="choice-title">{{#if icon.img}}<img class="choice-icon" src="{{icon.img}}" alt="" aria-hidden="true" loading="lazy">{{else if icon.glyph}}<span class="choice-icon is-glyph" aria-hidden="true"><i class="fa-solid {{icon.glyph}}"></i></span>{{/if}}<h3 data-detail-name>{{name}}</h3>{{#if selected}}<span class="choice-flag">{{localize "SF2E_BUILDER.Card.Selected"}}</span>{{else if rarity}}<span class="choice-rarity">{{rarity}}</span>{{/if}}</div>
+              {{#if meta.length}}<div class="choice-meta" data-detail>{{#each meta}}{{#unless @first}}<span class="sep" aria-hidden="true">·</span>{{/unless}}{{#if tradition}}<span class="trad-dot trad-{{tradition}}"></span>{{/if}}<span>{{text}}</span>{{/each}}</div>{{/if}}
+              {{#if blurb}}<p class="choice-blurb">{{blurb}}</p>{{/if}}
+              {{#if detail}}<div class="choice-detail{{#if detailInText}} is-clipped{{/if}}"{{#unless detailInText}} data-detail{{/unless}}>{{detail}}</div>{{/if}}
+              {{> "modules/sf2e-builder/templates/builder/prereqs.hbs" prerequisites=prerequisites}}
+              {{#if fit}}<div class="choice-fit" data-detail><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>{{fit}}</div>{{/if}}
+            </div>
+          </article>
+          {{/each}}
+        </div>
+        {{/each}}
+        {{#if page.filter}}<p class="step-empty filter-empty" data-noun="{{page.filterNoun}}" hidden><span class="filter-empty-text"></span> <button type="button" class="sf-btn filter-clear" data-action="clearFilter"><span>{{localize "SF2E_BUILDER.Filter.Clear"}}</span></button></p>{{/if}}
+      </div>
+      <p class="more-below" aria-hidden="true">{{localize "SF2E_BUILDER.List.MoreBelow"}}</p>
+      {{> "modules/sf2e-builder/templates/builder/details.hbs" details=page.details}}
+    </div>
+    {{/if}}
+  </div>
+  <footer class="step-foot">
+    {{#if back}}<button type="button" class="sf-btn" data-action="back" {{#unless back.enabled}}disabled{{/unless}}><span>{{localize "SF2E_BUILDER.Foot.Back"}}</span></button>{{/if}}
+    <p>{{page.context}}</p>
+    {{#if create}}
+    {{#if create.reason}}<span class="foot-reason" id="foot-reason-create">{{create.reason}}</span>{{/if}}
+    <button type="button" class="sf-btn is-primary" data-action="{{create.action}}" {{#if create.disabled}}disabled{{/if}}{{#if create.reason}} aria-describedby="foot-reason-create"{{/if}}><span>{{create.label}}</span></button>
+    {{else}}
+    <button type="button" class="sf-btn is-primary" data-action="next" {{#if next.disabled}}disabled{{/if}}><span>{{next.label}}</span></button>
+    {{/if}}
+  </footer>
+  {{/if}}
+</main>

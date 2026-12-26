@@ -1,0 +1,171 @@
+{
+  "_id": "VSaStldQXRWW7nlO",
+  "_key": "!items!VSaStldQXRWW7nlO",
+  "name": "Imitator Chassis",
+  "type": "ancestry",
+  "img": "systems/sf2e/icons/default-icons/ancestry.svg",
+  "system": {
+    "slug": "imitator-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Strike",
+        "category": "unarmed",
+        "label": "Imitated Attack",
+        "slug": "imitated-attack",
+        "traits": [
+          "agile",
+          "finesse"
+        ],
+        "damage": {
+          "base": {
+            "damageType": "{item|flags.system.rulesSelections.imitatedDamage}",
+            "dice": 1,
+            "die": "d4"
+          }
+        },
+        "replaceBasicUnarmed": true
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.int.mod",
+        "value": -4,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.cha.mod",
+        "value": 1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.deception.rank",
+        "value": 1,
+        "priority": 10
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "chassisSize",
+        "prompt": "Select the chassis's size.",
+        "choices": [
+          {
+            "label": "Small",
+            "value": "sm"
+          },
+          {
+            "label": "Medium",
+            "value": "med"
+          },
+          {
+            "label": "Large",
+            "value": "lg"
+          }
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "{item|flags.system.rulesSelections.chassisSize}"
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "imitatedDamage",
+        "prompt": "Select the imitated attack's damage type.",
+        "choices": [
+          {
+            "label": "PF2E.TraitBludgeoning",
+            "value": "bludgeoning"
+          },
+          {
+            "label": "PF2E.TraitPiercing",
+            "value": "piercing"
+          },
+          {
+            "label": "PF2E.TraitSlashing",
+            "value": "slashing"
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.HbX96xap0ilzQoDN"
+      }
+    ],
+    "description": {
+      "value": "<p>Your robot companion was built to imitate living creatures.</p><p><strong>Size</strong> Small or Medium or Large<br><strong>Unarmed Attacks</strong> imitated attack (agile, finesse), 1d4<br><strong>Attribute Modifiers</strong> Str +2, Dex +2, Con +2, Int –4, Wis +2, Cha +1<br><strong>Hit Points</strong> 4<br><strong>Skill</strong> Deception<br><strong>Senses</strong> low-light vision<br><strong>Speed</strong> 25 feet</p><p><strong>Special</strong> Your robot companion was constructed to imitate a living creature. Select one ancestry or animal. Your robot companion is the same size as the selected species, has the same Speeds as the selected species, and looks like a member of the selected species. Select one unarmed attack the selected species has; your robot companion gains this unarmed attack, although it has the agile and finesse traits and deals 1d4 damage. <em>Its land Speed starts at 25 feet; set the species's Speeds on the sheet.</em></p><p><strong>Support Benefit</strong> Your robot companion focuses on your target, distracting one enemy within the first range increment of its weapon or within its reach. Until the start of your next turn, your Strikes against that target that deal damage make the target off-guard until the start of your next turn.</p><p><strong>Advanced Maneuver</strong> Disturbing Display</p><p><em>The attribute modifiers come from this chassis's rules: the robot companion keeps its own attribute modifiers at 0 (manual mode).</em></p>"
+    },
+    "hp": 4,
+    "size": "med",
+    "speed": 25,
+    "reach": 5,
+    "hands": 2,
+    "vision": "low-light-vision",
+    "traits": {
+      "value": [
+        "minion",
+        "construct",
+        "robot",
+        "tech"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "drone-chassis"
+      ]
+    },
+    "boosts": {},
+    "flaws": {},
+    "items": {},
+    "languages": {
+      "value": [],
+      "custom": ""
+    },
+    "additionalLanguages": {
+      "count": 0,
+      "value": [],
+      "custom": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

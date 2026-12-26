@@ -1,0 +1,96 @@
+{
+  "_id": "qpjVyAb2SeaMbDdA",
+  "_key": "!items!qpjVyAb2SeaMbDdA",
+  "name": "High Speed",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "high-speed",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "highSpeed",
+        "rollOption": "high-speed",
+        "prompt": "Select the Speed that becomes 40 feet.",
+        "choices": [
+          {
+            "label": "Land",
+            "value": "land"
+          },
+          {
+            "label": "Burrow",
+            "value": "burrow"
+          },
+          {
+            "label": "Climb",
+            "value": "climb"
+          },
+          {
+            "label": "Fly",
+            "value": "fly"
+          },
+          {
+            "label": "Swim",
+            "value": "swim"
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.attributes.speed.value",
+        "value": 40,
+        "predicate": [
+          "high-speed:land"
+        ]
+      },
+      {
+        "key": "BaseSpeed",
+        "selector": "{item|flags.system.rulesSelections.highSpeed}",
+        "value": 40,
+        "predicate": [
+          {
+            "not": "high-speed:land"
+          }
+        ]
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your robot companion increases one of its Speeds to 40 feet.</p><p><em>Tactical customization: the robot companion must be tactical or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "tactical"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

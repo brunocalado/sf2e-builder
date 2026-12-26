@@ -1,0 +1,65 @@
+{
+  "_id": "EhY1Byj0NfYCzS7G",
+  "_key": "!items!EhY1Byj0NfYCzS7G",
+  "name": "Rocket Boosters",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "rocket-boosters-drone",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "BaseSpeed",
+        "selector": "fly",
+        "value": 20
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "fly-speed",
+        "value": 5,
+        "predicate": [
+          {
+            "or": [
+              "feature:flier",
+              "self:ancestry:surveillance-chassis",
+              "high-speed:fly"
+            ]
+          }
+        ]
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 10
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your drone gains a fly Speed of 20 feet. If your drone already has a fly Speed of 20 feet or more, it increases its fly Speed by 5 feet instead. Additionally, it gains the Activate Thrusters action.</p><p><em>From the Mechanic's Rocket Boosters feat. A fly Speed from the Surveillance Chassis, Flier or High Speed counts as one the drone already has.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

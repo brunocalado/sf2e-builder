@@ -1,0 +1,3 @@
+{{#each prerequisites}}
+<div class="feat-prereq is-{{state}}" data-detail><span class="prereq-state" role="img" aria-label="{{#if (eq state "met")}}{{localize "SF2E_BUILDER.Prereq.Mark.met"}}{{else if (eq state "unmet")}}{{localize "SF2E_BUILDER.Prereq.Mark.unmet"}}{{else}}{{localize "SF2E_BUILDER.Prereq.Mark.unknown"}}{{/if}}">{{#if (eq state "met")}}✓{{else if (eq state "unmet")}}✗{{else}}?{{/if}}</span><span>{{text}}</span><span class="prereq-label">{{#if reason}}{{reason}}{{else}}{{localize "SF2E_BUILDER.Prereq.Unknown"}}{{/if}}</span></div>
+{{/each}}

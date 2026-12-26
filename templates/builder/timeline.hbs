@@ -1,0 +1,25 @@
+<section class="timeline{{#if timeline.compact}} is-compact{{/if}}" aria-label="{{localize "SF2E_BUILDER.Levels.Timeline"}}">
+  <ol class="timeline-columns">
+    {{#each timeline.columns}}
+    <li>
+      <button type="button" class="timeline-level is-{{status}}{{#if current}} is-current{{/if}}" data-action="level" data-level="{{level}}" title="{{title}}" {{#if current}}aria-current="step"{{/if}}>
+        <span class="timeline-number">{{level}}</span>
+        {{#unless ../timeline.compact}}
+        <span class="timeline-chips">
+          {{#each chips}}<span class="chip is-{{status}}" title="{{label}}">{{letter}}</span>{{/each}}
+        </span>
+        {{/unless}}
+      </button>
+    </li>
+    {{/each}}
+  </ol>
+  {{#unless timeline.compact}}
+  <div class="timeline-legend">
+    <span class="legend-item"><span class="legend-swatch is-done"></span>{{localize "SF2E_BUILDER.Levels.Legend.done"}}</span>
+    <span class="legend-item"><span class="legend-swatch is-planned"></span>{{localize "SF2E_BUILDER.Levels.Legend.planned"}}</span>
+    <span class="legend-item"><span class="legend-swatch is-needs"></span>{{localize "SF2E_BUILDER.Levels.Legend.needs"}}</span>
+    <span class="legend-item"><span class="legend-swatch is-empty"></span>{{localize "SF2E_BUILDER.Levels.Legend.empty"}}</span>
+    <span class="legend-keys">{{localize "SF2E_BUILDER.Levels.Legend.keys"}}</span>
+  </div>
+  {{/unless}}
+</section>

@@ -1,0 +1,147 @@
+{
+  "_id": "8jH5o88PvohuIx7F",
+  "_key": "!items!8jH5o88PvohuIx7F",
+  "name": "Tank Chassis",
+  "type": "ancestry",
+  "img": "systems/sf2e/icons/default-icons/ancestry.svg",
+  "system": {
+    "slug": "tank-chassis",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Strike",
+        "category": "unarmed",
+        "label": "Battering Ram",
+        "slug": "battering-ram",
+        "traits": [
+          "shove"
+        ],
+        "damage": {
+          "base": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d6"
+          }
+        },
+        "replaceBasicUnarmed": true
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 3,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.int.mod",
+        "value": -4,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 2,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.cha.mod",
+        "value": -1,
+        "priority": 5
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.intimidation.rank",
+        "value": 1,
+        "priority": 10
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "chassisSize",
+        "prompt": "Select the chassis's size.",
+        "choices": [
+          {
+            "label": "Medium",
+            "value": "med"
+          },
+          {
+            "label": "Large",
+            "value": "lg"
+          }
+        ]
+      },
+      {
+        "key": "CreatureSize",
+        "value": "{item|flags.system.rulesSelections.chassisSize}"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.sf2e-builder.drones.Item.BUxfbGffrGExPd8u"
+      }
+    ],
+    "description": {
+      "value": "<p>Your companion is built to endure.</p><p><strong>Size</strong> Medium or Large<br><strong>Unarmed Attacks</strong> battering ram (shove), 1d6 bludgeoning<br><strong>Attribute Modifiers</strong> Str +2, Dex +1, Con +3, Int –4, Wis +2, Cha –1<br><strong>Hit Points</strong> 10<br><strong>Skill</strong> Intimidation<br><strong>Senses</strong> low-light vision<br><strong>Speed</strong> 20 feet</p><p><strong>Support Benefit</strong> Your robot companion assists you in battle. You gain a +1 circumstance bonus on your next attack roll to Strike a foe within the robot companion's melee reach. The bonus lasts until the first time you Strike or until the beginning of your next turn, whichever comes first.</p><p><strong>Advanced Maneuver</strong> Ram Slam</p><p><em>The attribute modifiers come from this chassis's rules: the robot companion keeps its own attribute modifiers at 0 (manual mode).</em></p>"
+    },
+    "hp": 10,
+    "size": "med",
+    "speed": 20,
+    "reach": 5,
+    "hands": 2,
+    "vision": "low-light-vision",
+    "traits": {
+      "value": [
+        "minion",
+        "construct",
+        "robot",
+        "tech"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "drone-chassis"
+      ]
+    },
+    "boosts": {},
+    "flaws": {},
+    "items": {},
+    "languages": {
+      "value": [],
+      "custom": ""
+    },
+    "additionalLanguages": {
+      "count": 0,
+      "value": [],
+      "custom": ""
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

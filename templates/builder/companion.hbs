@@ -1,0 +1,30 @@
+<div class="feat-panel">
+  <div class="spell-column">
+    {{#if companion.first}}
+    <div class="companion-name">
+      {{#if companion.img}}<img src="{{companion.img}}" alt="">{{/if}}
+      <input class="sf-input" type="text" name="companionName" maxlength="100" value="{{companion.name}}" placeholder="{{companion.placeholder}}" aria-label="{{localize "SF2E_BUILDER.Companion.Name"}}" {{#if companion.readOnly}}disabled{{/if}}>
+      {{#if companion.canBrowse}}<button type="button" class="sf-btn" data-action="companionImg" {{#if companion.readOnly}}disabled{{/if}}><span>{{localize "SF2E_BUILDER.Companion.Image"}}</span></button>{{/if}}
+    </div>
+    {{else}}
+    <p class="companion-same">{{companion.same}}</p>
+    {{/if}}
+    <div class="spell-head">
+      <span>{{localize "SF2E_BUILDER.Companion.Abilities"}}</span>
+      <span class="spell-count">{{companion.count}}</span>
+    </div>
+    <ol class="feat-list details-list">
+      {{#each companion.rows}}
+      <li class="feat-row{{#if selected}} is-selected{{/if}}" data-action="ability" data-uuid="{{uuid}}" data-search="{{search}}" data-details role="button" tabindex="0" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"{{#if ../companion.readOnly}} aria-disabled="true"{{/if}}>
+        <div class="feat-head">
+          <span class="feat-name" data-detail-name>{{name}}</span>
+          {{#if selected}}<span class="choice-flag">{{localize "SF2E_BUILDER.Card.Selected"}}</span>{{/if}}
+        </div>
+        {{#if meta}}<div class="feat-meta" data-detail>{{meta}}</div>{{/if}}
+      </li>
+      {{/each}}
+      <li class="feat-empty filter-empty" data-noun="abilities" hidden><span class="filter-empty-text"></span> <button type="button" class="sf-btn filter-clear" data-action="clearFilter"><span>{{localize "SF2E_BUILDER.Filter.Clear"}}</span></button></li>
+    </ol>
+  </div>
+  {{> "modules/sf2e-builder/templates/builder/details.hbs" details=page.details}}
+</div>

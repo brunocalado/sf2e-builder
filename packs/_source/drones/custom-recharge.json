@@ -1,0 +1,48 @@
+{
+  "_id": "7tyAMkr2sADdoAni",
+  "_key": "!items!7tyAMkr2sADdoAni",
+  "name": "Recharge",
+  "type": "feat",
+  "img": "systems/sf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "recharge",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "description": {
+      "value": "<p>Your robot companion can recharge a battery it touches as a single action with the concentrate trait, transferring some of its own power into the battery. After recharging a battery in this way, your robot companion becomes clumsy 1 for 1 round.</p><p><em>Advanced customization: the robot companion must be burly or deft (advanced) or better. Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "advanced"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

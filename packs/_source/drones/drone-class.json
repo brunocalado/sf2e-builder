@@ -1,0 +1,179 @@
+{
+  "_id": "cxq522eo6yEGBBkC",
+  "_key": "!items!cxq522eo6yEGBBkC",
+  "name": "Robot Companion",
+  "type": "class",
+  "img": "systems/sf2e/icons/default-icons/class.svg",
+  "system": {
+    "slug": "robot-companion",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "Immunity",
+        "type": "bleed"
+      },
+      {
+        "key": "Immunity",
+        "type": "death-effects"
+      },
+      {
+        "key": "Immunity",
+        "type": "disease"
+      },
+      {
+        "key": "Immunity",
+        "type": "doomed"
+      },
+      {
+        "key": "Immunity",
+        "type": "drained"
+      },
+      {
+        "key": "Immunity",
+        "type": "fatigued"
+      },
+      {
+        "key": "Immunity",
+        "type": "healing",
+        "predicate": [
+          {
+            "not": "feature:biotech-healing-circuit"
+          }
+        ]
+      },
+      {
+        "key": "Immunity",
+        "type": "mental",
+        "predicate": [
+          {
+            "not": "feature:sapient"
+          }
+        ]
+      },
+      {
+        "key": "Immunity",
+        "type": "nonlethal-attacks"
+      },
+      {
+        "key": "Immunity",
+        "type": "paralyzed"
+      },
+      {
+        "key": "Immunity",
+        "type": "poison"
+      },
+      {
+        "key": "Immunity",
+        "type": "sickened"
+      },
+      {
+        "key": "Immunity",
+        "type": "spirit"
+      },
+      {
+        "key": "Immunity",
+        "type": "unconscious"
+      },
+      {
+        "key": "Immunity",
+        "type": "vitality"
+      },
+      {
+        "key": "Immunity",
+        "type": "void"
+      },
+      {
+        "key": "Weakness",
+        "type": "electricity",
+        "value": "ceil(@actor.level/2)",
+        "predicate": [
+          {
+            "not": "feature:grounded"
+          }
+        ]
+      },
+      {
+        "key": "AdjustModifier",
+        "selector": "ac",
+        "mode": "downgrade",
+        "value": 3,
+        "predicate": [
+          "bonus:type:item"
+        ]
+      }
+    ],
+    "description": {
+      "value": "<p>A robot companion is an artificial construct that follows your orders. Its level equals yours, and it gains 2 actions during your turn if you use the Command action to command it.</p><p>It is trained in its unarmed attacks, unarmored defense, all saving throws, Perception, Acrobatics and Athletics, and its proficiency with simple and martial weapons equals its proficiency in unarmed attacks (it needs the integrated weapon mount or manual dexterity customization to wield weapons). Its Hit Points are its chassis's Hit Points plus 6 plus its Constitution modifier per level. Its companion DC equals your class DC. The only item bonuses it can benefit from are to Speed and AC, and its maximum item bonus to AC is +3.</p><p>It can't be healed, but it can be repaired: effects that heal living creatures can't help it recover Hit Points, and restoring Hit Points to it takes the Repair action or other means that restore Hit Points to objects and nonliving creatures. At 0 Hit Points it becomes broken and might be destroyed if you don't Repair it, which works like the normal dying rules with two changes: Administer First Aid stabilizes it using Crafting instead of Medicine, and instead of the wounded condition, a robot broken this way more than twice within 10 minutes is destroyed and takes a day of downtime to reconstruct.</p><p>It is immune to bleed, death effects, disease, doomed, drained, fatigued, healing, mental, nonlethal attacks, paralyzed, poison, sickened, spirit, unconscious, vitality and void, and has weakness to electricity equal to half its level rounded up. It doesn't eat, breathe or sleep. It has precise vision, imprecise hearing and vague touch, but no sense of smell or taste. It can't use abilities that require greater Intelligence, even if trained in the skill, unless a customization allows it.</p><p><em>Its chassis and its customizations are separate items; the Tactical, Advanced and Superior Robot Companion items advance it.</em></p>"
+    },
+    "hp": 6,
+    "perception": 1,
+    "savingThrows": {
+      "fortitude": 1,
+      "reflex": 1,
+      "will": 1
+    },
+    "attacks": {
+      "simple": 1,
+      "martial": 1,
+      "advanced": 0,
+      "unarmed": 1,
+      "other": {
+        "name": "",
+        "rank": 0
+      }
+    },
+    "defenses": {
+      "unarmored": 1,
+      "light": 0,
+      "medium": 0,
+      "heavy": 0
+    },
+    "trainedSkills": {
+      "value": [
+        "acrobatics",
+        "athletics"
+      ],
+      "additional": 0
+    },
+    "keyAbility": {
+      "value": [
+        "str",
+        "dex"
+      ],
+      "selected": "str"
+    },
+    "ancestryFeatLevels": {
+      "value": []
+    },
+    "classFeatLevels": {
+      "value": []
+    },
+    "generalFeatLevels": {
+      "value": []
+    },
+    "skillFeatLevels": {
+      "value": []
+    },
+    "skillIncreaseLevels": {
+      "value": []
+    },
+    "items": {},
+    "spellcasting": 0,
+    "traits": {
+      "rarity": "common",
+      "otherTags": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

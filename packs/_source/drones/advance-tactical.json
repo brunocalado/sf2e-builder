@@ -1,0 +1,144 @@
+{
+  "_id": "8BoRgKm2CS4a5A39",
+  "_key": "!items!8BoRgKm2CS4a5A39",
+  "name": "Tactical Robot Companion",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "tactical-robot-companion",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.str.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.dex.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.con.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.abilities.wis.mod",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.fortitude.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.reflex.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.saves.will.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.perception.rank",
+        "value": 2
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.skills.intimidation.rank",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.skills.stealth.rank",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.skills.survival.rank",
+        "value": 1,
+        "priority": 20
+      },
+      {
+        "key": "DamageDice",
+        "selector": "unarmed-damage",
+        "override": {
+          "diceNumber": 2
+        }
+      },
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "robot-companion-tactical-growth",
+        "toggleable": true,
+        "value": false,
+        "label": "Tactical: grow one size"
+      },
+      {
+        "key": "CreatureSize",
+        "value": 1,
+        "maximumSize": "lg",
+        "predicate": [
+          "robot-companion-tactical-growth"
+        ]
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Your robot companion becomes a tactical robot companion (a mature companion).</p><ul><li>If it's Medium or smaller, it can grow by one size: this increase is optional for a robot companion (toggle it on the sheet).</li><li>Increase its Strength, Dexterity, Constitution and Wisdom modifiers by 1.</li><li>Increase its proficiency rank for Perception and all saving throws to expert. Increase its proficiency ranks in Intimidation, Stealth and Survival to trained, and if it was already trained in one of those skills from its chassis, increase its proficiency rank in that skill to expert.</li><li>Increase its unarmed attack damage from one die to two dice.</li><li>It gains one tactical customization.</li></ul>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-advancement"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

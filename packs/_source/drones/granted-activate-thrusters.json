@@ -1,0 +1,44 @@
+{
+  "_id": "SzJoGuRxxK9vAoLF",
+  "_key": "!items!SzJoGuRxxK9vAoLF",
+  "name": "Activate Thrusters",
+  "type": "action",
+  "img": "systems/sf2e/icons/actions/TwoActions.webp",
+  "system": {
+    "slug": "activate-thrusters",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "interaction",
+    "frequency": {
+      "max": 1,
+      "per": "PT10M"
+    },
+    "description": {
+      "value": "<p><strong>Frequency</strong> once per 10 minutes</p><hr /><p><strong>Effect</strong> Your drone Strides twice, moving through the spaces of any creatures in the way but not triggering reactions, and deals @Damage[max(5,(floor((@actor.level -10)/2)+5))d6[bludgeoning]|options:area-damage] damage to them with a @Check[reflex|basic|options:area-effect,inflicts:prone] save against the Mechanic's class DC. A creature that critically fails its saving throw is additionally knocked @UUID[Compendium.sf2e.conditions.Item.j91X7x0XSomq8d60]{Prone}. At 12th level and every 2 levels thereafter, the bludgeoning damage increases by 1d6.</p><p><em>From the Mechanic's Rocket Boosters feat. The save shows no DC: the drone's own class DC is not the Mechanic's.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "otherTags": [
+        "drone-action"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

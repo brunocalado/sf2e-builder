@@ -1,0 +1,25 @@
+{{!-- The details panel of a choice page. The option shown is filled in by the window on render,
+  hover, focus and click (BuilderApp#showDetails); what is here otherwise is the empty state. --}}
+<section class="feat-detail details-panel" aria-live="polite">
+  <div class="details-shown" hidden>
+    <h3 class="feat-detail-name"></h3>
+    <div class="details-facts"></div>
+    <div class="feat-detail-body"></div>
+  </div>
+  <div class="details-empty">
+    {{#if details.suggestions.length}}
+    {{!-- The filter hides the picks it does not match, and shows the empty text when none is left
+      (BuilderApp#applyFilter). Not `data-search`, which counts the rows of the list. --}}
+    <div class="details-fits">
+      <h3 class="group-label">{{localize "SF2E_BUILDER.Details.Fits"}}</h3>
+      <ul class="details-picks">
+        {{#each details.suggestions}}
+        <li data-pick-search="{{search}}"><button type="button" class="details-pick" data-action="choose" data-index="{{index}}"><span class="feat-name">{{name}}</span><span class="feat-meta">{{meta}}</span></button></li>
+        {{/each}}
+      </ul>
+      <p class="details-more">{{localize "SF2E_BUILDER.Details.FitsMore"}}</p>
+    </div>
+    {{/if}}
+    <p class="details-none"{{#if details.suggestions.length}} hidden{{/if}}>{{localize "SF2E_BUILDER.Details.Empty"}}</p>
+  </div>
+</section>

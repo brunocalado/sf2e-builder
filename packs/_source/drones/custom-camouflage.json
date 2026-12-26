@@ -1,0 +1,70 @@
+{
+  "_id": "phpZPvVhXMKfP00u",
+  "_key": "!items!phpZPvVhXMKfP00u",
+  "name": "Camouflage",
+  "type": "feat",
+  "img": "systems/sf2e/icons/default-icons/feat.svg",
+  "system": {
+    "slug": "camouflage",
+    "publication": {
+      "license": "ORC",
+      "remaster": true,
+      "title": "Starfinder Tech Core"
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "add",
+        "path": "system.skills.stealth.rank",
+        "value": 1,
+        "priority": 45
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 2,
+        "priority": 46
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "downgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 3,
+        "priority": 47
+      }
+    ],
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "description": {
+      "value": "<p>Select one biome, such as plains or urban. Your robot companion can Sneak in the selected biome even if it's currently observed. Its proficiency rank in Stealth increases to expert (or master, if it was already expert).</p><p><em>Superior customization: the robot companion must be specialized (superior). Customizations are chosen during daily preparations.</em></p>"
+    },
+    "traits": {
+      "value": [],
+      "rarity": "common",
+      "otherTags": [
+        "drone-customization",
+        "superior"
+      ]
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "sf2e",
+    "systemVersion": "1.7.2"
+  }
+}

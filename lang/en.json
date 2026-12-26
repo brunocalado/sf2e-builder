@@ -1,0 +1,1014 @@
+{
+  "SF2E_BUILDER": {
+    "Builder": {
+      "Title": "SF2e Character Builder",
+      "Close": "Close",
+      "Error": "The builder could not apply that choice. The console has the details."
+    },
+    "Header": {
+      "Title": "Character Builder",
+      "Name": "Character name",
+      "Level": "LVL {level}",
+      "Save": {
+        "saving": "Saving…",
+        "saved": "Draft saved",
+        "failed": "Not saved"
+      },
+      "Discard": "Discard draft",
+      "DiscardConfirm": "{name} is deleted: the draft and its plan are removed, and this cannot be undone.",
+      "DiscardKeep": "Keep draft",
+      "LevelUp": "Level up to {level}",
+      "LevelUpWorking": "Levelling up…",
+      "LevelUpOpen": { "one": "Level {level} still has {count} choice to make in Levels 2–20.", "other": "Level {level} still has {count} choices to make in Levels 2–20." },
+      "LevelUpWarnings": { "one": "Level {level} has {count} thing to check with your GM.", "other": "Level {level} has {count} things to check with your GM." },
+      "DroneCreate": "Create {name}",
+      "DroneBring": "Bring {name} to level {level}",
+      "DroneNoGM": "A GM must be connected for you to create {name}.",
+      "DroneOpen": { "one": "{name}'s pages still have {count} choice to make, in the Drone step or in Levels 2–20.", "other": "{name}'s pages still have {count} choices to make, in the Drone step or in Levels 2–20." },
+      "DronePicks": "{name} still has customizations to pick. Without them, you add them on its own sheet."
+    },
+    "Rail": {
+      "Build": "Build",
+      "Skills": "{count} trained",
+      "Spells": "{cantrips} cantrips · {spells} spells",
+      "Gear": { "one": "{count} item · {credits} cr left", "other": "{count} items · {credits} cr left" },
+      "GearOptional": "Optional · {credits} cr to spend",
+      "Levels": "{count} of 19 planned",
+      "Boosts": { "one": "{count} boost left", "other": "{count} boosts left" },
+      "Flaws": { "one": "{count} flaw left", "other": "{count} flaws left" },
+      "SkillPicks": { "one": "{count} skill pick left", "other": "{count} skill picks left" },
+      "Languages": { "one": "{count} language left", "other": "{count} languages left" },
+      "Feats": { "one": "{count} feat left", "other": "{count} feats left" },
+      "SpellsLeft": { "one": "{count} spell left", "other": "{count} spells left" },
+      "Choices": { "one": "{count} choice left", "other": "{count} choices left" },
+      "Conflicts": { "one": "{count} conflict", "other": "{count} conflicts" },
+      "Fix": { "one": "{count} thing to fix", "other": "{count} things to fix" },
+      "Over": "Over budget",
+      "Name": "Name needed"
+    },
+    "Steps": {
+      "ancestry": "Ancestry",
+      "background": "Background",
+      "class": "Class",
+      "drone": "Drone",
+      "attributes": "Attributes",
+      "skills": "Skills and languages",
+      "feats": "Feats",
+      "spells": "Spells",
+      "equipment": "Equipment",
+      "review": "Review and create",
+      "levels": "Levels 2–20"
+    },
+    "Page": {
+      "Step": "Step {number}",
+      "WhyLabel": "Why it matters",
+      "Filter": {
+        "ancestry": "Filter ancestries",
+        "heritage": "Filter heritages",
+        "background": "Filter backgrounds"
+      },
+      "ancestry": {
+        "Name": "Ancestry",
+        "Title": "Choose your ancestry",
+        "Intro": "Your people: where you come from, what your body can do and how you see the stars.",
+        "Why": "Your ancestry sets your Hit Points, size, speed and senses, gives your first attribute boosts, and decides which ancestry feats you can take as you level."
+      },
+      "heritage": {
+        "Name": "Heritage",
+        "Title": "Choose your heritage",
+        "Intro": "A trait of your lineage: one of your ancestry's own heritages, or a versatile heritage any ancestry can have.",
+        "Why": "Your heritage adds abilities on top of your ancestry's and stays with you for life. Some ancestry feats ask for a specific heritage.",
+        "Own": "{ancestry} heritages",
+        "Versatile": "Versatile heritages"
+      },
+      "World": "World",
+      "background": {
+        "Name": "Background",
+        "Title": "Choose your background",
+        "Intro": "What you did before adventuring. It trains a skill and a Lore, gives two attribute boosts and usually a skill feat.",
+        "Why": "A background is the easiest way to cover a skill your class doesn't train, and one of its boosts can go to your key attribute."
+      },
+      "class": {
+        "Name": "Class",
+        "Title": "Choose your class",
+        "Intro": "What you do for the crew: your training, your key attribute and the features you gain at every level.",
+        "Why": "Your class shapes most of what you do in play: Hit Points, proficiencies, spells if any, and the class feats you choose. It is the choice that matters most."
+      },
+      "key": {
+        "Name": "Key attribute",
+        "Title": "Choose your key attribute",
+        "Intro": "{class} lets you choose its key attribute.",
+        "Why": "Your key attribute gets a boost from your class and sets the DC of your class's abilities and spells, so it is the attribute you raise first."
+      },
+      "choice": {
+        "Title": "{item}: make a choice",
+        "Why": "{item} asks for this at level 1, and the choice stays with the character: changing it later takes retraining.",
+        "Empty": "Nothing here fits this character, so {item} can't be taken as it is. Go back and pick something else."
+      },
+      "board": {
+        "Name": "Attributes",
+        "Title": "Assign your attribute boosts",
+        "Intro": "Your ancestry, background and class each boost some attributes, and level 1 gives you four free boosts. Click an empty square to place a boost.",
+        "Why": "Attributes feed every number on your sheet: your key attribute sets your class DC and attack, Constitution your Hit Points, Dexterity your AC and Reflex."
+      },
+      "skills": {
+        "Name": "Skills",
+        "Title": "Choose your trained skills",
+        "Intro": "Your class and background train some skills. Pick the rest: any skill, or a Lore of your own.",
+        "Why": "A trained skill adds your level to its checks; an untrained one doesn't. Skill feats and skill increases later only build on skills you're trained in."
+      },
+      "languages": {
+        "Name": "Languages",
+        "Title": "Choose your languages",
+        "Intro": "Your ancestry gives you some languages and lets you learn more; Intelligence adds one per point.",
+        "Why": "Languages decide who you can talk to and read without help. They don't change your numbers."
+      },
+      "feat": {
+        "Title": "Choose your {slot}",
+        "Filter": "Filter feats",
+        "Intro": {
+          "ancestry": "A feat from your ancestry's traits: something your people can do.",
+          "class": "A feat from your class: the first of the options that shape how you play it.",
+          "skill": "A skill feat: a new way to use one of your trained skills.",
+          "general": "A general feat: anything a trained adventurer can learn, skill feats included.",
+          "archetype": "A feat from an archetype you follow.",
+          "bonus": "A feat your GM grants outside your class's slots: any feat of level 1. Its prerequisites are marked, not enforced."
+        },
+        "Why": "A feat stays with you: changing it later takes retraining. Feats can also be prerequisites for the feats you'll want later.",
+        "NameAt": "{slot} at level {level}",
+        "IntroAt": {
+          "ancestry": "Another feat from your ancestry's traits.",
+          "class": "Another feat from your class, or from an archetype once you have its dedication.",
+          "skill": "A skill feat: a new way to use a skill you have trained.",
+          "general": "A general feat: anything an adventurer can learn, skill feats included.",
+          "archetype": "A feat from an archetype you follow.",
+          "bonus": "A feat your GM grants outside your class's slots: any feat of this level or lower. Its prerequisites are marked, not enforced.",
+          "mechanics-ingenuity": "Mechanic's Ingenuity gives one more skill feat at this level. It must be for Computers or Crafting."
+        }
+      },
+      "bonus": {
+        "Name": "Bonus feats",
+        "Title": "Bonus feats",
+        "Intro": "Feats your GM grants outside your class's slots, if any. Most characters have none: continue when there is nothing to add.",
+        "Why": "A bonus feat counts like any other feat, for prerequisites too, but takes no slot. The sheet lists it under Bonus Feats."
+      },
+      "spells": {
+        "Name": {
+          "cantrips": "Cantrips",
+          "rank1": "1st-rank spells",
+          "prepared": "Prepared spells"
+        },
+        "Filter": "Filter spells",
+        "Why": "Spells are most of what a caster does each day. Cantrips are cast at will; ranked spells use a slot, and you get more slots and higher ranks as you level.",
+        "cantrips": {
+          "Title": "Choose your cantrips",
+          "Intro": "Cantrips can be cast any number of times a day and grow stronger with your level."
+        },
+        "rank1": {
+          "Title": "Choose your 1st-rank spells",
+          "Intro": "Each of these takes a spell slot to cast. The spells you know here are what your slots can hold."
+        },
+        "prepared": {
+          "Title": "Prepare your first day",
+          "Intro": "Each morning you load spells from your spell database into your slots. Pick the ones you start with; you can change them every day."
+        }
+      },
+      "equipment": {
+        "Name": "Equipment",
+        "Title": "Buy your equipment",
+        "Intro": "Spend your starting wealth on armor, weapons and other gear. Whatever you don't spend is kept on a credstick.",
+        "Why": "Armor sets your AC and weapons your Strikes, and the sheet on the right shows both as you buy. Prices are the system's own, grade included."
+      },
+      "review": {
+        "Name": "Review and create",
+        "Title": "Review and create",
+        "Intro": "Everything below is what the character will have at level 1. Creating writes it to the character, then applies your planned levels up to the start level chosen in Equipment; until then nothing is final.",
+        "Why": "The character is created in one go, with every choice already answered, so the system never stops to ask. If anything fails, nothing is kept."
+      },
+      "level": {
+        "Name": "Level {level}",
+        "Title": "Level {level}",
+        "Intro": "Nothing to choose at this level.",
+        "Holds": "This level brings: {items}.",
+        "Why": "Planning ahead is how a character reaches the feats they want: a prerequisite at level 8 is met by what you choose at levels 2 to 7."
+      },
+      "laterSpells": {
+        "Name": "Spells at level {level}",
+        "Title": "Add {list} at level {level}",
+        "Intro": "The spells this level adds to what you can cast. Spells you already know are not listed."
+      },
+      "signature": {
+        "Name": "Signature spells",
+        "Title": "Choose your signature spells at level {level}",
+        "Intro": "One spell from your repertoire for each rank listed here.",
+        "Why": "A signature spell can be cast with a slot of any higher rank, without learning it again at that rank. Spells that do more when heightened gain the most."
+      },
+      "companion": {
+        "Name": {
+          "familiar": "Your familiar",
+          "pet": "Your pet"
+        },
+        "Title": {
+          "familiar": "Your familiar",
+          "pet": "Your pet"
+        },
+        "Intro": {
+          "familiar": "Name your familiar and choose its abilities: familiar, master and pet abilities.",
+          "pet": "Name your pet, a Tiny animal of your choice, and choose its two pet abilities."
+        },
+        "IntroLater": "Choose your companion's abilities from this level on.",
+        "Why": "Your companion is an actor of its own, owned by you and linked to your character. The builder creates it when this level is applied, and its level always follows yours.",
+        "Filter": "Filter abilities"
+      },
+      "chassis": {
+        "Name": "Chassis",
+        "Title": "Choose your drone's chassis",
+        "Intro": "The chassis is your robot companion's body: its size, attacks, attribute modifiers, Hit Points and Speed.",
+        "Why": "Your Drone exocortex gives you a robot companion. The builder creates it when your character gets it, owned by you, and levels it with you."
+      },
+      "drone": {
+        "Name": "Drone",
+        "NameFirst": "Customizations",
+        "Title": "Name your drone and customize it",
+        "TitleAt": "{name} at level {level}",
+        "Intro": "Answer the chassis's choices and pick three commercial customizations: one every robot companion has, two from your Drone exocortex.",
+        "IntroAt": "What this level's Mechanic feats give your drone.",
+        "Why": "Customizations are chosen during daily preparations: these are the first day's, and the drone's sheet changes them afterwards. Click one, or point at it, to read it in full."
+      }
+    },
+    "Card": {
+      "Selected": "Selected",
+      "FreeBoosts": { "one": "{count} free boost", "other": "{count} free boosts" },
+      "FreeFlaws": { "one": "{count} free flaw", "other": "{count} free flaws" },
+      "Hp": "{hp} HP",
+      "Speed": "{speed} ft",
+      "Trains": "Trains {skills}",
+      "Trained": "Trained: {skills}",
+      "Boosts": { "one": "Boosts {list}", "other": "Boosts {list}" },
+      "Flaws": { "one": "Flaw {list}", "other": "Flaws {list}" },
+      "Key": "Key {attributes}",
+      "HpPerLevel": "{hp} HP per level",
+      "Spellcaster": "Spellcaster",
+      "Current": "Now {mod}"
+    },
+    "Details": {
+      "Empty": "Click or focus an option to read it here.",
+      "Fits": "A few whose prerequisites you meet",
+      "FitsMore": "The list beside this one holds every feat this slot takes."
+    },
+    "Compare": {
+      "Open": "Open comparison",
+      "Close": "Back to the cards",
+      "Choose": "Choose",
+      "Short": "In short",
+      "Tradition": "Tradition",
+      "Skill": "Skill",
+      "Gives": "Gives",
+      "Options": "Options"
+    },
+    "Foot": {
+      "Back": "Back",
+      "Continue": "Continue to {name}",
+      "ancestry": "{item} features are added for you: {features}.",
+      "class": "{item} features at level 1 are added for you: {features}.",
+      "background": "{item} also grants {feats}.",
+      "Open": "Still to choose in this step: {names}.",
+      "Skills": "{taken} of {allowed} skill picks made.",
+      "Languages": "{taken} of {allowed} languages chosen.",
+      "Spells": "{taken} of {need} chosen.",
+      "Review": "{count} left to finish before the character can be created.",
+      "LevelOpen": "{count} left to choose at level {level}.",
+      "LevelPlanned": "Level {level} is planned.",
+      "FinishLevel": "Finish level {level}: {count} left",
+      "End": "End of the plan",
+      "DroneOpen": "{text} ({count} more)",
+      "DroneReady": "{name} has everything this page asks."
+    },
+    "Filter": {
+      "Clear": "Clear filter",
+      "Empty": {
+        "ancestries": "No ancestries match \"{text}\".",
+        "heritages": "No heritages match \"{text}\".",
+        "backgrounds": "No backgrounds match \"{text}\".",
+        "feats": "No feats match \"{text}\".",
+        "spells": "No spells match \"{text}\".",
+        "items": "No items match \"{text}\".",
+        "abilities": "No abilities match \"{text}\"."
+      }
+    },
+    "List": {
+      "MoreBelow": "More below"
+    },
+    "Sheet": {
+      "Hp": "HP",
+      "Ac": "AC",
+      "Key": "{attribute} = key attribute",
+      "Coach": "Coach",
+      "ToFinish": "To finish level {level}",
+      "Left": "{count} left",
+      "Credits": "{credits} cr left",
+      "Bulk": "Bulk {bulk} · encumbered above {encumbered}",
+      "Tabs": "Sheet",
+      "Character": "Character",
+      "Progress": "{done} of {total} steps done",
+      "New": "New",
+      "Done": "Done ({count})",
+      "Conflict": "Conflict",
+      "Warnings": "Check with your GM",
+      "WarningsNote": "These do not stop you."
+    },
+    "Locked": {
+      "Created": {
+        "Title": "This character is created",
+        "Text": "Its first level is on the character sheet and is shown here, not edited. To change a level 1 choice, change it on the character sheet: the builder reads the sheet again each time it opens. Plan the levels to come in Levels 2–20, and apply each one with the Level up button at the top.",
+        "Where": "To change it, use the {tab} tab of the character sheet.",
+        "WhereSkills": "To change a skill, use the {tab} tab of the character sheet; to change a language, use its {languages} tab."
+      }
+    },
+    "Coach": {
+      "Ancestry": {
+        "NoClass": "Any ancestry works with any class. Its fixed boosts help most when one lands on your class's key attribute, so if you already know your class, look for that.",
+        "KeyBoosted": "{ancestry} boosts {attribute}, the key attribute of {class}: a strong start.",
+        "KeyFlaw": "{ancestry} has a flaw in {attribute}, the key attribute of {class}: you'll spend a boost just to bring it back to +0.",
+        "KeyFree": "{ancestry} doesn't boost {attribute}, the key attribute of {class}. Put its free boost there.",
+        "Heritages": "{ancestry} has {own} heritages of its own, and {versatile} versatile heritages fit any ancestry.",
+        "KeyChoice": "{class} takes its key attribute from {attributes}: an ancestry that boosts one of them gives you a head start.",
+        "HeritageAdds": "A heritage adds one more ability to your ancestry, such as a sense, a resistance or a trained skill. Click a card to read it in full."
+      },
+      "Background": {
+        "NoClass": "A background is who you were before adventuring. Pick one whose skills you'd use, or one that covers a skill your class won't.",
+        "KeyBoost": "One of {background}'s boosts can go to {attribute}, your key attribute.",
+        "KeyFree": "{background}'s first boost can't go to {attribute}, your key attribute; its free boost can.",
+        "Overlap": "{class} also trains {skills}. When your class would train a skill you already have, you train another skill of your choice instead."
+      },
+      "Class": {
+        "Summary": "{class} uses {attribute} as its key attribute and gains {hp} Hit Points per level. With this build you start with {total} Hit Points.",
+        "More": { "one": "{class} asks for {count} more choice on the next pages: {names}.", "other": "{class} asks for {count} more choices on the next pages: {names}." },
+        "KeyCount": "{attribute}: {count} from your ancestry and background so far.",
+        "TrainsOverlap": "{option} trains {skills}, which {background} already trains: you'll train another skill of your choice instead.",
+        "TrainsNew": "{option} trains {skills}. {background} doesn't, so nothing overlaps and you keep all your skill picks.",
+        "NoClass": "Your ancestry and background raise {attributes} so far. Your class names its key attribute, the one it uses most: a class whose key attribute is already raised starts stronger.",
+        "NoClassNone": "Nothing raises an attribute yet. Your class names its key attribute, the one it uses most; once your ancestry and background give boosts, each class card shows how far they raise it."
+      },
+      "Fit": {
+        "AncestryKey": "Fits you: boosts {attribute}, your key attribute",
+        "BackgroundKey": "Fits you: can boost {attribute}, your key attribute",
+        "ClassKey": "Fits you: {attributes}",
+        "ClassFrom": "{attribute} from {sources}",
+        "ClassReach": { "one": "Could reach {attributes} if you put an open boost there", "other": "Could reach {attributes} if you put open boosts there" }
+      },
+      "Attributes": {
+        "KeyMax": "{attribute}, your key attribute, is at +4: the most level 1 allows.",
+        "KeyBoost": "{attribute}, your key attribute, is {mod}. One of your four level-1 boosts there makes it {next}.",
+        "Partial": "A boost to an attribute already at +4 or more adds only half. The sheet shows whole modifiers, so a half shows nothing until a second half completes it.",
+        "Alternate": "{ancestry} has a flaw in {flaws}. Alternate boosts trade its boosts and flaw for two free boosts.",
+        "FourDifferent": "Each set of boosts goes to different attributes, and no attribute can start above +4."
+      },
+      "Skills": {
+        "Count": "{class} trains {additional} skills of your choice, plus one per point of Intelligence ({int}): {allowed} picks.",
+        "Overlap": "{skill} is trained by both {sources}: you get one more pick instead.",
+        "Lore": "A Lore counts as one pick: type its subject under the skills.",
+        "LoreHave": "{lores} comes from your background. Another Lore counts as one pick.",
+        "Refused": "{skill} is already trained by {sources}. Pick another skill instead."
+      },
+      "Languages": {
+        "Granted": { "one": "{count} language", "other": "{count} languages" },
+        "Budget": "{ancestry} gives you {granted} and lets you learn {count} more, plus one per point of Intelligence ({int}): {max} to choose.",
+        "Uncommon": "Uncommon languages need a reason in your story: ask your GM before you pick one."
+      },
+      "Feats": {
+        "Slot": "This {slot} slot takes a feat of level {level} or lower with one of these traits: {traits}.",
+        "SlotAny": "This {slot} slot takes any {slot} of level {level} or lower.",
+        "Prerequisites": "Each prerequisite is checked against your plan at this slot's level: ✓ met, ✗ not met, ? the builder can't tell, so read it yourself.",
+        "Rarity": "This feat isn't common: your GM decides whether you have access to it.",
+        "Bonus": "A bonus feat takes any feat of level {level} or lower. Nothing here is refused: the GM decides whether a prerequisite marked ✗ or ? stands.",
+        "Extra": "The {slot} takes a skill feat of level {level} or lower whose prerequisites name {skills}. The sheet has no slot for it, so it sits under Bonus Feats there."
+      },
+      "Spells": {
+        "NoTradition": "Your connection or paradox sets your tradition. Choose it in the Class step, and the spells that fit appear here.",
+        "Tradition": "{source} sets your tradition: {tradition}. Every spell you learn must belong to it, and your spells use {attribute}.",
+        "TraditionFixed": "You cast {tradition} spells, using {attribute}.",
+        "Cantrips": "cantrips",
+        "Rank1": "1st-rank spells",
+        "Repertoire": "Your repertoire holds {count} {what} at 1st level, and {granted} is one of them, granted by your choice in the Class step.",
+        "Slots": "You can cast {count} 1st-rank spells a day, any of them from your repertoire, the same spell more than once if you like.",
+        "Database": "Your spell database holds 10 cantrips and five 1st-rank spells of your choice, plus {cache} from your programming language. You prepare your daily spells from it.",
+        "Prepare": "Each day you prepare {cantrips} cantrips and {slots} 1st-rank spells from your database. A prepared spell is spent when you cast it.",
+        "Focus": "{source} also gives you {spell}, a focus spell. It costs 1 Focus Point, and your pool starts at 1.",
+        "Rarity": "Uncommon spells need your GM's say-so: pick one only if your story gives you access."
+      },
+      "Levels": {
+        "NoClass": "Choose a class first: the level plan follows its feat and skill-increase schedule.",
+        "Plan": "Pick what this level asks. Whenever you change an earlier level, every later one is checked again.",
+        "Database": "At level {level} your spell database gains {count} spells of any rank you have slots for.",
+        "Repertoire": { "one": "At level {level} your repertoire gains {count} spell of this rank, one per new slot.", "other": "At level {level} your repertoire gains {count} spells of this rank, one per new slot." },
+        "TenthRank": "At level {level} your repertoire gains {count} spells of rank 10, and you get one slot to cast them with.",
+        "Granted": "{source} adds {spells} by itself.",
+        "Signature": "From level 3 on you have one signature spell for each rank you can cast. The sheet lists it under every higher rank too.",
+        "Prereq": {
+          "met": "{feat}: “{text}” is met, because {reason}.",
+          "unmet": "{feat}: “{text}” is not met: {reason}. Pick another feat, change an earlier level, or ask your GM.",
+          "raise": "{feat}: “{text}” is not met yet. Choose {skill} in this level's {increase} and it will be.",
+          "unknown": "{feat}: check “{text}” yourself: {reason}."
+        },
+        "Companion": {
+          "Daily": "A familiar's abilities are chosen each day during your daily preparations. These are its first day's picks; change them later on its sheet.",
+          "Count": "{feats}: {count} abilities a day.",
+          "Pet": "A pet's two abilities are chosen once, when you gain it. If your pet is an animal that has one of them naturally, such as a bird's fly Speed, it must take that one.",
+          "Both": "Pet and Familiar give you one companion: a familiar is a pet with special abilities. This page changes the companion of level {level}, and the rules let you retrain Pet into another feat.",
+          "Existing": "{name} is already your companion: it gets these abilities, and no second one is created.",
+          "Asks": "{abilities} has a choice of its own: the system asks it when the ability is added, unless only one option fits."
+        }
+      },
+      "Choice": {
+        "Open": "{item} asks you to choose one option. Click a card to read it in full; you can change your choice until the character is created.",
+        "Made": "You chose {answer} for {item}. You can change it until the character is created."
+      },
+      "Equipment": {
+        "Credits": "You have {credits} cr left to spend; whatever you don't spend is kept on a credstick.",
+        "Over": "The cart is {credits} cr over your starting wealth: take something out.",
+        "NoClass": "Choose a class first: it decides which armor and weapons you're trained in.",
+        "Armor": "{class} is trained in {armor}. Each item's line says whether you're trained to use it.",
+        "NoArmor": "{class} isn't trained in any armor. Each item's line says whether you're trained to use it."
+      },
+      "Review": {
+        "Ready": "Everything level 1 needs is chosen. Check the summary, then create the character.",
+        "Open": { "one": "{count} thing is still open. Each item under To finish level 1 opens the page that resolves it.", "other": "{count} things are still open. Each item under To finish level 1 opens the page that resolves it." }
+      },
+      "Drone": {
+        "Created": "{name} is created when your character gets it, owned by you, and levels with you.",
+        "Compare": "Compare puts the chassis side by side before you choose.",
+        "Customizations": "These are {name}'s first day's customizations: its sheet changes them during daily preparations afterwards.",
+        "Requires": "{item} needs {needs} on the same drone. The builder doesn't stop you, but the rules ask for one of them."
+      }
+    },
+    "Entry": {
+      "CreateCharacter": "Create character",
+      "SheetButton": "Builder"
+    },
+    "Resume": {
+      "Title": "Continue a character",
+      "Prompt": "You have characters you have not finished. Continue one, or start a new one.",
+      "Draft": "{name} · {className} · {done} of {total} steps",
+      "DraftNoClass": "{name} · {done} of {total} steps",
+      "New": "Start a new character"
+    },
+    "Preview": {
+      "DefaultName": "New character"
+    },
+    "Validate": {
+      "Missing": {
+        "ancestry": "Choose an ancestry.",
+        "heritage": "Choose a heritage.",
+        "background": "Choose a background.",
+        "class": "Choose a class."
+      },
+      "Choice": {
+        "Missing": "Make the choice {item} asks for.",
+        "Invalid": "{item}: the saved choice is no longer one of its options. Choose again."
+      },
+      "Boosts": {
+        "Open": { "one": "Choose {count} more attribute boost from {source}.", "other": "Choose {count} more attribute boosts from {source}." },
+        "OpenFlaw": { "one": "Choose the attribute that takes the free flaw from {source}.", "other": "Choose the attributes that take the {count} free flaws from {source}." },
+        "Key": "Choose the key attribute of {source}.",
+        "LevelSet": "the level {level} boosts",
+        "GradualSet": "the boosts of levels {from} to {to}",
+        "GradualOpen": "Level {level} gives one attribute boost; choose it.",
+        "Repeated": "{attribute} is boosted twice by {set}; each boost in a set must go to a different attribute.",
+        "Count": { "one": "Level {level} gives four attribute boosts; {count} is chosen.", "other": "Level {level} gives four attribute boosts; {count} are chosen." },
+        "Cap": "{attribute} would be +{mod} at level 1; no attribute can be above +4 at level 1."
+      },
+      "Skills": {
+        "TooMany": { "one": "{count} trained skill too many is picked at level 1.", "other": "{count} trained skills too many are picked at level 1." },
+        "Open": { "one": "Pick {count} more trained skill at level 1.", "other": "Pick {count} more trained skills at level 1." },
+        "Duplicate": "{skill} is already trained by {source}: pick another skill instead."
+      },
+      "Training": {
+        "Open": { "one": "Choose {count} more trained skill at level {level}.", "other": "Choose {count} more trained skills at level {level}." },
+        "TooMany": { "one": "{count} trained skill too many at level {level}.", "other": "{count} trained skills too many at level {level}." },
+        "Duplicate": "{skill} is already trained without the pick of level {level}: choose another skill.",
+        "Limited": "You already had the skill {feat} trains: the one you choose instead must be {skills}."
+      },
+      "LevelLanguages": {
+        "Open": { "one": "Choose {count} more language at level {level}.", "other": "Choose {count} more languages at level {level}." },
+        "TooMany": { "one": "{count} language too many at level {level}.", "other": "{count} languages too many at level {level}." },
+        "Duplicate": "{language} is already known without the pick of level {level}: choose another language."
+      },
+      "Increases": {
+        "Open": { "one": "Choose {count} more skill increase at level {level}.", "other": "Choose {count} more skill increases at level {level}." },
+        "TooMany": { "one": "{count} skill increase too many at level {level}.", "other": "{count} skill increases too many at level {level}." },
+        "Cap": "{skill} goes above the highest rank level {level} allows.",
+        "ExtraOpen": "Choose the {increase} at level {level}.",
+        "ExtraMisfit": "The {increase} at level {level} takes {skills} only."
+      },
+      "Feats": {
+        "Level": "{feat} is a level {featLevel} feat; the level {level} slot cannot take it.",
+        "Open": "Pick a feat for the level-{level} slot: {slot}.",
+        "Misfit": "{feat} doesn't fit the {slot} slot: pick again.",
+        "NoSlot": "{feat} sits in a slot this build doesn't have at level {level}.",
+        "Unmet": "{feat} needs “{prerequisite}”: {reason}."
+      },
+      "Languages": {
+        "Open": { "one": "Choose {count} more language.", "other": "Choose {count} more languages." },
+        "TooMany": { "one": "{count} language too many is chosen.", "other": "{count} languages too many are chosen." }
+      },
+      "Spells": {
+        "List": {
+          "cantrips": { "one": "cantrip", "other": "cantrips" },
+          "rank1": { "one": "1st-rank spell", "other": "1st-rank spells" },
+          "rank": { "one": "rank-{rank} spell", "other": "rank-{rank} spells" },
+          "database": { "one": "spell for your database", "other": "spells for your database" }
+        },
+        "Open": "Choose {count} more {list}.",
+        "TooMany": { "one": "{count} {list} too many is chosen.", "other": "{count} {list} too many are chosen." },
+        "Misfit": "{spell} isn't one of the {list} of your tradition: pick again.",
+        "Duplicate": "{spell} is already granted by {source}: pick another spell.",
+        "NotInDatabase": "{spell} is prepared but not in your spell database.",
+        "PrepareOpen": "Prepare {count} more {list} for your first day.",
+        "PrepareTooMany": "{count} prepared {list} too many.",
+        "OpenAt": "Choose {count} more {list} at level {level}.",
+        "TooManyAt": "{count} {list} too many at level {level}.",
+        "Known": "{spell} is already known from an earlier level: pick another spell."
+      },
+      "Signature": {
+        "Open": "Choose a signature spell of rank {rank}.",
+        "Gone": "{spell} is not in your repertoire any more: choose another signature spell of rank {rank}."
+      },
+      "Gear": {
+        "Over": "Over budget by {credits} cr: take something out of the cart.",
+        "Left": "{credits} cr left, kept on a credstick.",
+        "Missing": "A cart item no longer exists in the compendiums: take it out.",
+        "Choice": "{item} asks a choice the builder cannot pass on: take it out and buy it on the sheet.",
+        "SlotPermanent": "{item} is a consumable: a new character's free items are permanent ones, and consumables are paid with credits (GM Core p.61).",
+        "SlotFit": "{item} is level {itemLevel}: it does not fit an item-level-{level} slot. Lower its grade or pay with credits.",
+        "SlotTaken": "{item} is in a slot another item already fills: pick another slot or pay with credits.",
+        "Cap": "{item} is level {itemLevel}: starting at level {start}, credits buy it only up to level {cap}.",
+        "StartOpen": { "one": "Levels 2–{level} still have {count} choice to make in Levels 2–20, or start at a lower level.", "other": "Levels 2–{level} still have {count} choices to make in Levels 2–20, or start at a lower level." },
+        "SlotsEmpty": { "one": "{count} free slot unused (item level {levels}); an unused slot gives no credits.", "other": "{count} free slots unused (item levels {levels}); an unused slot gives no credits." }
+      },
+      "Companion": {
+        "Count": {
+          "familiar": "Your familiar has {taken} of its {need} abilities.",
+          "pet": "Your pet has {taken} of its {need} abilities."
+        },
+        "NotPet": "{abilities}: not a pet ability. A pet takes pet abilities only."
+      },
+      "Drone": {
+        "Chassis": "Choose your drone's chassis.",
+        "Choice": "{item}: {prompt}",
+        "Misfit": "{item} isn't given to the drone at level {level}.",
+        "Twice": "{item} is taken twice; it can be taken once.",
+        "SameChoice": "{item} is taken twice with the same choice.",
+        "Open": { "one": "Choose {count} more {grade} customization for your drone.", "other": "Choose {count} more {grade} customizations for your drone." },
+        "TooMany": { "one": "Your drone has {count} {grade} customization too many.", "other": "Your drone has {count} {grade} customizations too many." },
+        "Requires": "{item} needs {needs} on the same drone.",
+        "Path": "Choose burly or deft for your advanced drone.",
+        "Specialization": { "one": "Choose {count} specialization for your superior drone.", "other": "Choose {count} specializations for your superior drone." },
+        "TooManySpecializations": { "one": "Your drone has {count} specialization too many.", "other": "Your drone has {count} specializations too many." }
+      }
+    },
+    "GM": {
+      "NoGM": "A GM must be connected for you to create a character.",
+      "NoGMDiscard": "A GM must be connected for you to discard this draft.",
+      "NoQuery": "The builder needs the Query Users permission, which your role lacks. Ask your GM to allow it in User Permissions.",
+      "Timeout": "The GM's client did not answer in time. Check that your GM's Foundry tab is open and try again.",
+      "TooManyDrafts": "You have {count} unfinished characters, and the limit is {limit}. To make room for another, open one with Create character and finish it or press Discard draft.",
+      "SessionLimit": "The GM's client has started {limit} characters for you since it last loaded, and stops there. Ask your GM to reload their Foundry page (F5) before you start another.",
+      "CompanionLimit": "The GM's client has created {limit} companions (drones, familiars, pets) for you since it last loaded, and stops there. Ask your GM to reload their Foundry page (F5), then try again.",
+      "Refused": "The GM's client refused this request. The reason is in your own browser's console (F12).",
+      "Late": "This was created but has not reached your client yet. Wait a moment and try again: the builder picks up the one already made."
+    },
+    "Board": {
+      "Row": {
+        "ancestry": "Ancestry",
+        "ancestryFlaw": "Ancestry flaw",
+        "voluntary": "Voluntary flaws",
+        "background": "Background",
+        "class": "Key attribute",
+        "level1": "Level 1"
+      },
+      "Optional": "optional",
+      "Free": "four free boosts",
+      "Left": "{count} left",
+      "Total": "Modifier",
+      "Half": "A partial boost: it adds half, and a second one completes the +1.",
+      "Alternate": "Alternate boosts: two free boosts instead of the ancestry's boosts and flaw",
+      "Offer": "{list}, plus {count} free",
+      "Why": {
+        "FullBoost": "{source} has no boosts left",
+        "FullFlaw": "{source} has no flaws left",
+        "Flawed": "{attribute} already has a flaw",
+        "Left": "{source} has only {attributes} left",
+        "CannotBoost": "{source} can't boost {attribute}",
+        "CannotFlaw": "{source} can't give {attribute} a flaw"
+      },
+      "Lands": {
+        "Free": "Takes the free boost",
+        "Slot": "Takes the {slot} boost"
+      }
+    },
+    "State": {
+      "GrantedBy": "Granted by {source}",
+      "Full": {
+        "skills": "No skill picks left",
+        "languages": "No language picks left",
+        "spells": "No picks left in this list"
+      }
+    },
+    "Feats": {
+      "Slot": {
+        "ancestry": "Ancestry feat",
+        "class": "Class feat",
+        "skill": "Skill feat",
+        "general": "General feat",
+        "archetype": "Archetype feat",
+        "bonus": "Bonus feat",
+        "mechanics-ingenuity": "Ingenuity skill feat"
+      },
+      "Level": "Level {level}",
+      "Cost": {
+        "reaction": "Reaction",
+        "free": "Free action",
+        "action": { "one": "{count} action", "other": "{count} actions" }
+      },
+      "None": "No feat fits this slot."
+    },
+    "Skills": {
+      "Lores": "Lores",
+      "RemoveLore": "Remove {name}",
+      "LorePlaceholder": "A Lore, such as Starship or Law",
+      "AddLore": "Add Lore",
+      "LoreFull": "Every pick is used. Free one above to add a Lore of your own."
+    },
+    "Languages": {
+      "Common": "Common ({language})",
+      "CommonGroup": "Common languages",
+      "UncommonGroup": "Uncommon languages",
+      "RareGroup": "Rare languages",
+      "Known": "You know"
+    },
+    "Spells": {
+      "None": "No spell fits this list.",
+      "SignatureNone": "You know no spell of this rank yet: choose one on this level's spell pages first.",
+      "Rank": "Rank {rank}",
+      "Cantrip": "Cantrip",
+      "Count": "{taken} of {need}",
+      "NoTradition": "Your tradition comes from your {source}. Choose it in the Class step first.",
+      "Source": {
+        "mystic": "connection",
+        "witchwarper": "paradox",
+        "technomancer": "programming language"
+      },
+      "Misfit": "Not of your tradition any more: click to take it out."
+    },
+    "Create": {
+      "NotDraft": "This character was already created: only a level-0 draft can be created from its plan.",
+      "Choice": "{item} ({flag})",
+      "Unanswered": "Creation stopped before writing anything, because these choices have no answer the builder can pass to the system: {choices}.",
+      "MissingSpell": "Creation stopped: the spell {uuid} is no longer in its compendium.",
+      "Failed": "Creation failed and was undone: {error}",
+      "Button": "Create character",
+      "Working": "Creating… step {step} of 6",
+      "GearFailed": "The character is created, but its equipment could not be written and was undone ({error}). Finish it from the Review step.",
+      "GearDone": "This character's equipment was already written.",
+      "GearOver": "the cart is over budget",
+      "GearChoice": "an item in the cart asks a choice the builder cannot pass on",
+      "Finish": "Finish equipment",
+      "FinishReady": "The character is created; its equipment is not written yet.",
+      "Done": "{name} is ready.",
+      "Created": "Created {name}. Opening the sheet…",
+      "Ready": "Everything is chosen. Creating writes the character; the plan stays on it for the levels to come.",
+      "LevelUp": {
+        "NotNext": "Level {level} can't be applied now: the builder raises a character one level at a time, from the level it is at.",
+        "Pending": { "one": "Level {level} still has {count} choice to make.", "other": "Level {level} still has {count} choices to make." },
+        "SlotTaken": "The {slot} slot already holds {feat}, which is not the feat the plan picks there. Change the plan or the sheet first.",
+        "NoEntry": "The character has no spellcasting entry of its class to hold the new spells.",
+        "Failed": "Levelling up to {level} failed, and nothing was kept: {error}",
+        "Done": "{name} is now level {level}."
+      },
+      "WorkingLevel": "Creating… level {level} of {start}",
+      "FinishLevels": "Finish creation: levels {from}–{to} and equipment",
+      "Companion": {
+        "NotYours": "{name}, this character's familiar, isn't yours to change. Ask your GM to make you its owner.",
+        "Missing": "the familiar ability {uuid} is no longer in its compendium"
+      },
+      "Drone": {
+        "Working": "Creating {name}…",
+        "Done": "{name} was created at level {level}.",
+        "Brought": "{name} is now level {level}.",
+        "Later": "{name} was not created yet: its pages still have choices to make. Finish them in the builder, then use its “Create {name}” button.",
+        "Failed": "{name} could not be written: {error}",
+        "NotYours": "{name}, this character's drone, isn't yours to change. Ask your GM to make you its owner.",
+        "Open": "{name}'s page at level {level} still has choices to make."
+      }
+    },
+    "Gear": {
+      "Tab": {
+        "weapons": "Weapons",
+        "armor": "Armor",
+        "shields": "Shields",
+        "gear": "Gear",
+        "augmentations": "Augmentations",
+        "consumables": "Consumables",
+        "ammo": "Ammo",
+        "containers": "Containers"
+      },
+      "Filter": "Filter items",
+      "FilterEmpty": "No {tab} match \"{text}\".",
+      "FilterElsewhere": "{count} in {tab}",
+      "Affordable": "Affordable only",
+      "Meta": "Level {level} · Bulk {bulk}",
+      "Credits": "{credits} cr",
+      "Per": "{price} per {per}",
+      "Blocked": "Asks a choice the builder cannot pass on: buy it on the sheet.",
+      "Add": "Add",
+      "AddMore": "Add another",
+      "Short": "Costs {credits} cr more than you have left",
+      "Suggest": {
+        "Title": "Suggested for {class}",
+        "Rule": "The lowest-priced armor and ranged weapon of the best category you are trained in.",
+        "Both": "Add both"
+      },
+      "None": "Nothing here.",
+      "Cart": "Cart",
+      "Bought": "Bought at creation",
+      "Empty": "Nothing in the cart yet. An empty cart keeps every credit.",
+      "NoneBought": "Nothing was bought with the builder. Buy gear from the character sheet.",
+      "Gone": "An item no longer in the compendiums",
+      "Qty": "×{qty}",
+      "Worn": "Worn",
+      "Less": "One less",
+      "More": "One more",
+      "Remove": "Take it out",
+      "Grade": "Grade",
+      "Budget": "Starting credits",
+      "Spent": "In the cart",
+      "Left": "Left",
+      "AllSpent": "Every credit is spent.",
+      "ReadOnly": "Bought when the character was created. Buying and selling now belong to the character sheet.",
+      "Start": "Start at level",
+      "StartHint": "To start higher, plan every choice of those levels in Levels 2–20 first.",
+      "BudgetNote": "Set by the rules for your starting level, unless your GM chose another amount in the module settings.",
+      "StartOption": "Level {level}",
+      "StartAt": "Created at level {level}",
+      "Slots": "Free permanent items",
+      "SlotLabel": "Item level {level}",
+      "SlotEmpty": "Unused",
+      "PaidWith": "Paid with",
+      "PaidCredits": "Paid with credits",
+      "SlotOption": "Free · item level {level} slot",
+      "SlotOptionTooLow": "Free · item level {level} slot (too low)",
+      "Free": "Free · level {level} slot"
+    },
+    "Reminders": {
+      "Title": "Still to do on the sheet",
+      "custom-rig": "Custom Rig: decide which toolkit it also counts as (Hacking, Infiltrator's or Maker's).",
+      "ancestral-cantrip": "Ancestral Cantrip: add the cantrip you chose from your ancestry to the sheet.",
+      "convertible-chassis": "Convertible Chassis: your drone's second chassis is set up on the drone's own sheet.",
+      "grenade-specialist": "Grenade Specialist: add the formulas of two common grenades to the sheet's Crafting tab.",
+      "serum-crafting": "Serum Crafting: add the formulas of four common serums of 2nd level or lower.",
+      "tech-crafting": "Tech Crafting: add the formulas of four common tech items of 2nd level or lower.",
+      "magical-crafting": "Magical Crafting: add the formulas of four common magic items of 2nd level or lower.",
+      "hot-ride": "Hot Ride: add the formulas of four tech vehicles of your level or lower.",
+      "divine-bond": "Divine Bond: train your deity's divine skill on the sheet, or another skill if you already have it.",
+      "xenodruid-bond": "Xenodruid Bond: add your order's Lore (Animal, Plant or Genealogy) on the sheet, or train another skill if you already have it.",
+      "magitech-core": "Magitech Core: train the skill of your cantrip's tradition on the sheet (Arcana, Nature, Occultism or Religion), or another skill if you already have it.",
+      "additional-lore": "Additional Lore: add its Lore skill to the sheet, trained.",
+      "additional-lore-increase": "Additional Lore: raise that Lore by one rank on the sheet.",
+      "abadar-corp-rep-dedication": "AbadarCorp Rep Dedication: add Business Lore or Corporate Lore to the sheet, trained.",
+      "congregants-acumen": "Congregant's Acumen: add the Lore skill of your business to the sheet, trained.",
+      "esoteric-education": "Esoteric Education: add the two Lore skills you chose to the sheet, trained.",
+      "innovative-scientist": "Innovative Scientist: add Life Science Lore or Physical Science Lore to the sheet, trained.",
+      "starfinder-field-agent-dedication": "Starfinder Field Agent Dedication: add Starfinder Society Lore to the sheet, trained; if you had it, add a Lore of your choice.",
+      "historian": "Historian: add the Lore skill you chose to the sheet, trained.",
+      "knight-of-golarion-dedication": "Knight of Golarion Dedication: add the two Lore skills you chose to the sheet, trained.",
+      "ingenious-inventor": "Ingenious Inventor: add the feat that goes with the skill you train, Programmer for Computers or Specialty Crafting for Crafting.",
+      "automatic-knowledge": "Automatic Knowledge: decide which skill it applies to.",
+      "cross-research": "Cross Research: train two Intelligence- or Wisdom-based skills on the sheet.",
+      "adapted-cantrip": "Adapted Cantrip: add the cantrip of another tradition to the sheet.",
+      "cantrip-expansion": "Cantrip Expansion: add two cantrips of your tradition to the sheet.",
+      "ancestral-magic": "Ancestral Magic: add the innate spell you chose to the sheet.",
+      "elebrian-cantrip": "Elebrian Cantrip: add the innate cantrip you chose to the sheet.",
+      "death-touched-caster": "Death-Touched Caster: add Vitality Lash or Void Warp to the sheet as an innate cantrip.",
+      "divine-etched-shell": "Divine-Etched Shell: add Implant Data and the divine cantrip you chose to the sheet as innate cantrips.",
+      "magitech-nanites": "Magitech Nanites: add the two arcane cantrips you chose to the sheet as innate cantrips.",
+      "loosed-psychic": "Loosed Psychic: add one 1st-rank and one 2nd-rank occult spell to the sheet as innate spells.",
+      "a-life-for-a-life": "A Life For a Life: add Forbidding Ward or Stabilize to the sheet as an innate cantrip.",
+      "god-vessel": "God-Vessel: add the 1st-rank divine spell you chose to the sheet as an innate spell.",
+      "mystic-dedication": "Mystic Dedication: add your two cantrips and their spellcasting entry to the sheet.",
+      "witchwarper-dedication": "Witchwarper Dedication: add your two cantrips and their spellcasting entry to the sheet.",
+      "technomancer-dedication": "Technomancer Dedication: add your two cantrips and their spellcasting entry to the sheet.",
+      "Untrained": "{feat}: train {skills} on the sheet. The system does not do it for this feat.",
+      "NeedsTool": "{feat} needs a {item}, and there is none in your cart.",
+      "Tool": {
+        "medkit": "medkit",
+        "hackingToolkit": "hacking toolkit"
+      }
+    },
+    "Review": {
+      "Open": "Still to finish",
+      "Gear": "Equipment",
+      "Attacks": "Attacks",
+      "Drone": "Drone",
+      "DroneName": "Name",
+      "Chassis": "Chassis",
+      "Origin": "Origin",
+      "Ancestry": "Ancestry",
+      "Background": "Background",
+      "Class": "Class",
+      "Key": "Key attribute",
+      "Features": "Comes with:",
+      "Perception": "Perception",
+      "Skills": "Skills",
+      "Languages": "Languages:",
+      "Feats": "Feats",
+      "Spells": "{tradition} spells",
+      "Focus": "Focus spell",
+      "NameNeeded": "Name your character.",
+      "Portrait": "Choose portrait",
+      "Edit": "Edit",
+      "EditLabel": "Edit {section}",
+      "Own": "Make this my character",
+      "OwnFailed": "{name} is created, but could not be made your character ({error}). Choose it in your player configuration."
+    },
+    "Bonus": {
+      "Title": "Bonus feats",
+      "Add": "Add bonus feat",
+      "Note": "Note on {name}",
+      "NotePlaceholder": "Why the GM granted it (optional)",
+      "Remove": "Remove {name}"
+    },
+    "Levels": {
+      "Timeline": "Level plan",
+      "Choices": "What this level asks",
+      "Choose": "Choose",
+      "Training": "Trained skills",
+      "Languages": "New languages",
+      "Increase": "Skill increase",
+      "ExtraIncrease": {
+        "mechanics-ingenuity": "Ingenuity skill increase"
+      },
+      "Boosts": "Attribute boosts",
+      "BoostsTo": "Boosts: {attributes}",
+      "SignatureIs": "Signature: {spells}",
+      "BoostTaken": "Boosted at level {level}: each boost of levels {from} to {to} goes to a different attribute",
+      "Spells": "Spells",
+      "Database": "Spell database",
+      "RankSpells": "Rank {rank} spells",
+      "ClassDC": "Class DC",
+      "AtThisLevel": "At this level",
+      "Cap": "highest rank here: {rank}",
+      "CapFrom": "{rank} from level {level}",
+      "CapMax": "already legendary",
+      "NoClass": "Choose an ancestry, a background and a class first: the plan reads its levels from the class.",
+      "OnSheet": "Level {level} is already on the character sheet. The plan shows it as it was taken.",
+      "State": {
+        "done": "Level {level}: on the sheet",
+        "planned": "Level {level}: planned",
+        "needs": "Level {level}: needs a choice",
+        "empty": "Level {level}: nothing chosen yet"
+      },
+      "Legend": {
+        "done": "On the sheet",
+        "planned": "Planned",
+        "needs": "Needs a choice",
+        "empty": "Not started",
+        "keys": "A ancestry · C class · S skill · G general · FA archetype · T trained skill · L language · ↑︎ skill increase · B boosts · Sp spells · D\u00a0drone"
+      }
+    },
+    "Prereq": {
+      "Unknown": "can't tell from the plan",
+      "FreeArchetype": "{reason}, unless your GM sets this aside with Free Archetype",
+      "Rule": {
+        "OwnClass": "a class other than your own",
+        "Dedication": "your earlier dedication completed"
+      },
+      "At": "{reason} at level {level}",
+      "AtPlan": "{reason} by level {level}, the end of the plan",
+      "Mark": { "met": "met", "unmet": "not met", "unknown": "can't tell" },
+      "Rank": {
+        "untrained": "untrained",
+        "trained": "trained",
+        "expert": "expert",
+        "master": "master",
+        "legendary": "legendary"
+      },
+      "Met": {
+        "Level": "level {level}",
+        "Attribute": "{attribute} is {mod} at level {level}",
+        "RankAt": "level {level} makes {skill} {rank}",
+        "RankStart": "{skill} is {rank} from level 1",
+        "Feat": "you have {name} from level {level}",
+        "Sense": "you have {sense}",
+        "Proficiency": "you are {rank} in {category}"
+      },
+      "Unmet": {
+        "Level": "needs level {need}",
+        "Attribute": "{attribute} is only {mod} at level {level}",
+        "Rank": "{skill} is {rank} at level {level}",
+        "Feat": "you don't have {name} by level {level}",
+        "Connection": "no other connection skill is {rank} by level {level}",
+        "AnySkill": "no skill is {rank} by level {level}",
+        "AnyLore": "no Lore is {rank} by level {level}",
+        "Sense": "you don't have {sense}",
+        "Proficiency": "you are {rank} in {category}",
+        "OwnClass": "your class is {class}",
+        "Dedication": { "one": "take {count} more {archetype} feat first", "other": "take {count} more {archetype} feats first" }
+      }
+    },
+    "Kept": {
+      "Title": "Kept as is",
+      "Text": "The plan can't hold these. They stay on the character untouched.",
+      "Rank": "{skill}: {rank}"
+    },
+    "Settings": {
+      "StartingWealth": {
+        "Name": "Starting wealth above level 1",
+        "Hint": "What a character created above level 1 starts with, from the GM Core's Character Wealth table. Level 1 is always 150 credits, unless a custom amount is set.",
+        "items": "Permanent items and currency",
+        "lumpSum": "Lump sum",
+        "custom": "Custom amount"
+      },
+      "StartingWealthCustom": {
+        "Name": "Custom starting credits",
+        "Hint": "The credits every new character starts with, at any level, when Starting wealth is set to Custom amount."
+      },
+      "InterfaceEffects": {
+        "Name": "Interface effects",
+        "Hint": "Light motion in the builder: cards rising in, a sweep on the card you pick, the header's scan line. Turn it off if it distracts. Your system's reduced-motion preference turns it off too."
+      }
+    },
+    "Companion": {
+      "Default": {
+        "familiar": "Familiar",
+        "pet": "Pet"
+      },
+      "Name": "Companion name",
+      "Image": "Image",
+      "Abilities": "Abilities",
+      "Same": "The companion you gained at level {level}: {name}.",
+      "Existing": "{name} is already your companion: these abilities go to it.",
+      "PetAbility": "Pet ability",
+      "AsksChoice": "May ask a choice when added"
+    },
+    "Drone": {
+      "Default": "Drone",
+      "Name": "Drone name",
+      "NoChassis": "No chassis chosen yet",
+      "Choose": "Choose…",
+      "TakenAt": "Taken at level {levels}",
+      "Repeatable": "Can be taken again",
+      "AsksChoice": "Asks a choice",
+      "Specializations": "Specialization",
+      "Misfits": "No longer given at this level",
+      "Remove": "Remove",
+      "Same": "{name}, the drone you build in the Drone step.",
+      "SameAt": "{name}, the drone you build at level {level}.",
+      "From": "From {feats}.",
+      "Becomes": "Becomes: {name}",
+      "OnDrone": "{name} is already level {level}: this page is shown, not edited.",
+      "PathTitle": "Advanced drone",
+      "Picks": "{taken} of {need} picks",
+      "Requires": {
+        "Met": "the drone has it",
+        "Unmet": "the drone has neither by level {level}"
+      },
+      "Grade": {
+        "commercial": "commercial",
+        "tactical": "tactical",
+        "advanced": "advanced",
+        "superior": "superior"
+      },
+      "Grades": {
+        "commercial": "Commercial customizations",
+        "tactical": "Tactical customizations",
+        "advanced": "Advanced customizations",
+        "superior": "Superior customizations"
+      },
+      "Advancement": {
+        "tactical": "Tactical",
+        "advanced": "Advanced",
+        "superior": "Superior"
+      },
+      "Path": {
+        "burly": "Burly",
+        "deft": "Deft"
+      },
+      "PathMeta": {
+        "burly": "Str +2, Dex, Con and Wis +1; expert in Athletics; +3 damage",
+        "deft": "Dex +2, Str, Con and Wis +1; expert in Acrobatics; +2 damage"
+      },
+      "Sheet": {
+        "NoChassis": "Choose a chassis to see your drone here.",
+        "Level": "Level {level}",
+        "Perception": "Perc",
+        "Saves": "Saves",
+        "Skills": "Skills",
+        "Strikes": "Strikes",
+        "Speeds": "Speed",
+        "Speed": "{type} {value} ft",
+        "Customizations": "Customizations"
+      }
+    }
+  }
+}

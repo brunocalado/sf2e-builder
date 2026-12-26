@@ -1,0 +1,30 @@
+{{#if (or bonus.rows.length bonus.canAdd)}}
+<h2 class="group-label">{{localize "SF2E_BUILDER.Bonus.Title"}}</h2>
+{{#if bonus.rows.length}}
+<ul class="level-items bonus-items">
+  {{#each bonus.rows}}
+  <li>
+    <button type="button" class="level-item is-{{status}}" data-action="goPage" data-page="{{page}}">
+      <span class="level-item-label">{{label}}</span>
+      <span class="level-item-value">{{value}}</span>
+      <i class="fa-solid fa-chevron-right" inert></i>
+    </button>
+    {{#each prereqs}}
+    <div class="feat-prereq is-{{state}}"><span class="prereq-state">{{#if (eq state "met")}}✓{{else if (eq state "unmet")}}✗{{else}}?{{/if}}</span><span>{{text}}</span><span class="prereq-label">{{reason}}</span></div>
+    {{/each}}
+    {{#if ../bonus.readOnly}}
+    {{#if note}}<p class="bonus-note">{{note}}</p>{{/if}}
+    {{else}}
+    <div class="bonus-note">
+      <input class="sf-input" type="text" name="bonusNote" maxlength="120" value="{{note}}" data-level="{{../bonus.level}}" data-index="{{index}}" placeholder="{{localize "SF2E_BUILDER.Bonus.NotePlaceholder"}}" aria-label="{{localize "SF2E_BUILDER.Bonus.Note" name=value}}">
+      <button type="button" class="bonus-remove" data-action="bonusRemove" data-level="{{../bonus.level}}" data-index="{{index}}" aria-label="{{localize "SF2E_BUILDER.Bonus.Remove" name=value}}"><i class="fa-solid fa-xmark" inert></i></button>
+    </div>
+    {{/if}}
+  </li>
+  {{/each}}
+</ul>
+{{/if}}
+{{#if bonus.canAdd}}
+<button type="button" class="sf-btn bonus-add" data-action="bonusAdd" data-level="{{bonus.level}}"><span>{{localize "SF2E_BUILDER.Bonus.Add"}}</span></button>
+{{/if}}
+{{/if}}

@@ -1,0 +1,96 @@
+<aside class="builder-sheet">
+  {{#if sheet.tabs}}
+  <nav class="sheet-tabs" aria-label="{{localize "SF2E_BUILDER.Sheet.Tabs"}}">
+    {{#each sheet.tabs}}<button type="button" class="gear-tab{{#if active}} is-selected{{/if}}" data-action="sheetTab" data-tab="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
+  </nav>
+  {{/if}}
+  {{#if sheet.drone}}
+  <section class="sheet-id sheet-drone">
+    {{#if sheet.drone.empty}}
+    <p class="sheet-empty">{{sheet.drone.empty}}</p>
+    {{else}}
+    <div class="sheet-name">{{sheet.drone.name}}</div>
+    <div class="sheet-sub">{{sheet.drone.subtitle}}</div>
+    <div class="sheet-tiles">
+      {{#each sheet.drone.tiles}}<div class="tile"><div class="tile-value" data-number="{{value}}">{{value}}</div><div class="tile-label">{{label}}</div></div>{{/each}}
+    </div>
+    <div class="sheet-attributes">
+      {{#each sheet.drone.attributes}}<div class="attribute"><div class="attribute-value" data-number="{{value}}">{{value}}</div><div class="attribute-label">{{label}}</div></div>{{/each}}
+    </div>
+    <dl class="sheet-stats">
+      <dt>{{localize "SF2E_BUILDER.Drone.Sheet.Saves"}}</dt><dd>{{sheet.drone.saves}}</dd>
+      {{#if sheet.drone.skills}}<dt>{{localize "SF2E_BUILDER.Drone.Sheet.Skills"}}</dt><dd>{{sheet.drone.skills}}</dd>{{/if}}
+      {{#if sheet.drone.strikes.length}}<dt>{{localize "SF2E_BUILDER.Drone.Sheet.Strikes"}}</dt><dd>{{#each sheet.drone.strikes}}<div>{{name}} <span class="drone-num">{{attack}}</span> · <span class="drone-num">{{damage}}</span></div>{{/each}}</dd>{{/if}}
+      {{#if sheet.drone.speeds}}<dt>{{localize "SF2E_BUILDER.Drone.Sheet.Speeds"}}</dt><dd>{{sheet.drone.speeds}}</dd>{{/if}}
+      {{#if sheet.drone.picks.length}}<dt>{{localize "SF2E_BUILDER.Drone.Sheet.Customizations"}}</dt><dd>{{#each sheet.drone.picks}}<div>{{this}}</div>{{/each}}</dd>{{/if}}
+    </dl>
+    {{/if}}
+  </section>
+  {{else}}
+  <section class="sheet-id">
+    <div class="sheet-name">{{sheet.name}}</div>
+    {{#if sheet.subtitle}}<div class="sheet-sub">{{sheet.subtitle}}</div>{{/if}}
+    <div class="sheet-tiles">
+      {{#each sheet.tiles}}<div class="tile"><div class="tile-value" data-number="{{value}}">{{value}}</div><div class="tile-label">{{label}}</div></div>{{/each}}
+    </div>
+    <div class="sheet-attributes">
+      {{#each sheet.attributes}}<div class="attribute{{#if key}} is-key{{/if}}"><div class="attribute-value" data-number="{{value}}">{{value}}</div><div class="attribute-label">{{label}}</div></div>{{/each}}
+    </div>
+    {{#if sheet.key}}<div class="sheet-key">{{sheet.key}}</div>{{/if}}
+    <dl class="sheet-stats">
+      {{#each sheet.stats}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}
+    </dl>
+    {{#if sheet.gear}}
+    <div class="sheet-gear">
+      <span class="{{#if sheet.gear.over}}is-over{{/if}}">{{localize "SF2E_BUILDER.Sheet.Credits" credits=sheet.gear.credits}}</span>
+      <span>{{sheet.gear.bulk}}</span>
+    </div>
+    {{/if}}
+  </section>
+  {{/if}}
+  {{#if sheet.coach.length}}
+  <section class="sheet-coach">
+    <div class="sheet-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>{{localize "SF2E_BUILDER.Sheet.Coach"}}</div>
+    {{#each sheet.coach}}<p>{{{this}}}</p>{{/each}}
+  </section>
+  {{/if}}
+  {{#if sheet.kept.length}}
+  <section class="sheet-kept">
+    <div class="sheet-label">{{localize "SF2E_BUILDER.Kept.Title"}}</div>
+    <p>{{localize "SF2E_BUILDER.Kept.Text"}}</p>
+    <ul>{{#each sheet.kept}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
+  <section class="sheet-finish">
+    <div class="sheet-label">
+      <span>{{sheet.finishLabel}}</span>
+      {{#if sheet.finish.count}}<span class="finish-count">{{localize "SF2E_BUILDER.Sheet.Left" count=sheet.finish.count}}</span>{{/if}}
+    </div>
+    {{#if sheet.finish.progress}}
+    <div class="finish-progress-text">{{sheet.finish.progress.text}}</div>
+    <div class="finish-bar" aria-hidden="true"><span style="--done: {{sheet.finish.progress.width}}%"></span></div>
+    {{/if}}
+    {{#each sheet.finish.groups}}
+    <div class="finish-group">
+      {{#if label}}<div class="finish-step"><span>{{label}}</span>{{#if isNew}}<span class="finish-new">{{localize "SF2E_BUILDER.Sheet.New"}}</span>{{/if}}</div>{{/if}}
+      {{#if note}}<p class="finish-note">{{note}}</p>{{/if}}
+      <ul>
+        {{#each items}}
+        <li><button type="button" class="finish-item{{#if conflict}} is-conflict{{/if}}" data-action="finishItem" data-page="{{page}}"{{#if target}} data-target-attr="{{target.attr}}" data-target-value="{{target.value}}"{{/if}}>
+          {{#if conflict}}<i class="fa-solid fa-triangle-exclamation finish-icon" role="img" aria-label="{{localize "SF2E_BUILDER.Sheet.Conflict"}}"></i>{{else if warning}}<i class="fa-solid fa-triangle-exclamation finish-icon" inert></i>{{else}}<span class="finish-dot" aria-hidden="true"></span>{{/if}}
+          <span class="finish-text"{{#if id}} id="{{id}}"{{/if}}>{{text}}</span>
+        </button></li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+    {{#if sheet.finish.done.length}}
+    <details class="finish-done-group"{{#if @root.doneOpen}} open{{/if}}>
+      <summary>{{localize "SF2E_BUILDER.Sheet.Done" count=sheet.finish.done.length}}</summary>
+      <ul>
+        {{#each sheet.finish.done}}<li class="finish-done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>{{#if label}}<span class="finish-done-step">{{label}}</span>{{/if}}{{#if text}}<span class="finish-done-text">{{text}}</span>{{/if}}</span></li>{{/each}}
+      </ul>
+    </details>
+    {{/if}}
+  </section>
+</aside>

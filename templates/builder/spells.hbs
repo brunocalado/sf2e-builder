@@ -1,0 +1,39 @@
+{{#if spells.blocked}}
+<p class="step-empty">{{spells.blocked}}</p>
+{{else}}
+<div class="feat-panel">
+  <div class="spell-column">
+    <div class="spell-head">
+      <span class="trad-dot trad-{{spells.tradition.slug}}" aria-hidden="true"></span>
+      <span>{{spells.tradition.label}}</span>
+      {{#if spells.count}}<span class="spell-count">{{spells.count}}</span>{{/if}}
+    </div>
+    <ol class="feat-list details-list">
+      {{#each spells.granted}}
+      <li class="feat-row is-granted" data-uuid="{{uuid}}" data-details tabindex="0" aria-disabled="true">
+        <div class="feat-head"><i class="fa-solid fa-lock state-lock" aria-hidden="true"></i><span class="feat-name" data-detail-name>{{name}}</span><span class="granted-chip" data-detail>{{localize "SF2E_BUILDER.State.GrantedBy" source=source}}</span></div>
+      </li>
+      {{/each}}
+      {{#each spells.groups}}
+      {{#if label}}<li class="spell-group"><span class="group-label">{{label}}</span><span class="spell-count">{{count}}</span></li>{{/if}}
+      {{#each rows}}
+      <li class="feat-row{{#if selected}} is-selected{{/if}}{{#if misfit}} is-misfit{{/if}}{{#if off}} is-unavailable{{/if}}" data-action="spell" data-uuid="{{uuid}}" data-search="{{search}}" data-details role="button" tabindex="0" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"{{#if off}} aria-disabled="true" data-tooltip="{{localize "SF2E_BUILDER.State.Full.spells"}}"{{/if}}>
+        <div class="feat-head">
+          {{#if off}}<i class="fa-solid fa-ban state-ban" aria-hidden="true"></i>{{/if}}<span class="feat-name" data-detail-name>{{name}}</span>
+          {{#if selected}}<span class="choice-flag">{{localize "SF2E_BUILDER.Card.Selected"}}</span>{{else if rarity}}<span class="choice-rarity">{{rarity}}</span>{{/if}}
+        </div>
+        <div class="feat-meta" data-detail>{{rank}}{{#if traits}} · {{traits}}{{/if}}</div>
+        {{#if misfit}}<div class="spell-misfit" data-detail>{{localize "SF2E_BUILDER.Spells.Misfit"}}</div>{{/if}}
+      </li>
+      {{else}}
+      {{#if none}}<li class="feat-empty">{{none}}</li>{{/if}}
+      {{/each}}
+      {{else}}
+      <li class="feat-empty">{{localize "SF2E_BUILDER.Spells.None"}}</li>
+      {{/each}}
+      <li class="feat-empty filter-empty" data-noun="spells" hidden><span class="filter-empty-text"></span> <button type="button" class="sf-btn filter-clear" data-action="clearFilter"><span>{{localize "SF2E_BUILDER.Filter.Clear"}}</span></button></li>
+    </ol>
+  </div>
+  {{> "modules/sf2e-builder/templates/builder/details.hbs" details=page.details}}
+</div>
+{{/if}}

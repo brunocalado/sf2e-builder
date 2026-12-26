@@ -1,0 +1,24 @@
+<header class="builder-header">
+  <svg class="header-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+  <span class="header-title">{{localize "SF2E_BUILDER.Header.Title"}}</span>
+  <span class="header-sep" aria-hidden="true">/</span>
+  <label class="header-name-field" data-tooltip="{{localize "SF2E_BUILDER.Header.Name"}}">
+    <input class="header-name" type="text" name="name" value="{{name}}" placeholder="{{defaultName}}" aria-label="{{localize "SF2E_BUILDER.Header.Name"}}" spellcheck="false">
+    <svg class="header-name-pencil" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>
+  </label>
+  <span class="header-level">{{localize "SF2E_BUILDER.Header.Level" level=level}}</span>
+  <span class="header-spacer"></span>
+  <span class="save-state" data-status="saved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>{{localize "SF2E_BUILDER.Header.Save.saved"}}</span></span>
+  {{#if levelUp}}
+  {{#if levelUp.tooltip}}<span class="header-reason" id="header-reason-level-up">{{levelUp.tooltip}}</span>{{/if}}
+  <button type="button" class="sf-btn header-level-up" data-action="levelUp" {{#if levelUp.disabled}}disabled{{/if}}{{#if levelUp.tooltip}} aria-describedby="header-reason-level-up"{{/if}}><span>{{levelUp.label}}</span></button>
+  {{/if}}
+  {{#if drone}}
+  {{#if drone.tooltip}}<span class="header-reason" id="header-reason-drone">{{drone.tooltip}}</span>{{/if}}
+  <button type="button" class="sf-btn header-level-up" data-action="droneHeader" {{#if drone.disabled}}disabled{{/if}}{{#if drone.tooltip}} aria-describedby="header-reason-drone"{{/if}}><span>{{drone.label}}</span></button>
+  {{/if}}
+  {{#if canDiscard}}
+  <button type="button" class="sf-btn" data-action="discard"><span>{{localize "SF2E_BUILDER.Header.Discard"}}</span></button>
+  {{/if}}
+  <button type="button" class="header-close" data-action="close" aria-label="{{localize "SF2E_BUILDER.Builder.Close"}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>

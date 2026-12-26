@@ -1,0 +1,2 @@
+# Git for Windows with core.autocrlf on writes CRLF at checkout, and whole files then show as changed.
+* text=auto eol=lf

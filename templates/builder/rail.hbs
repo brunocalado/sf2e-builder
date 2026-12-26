@@ -1,0 +1,17 @@
+<nav class="builder-rail">
+  <div class="rail-label">{{localize "SF2E_BUILDER.Rail.Build"}}</div>
+  <ol class="rail-steps">
+    {{#each rail}}
+    <li>
+      <button type="button" class="rail-step is-{{status}}" data-action="step" data-step="{{id}}" {{#if disabled}}disabled{{/if}} {{#if (eq status "current")}}aria-current="step"{{/if}}>
+        <span class="rail-marker">{{#if (eq status "done")}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>{{else}}{{number}}{{/if}}</span>
+        <span class="rail-text">
+          <span class="rail-name">{{label}}</span>
+          {{#if line}}<span class="rail-line{{#if left}} is-left{{/if}}">{{line}}</span>{{/if}}
+        </span>
+        {{#if locked}}<i class="fa-solid fa-lock state-lock rail-lock" aria-hidden="true"></i>{{/if}}
+      </button>
+    </li>
+    {{/each}}
+  </ol>
+</nav>
