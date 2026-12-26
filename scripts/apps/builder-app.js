@@ -61,10 +61,16 @@ const DETAIL_FIELDS = {
 
 /** How long "Created …" shows before the window closes and the sheet opens. */
 const CREATED_DELAY = 1200;
-/** A drag or a resize moves the window many times a second: its place is stored once it rests. */
+/** A drag moves the window many times a second: its place is stored once it rests. */
 const POSITION_DELAY = 500;
-/** The gap left around a window that opens filling the screen. */
-const SCREEN_MARGIN = 16;
+/**
+ * The window's one size, which the stylesheet is written for. It fits a browser on a 1920 x 1080
+ * screen (912px of page under the tabs, the address and the bookmarks) above Foundry's hotbar, and
+ * leaves a card page two columns of cards.
+ */
+const WINDOW_SIZE = { width: 1600, height: 830 };
+/** The room core's `max-height` for windows leaves for the hotbar: 1.5 x its 52px (14.371). */
+const HOTBAR_ROOM = 78;
 /** How long a control a checklist item led to stays outlined. */
 const FLAG_DURATION = 1600;
 /** How long a page's cards take to rise in: the longest delay plus one card's animation. */
@@ -74,8 +80,8 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: `${MODULE_ID}-builder-{id}`,
     classes: [MODULE_ID, TOOLKIT_ID],
-    window: { title: "SF2E_BUILDER.Builder.Title", resizable: true },
-    position: { width: 1360, height: 860 },
+    window: { title: "SF2E_BUILDER.Builder.Title", resizable: false },
+    position: { ...WINDOW_SIZE },
     // The header's close button needs no action: ApplicationV2 handles data-action="close" itself.
     actions: {
       choose: BuilderApp.#onChoose,
@@ -167,20 +173,12 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * Where a new window opens: where the last one was left, or filling the screen the first time.
-   * ApplicationV2 clamps a stored place to the current screen, so a smaller screen never leaves
-   * the window off its edge.
+   * Where a new window opens: where the last one was left, or in the middle of the screen the first
+   * time. Only the place: a value stored before the size was fixed may still hold one.
    */
   static #openPosition() {
-    const stored = game.settings.get(MODULE_ID, SETTINGS.windowPosition);
-    if (stored) return stored;
-    const { clientWidth, clientHeight } = document.documentElement;
-    return {
-      left: SCREEN_MARGIN,
-      top: SCREEN_MARGIN,
-      width: clientWidth - (2 * SCREEN_MARGIN),
-      height: clientHeight - (2 * SCREEN_MARGIN)
-    };
+    const { left, top } = game.settings.get(MODULE_ID, SETTINGS.windowPosition) ?? {};
+    return (left === undefined) ? {} : { left, top };
   }
 
   constructor({ actor, ...options } = {}) {
@@ -268,8 +266,8 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #refocus = null;
 
   /**
-   * Watches the page's list for a change of height (a window resize, the container query moving
-   * the details panel), which can end or start its "More below". One at a time: each render of the
+   * Watches the page's list for a change of size (the details panel opening beside it narrows its
+   * cards), which can end or start its "More below". One at a time: each render of the
    * page replaces the list, and closing the window disconnects the last.
    */
   #moreObserver = null;
@@ -719,8 +717,22 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * Store where the window is once a move or a resize rests. Both reach here: ApplicationV2's drag
-   * and resize handlers call setPosition (14.371). A minimized window is not a size to reopen at.
+   * Keep the one size. Core would clamp it to a smaller screen, so there the whole window is drawn
+   * smaller instead: one layout to maintain, whatever the screen. Core calls this again when the
+   * browser is resized. A detached window has no hotbar to leave room for.
+   * @override
+   */
+  _updatePosition(position) {
+    const page = this.element?.ownerDocument ?? document;
+    const { clientWidth, clientHeight } = page.documentElement;
+    const height = clientHeight - ((page === document) ? HOTBAR_ROOM : 0);
+    const scale = Math.min(1, clientWidth / WINDOW_SIZE.width, height / WINDOW_SIZE.height);
+    return super._updatePosition({ ...position, ...WINDOW_SIZE, scale });
+  }
+
+  /**
+   * Store where the window is once a move rests: ApplicationV2's drag handler calls setPosition
+   * (14.371). A minimized window is not where to reopen.
    * @override
    */
   _onPosition(position) {
@@ -729,8 +741,8 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     clearTimeout(this.#positionTimer);
     this.#positionTimer = setTimeout(() => {
       if (!this.rendered || this.minimized) return;
-      const { left, top, width, height } = this.position;
-      game.settings.set(MODULE_ID, SETTINGS.windowPosition, { left, top, width, height });
+      const { left, top } = this.position;
+      game.settings.set(MODULE_ID, SETTINGS.windowPosition, { left, top });
     }, POSITION_DELAY);
   }
 

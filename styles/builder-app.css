@@ -13,6 +13,13 @@
    progress. */
 
 .sf2e-builder {
+  /* The window has one size (WINDOW_SIZE, builder-app.js), so this file has no rule for a narrow or
+     short window. Core caps a window at the screen; on a smaller one this window is scaled. */
+  &:where(:not(.dialog)) {
+    max-width: none;
+    max-height: none;
+  }
+
   /* The builder's own window, not the module's dialogs, which carry the scope class as well.
      :where keeps the exclusion out of the specificity. */
   &:where(:not(.dialog)) .window-content {
@@ -307,9 +314,8 @@
      ::before and ::after in the body's own grid row, under it. The glow is closest-side, so it
      reaches --bg-app-edge exactly at the well's edges and leaves no seam; the grain fades with
      it. Rows hold the parts in order; an absent timeline takes no space, because the spacing is
-     margins, not a grid gap. The dot grid is gone: the column has no empty gutter at any size. */
+     margins, not a grid gap. The dot grid is gone: the column has no empty gutter. */
   .builder-main {
-    container: sf2e-builder-main / inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -351,23 +357,8 @@
      as body text. The eyebrow stays (12px, as every mono label since the legibility audit): on a
      sub-page it is the only place the parent choice is named. The title and the tools are one
      wrapping flex row, which breaks on its items' max-content widths: the tools drop under the
-     title exactly when both no longer fit, and the title never shrinks. Placing the header's
-     children straight on the column's grid (display: contents) was tried and dropped: the title
-     ran over the filter at a 1334px window.
-
-     Which row the tools take depends on the width of the step, never on the length of the title.
-     Left to the wrapping alone, a title that fits at one window size and not at the next moved
-     the filter 33px: at a 1230px window Ancestry kept it beside the title and Background put it
-     below, and Ancestry's feat page switched rows between 1248 and 1250px, the size a 1280px
-     screen gives. So below 700px of step the tools always take a row of their own, from the left
-     with the filter filling it, and above that they sit beside the title as before. Measured on
-     Foundry 14.371: the filter at one y on every page from 960 to 1400px, and the head of
-     Equipment 44px shorter at 960px. The container does not put the "Why it matters" popover
-     under the step body (checked at 960px, with and without a z-index on the head).
-     What lost: never wrapping (`nowrap`), because at 1100px the Equipment title was squeezed to
-     32px; and a row of its own at every size, because it costs 33px of list on a wide window. */
+     title exactly when both no longer fit, and the title never shrinks. */
   .step-head {
-    container: sf2e-builder-head / inline-size;
     .eyebrow {
       color: var(--text-2);
       font-family: var(--font-data);
@@ -417,7 +408,7 @@
      nothing. The text is an absolutely placed child of the <details>, which needs neither the
      Popover API nor CSS anchor positioning (neither confirmed for the browsers Foundry 14
      supports). It grows leftwards from the button's right edge and stays inside .builder-main,
-     which clips: at 340px it still does in a 960px builder window (measured on 14.371). */
+     which clips. */
   .why {
     position: relative;
     flex: 0 0 auto;
@@ -477,24 +468,12 @@
   /* The label beside it wraps first: the wrapper, unlike a bare select, would shrink below its value. */
   :is(.gear-start, .drone-choice) > .sf-select { flex: none; }
 
-  /* After the tools' own rules, which it overrides at the same specificity. */
-  @container sf2e-builder-head (width < 700px) {
-    .step-title-row h1,
-    .step-tools { flex: 1 0 100%; }
-    .step-tools { flex-wrap: nowrap; margin: 0; }
-    .choice-filter { flex: 1 1 auto; }
-  }
-
-  /* The container a card page asks for its width: the window can be any size on any screen, so
-     the step body's own width, not the viewport's, decides whether the details panel fits beside
-     the cards. */
   .step-body {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     margin-right: -12px;
     padding-right: 12px;
-    container: sf2e-builder-step / inline-size;
   }
 
   .group-label {
@@ -520,7 +499,7 @@
      15px (420px: 53 characters a line on the Android description, measured on 14.371) and the
      cards give way, down to one column. Feat pages keep their two equal columns (.feat-panel).
      The panel shows only once an option is read (.is-reading, BuilderApp#bindPanels): empty, it
-     took 420px for one line and left a single whole card at 1366×768. */
+     took 420px for one line of text. */
   .choice-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -532,35 +511,6 @@
     > .details-panel { grid-row: 1 / -1; grid-column: 2; }
     &.is-reading { grid-template-columns: minmax(0, 1fr) clamp(420px, 45%, 520px); }
     &:not(.is-reading) > .details-panel { display: none; }
-  }
-  /* 420px panel + 16px gap + a 230px card + the column's 10px padding = 676px. Narrower, a card
-     no longer fits beside the panel, and the panel goes under the cards instead of squeezing them.
-     With the window at its default size that is a screen under Foundry's 1366px minimum, so at
-     every supported size the panel stays beside the list, where a hover shows a card's text
-     without moving the list. Stacked, both halves keep their own scroll, so the panel stays in
-     view under the list and still follows the hover. The list takes three fifths: at half, a row
-     of two cards (178–248px) was taller than its half and the page opened on no whole card. The
-     split is set here only: a fixed first row outside this query gave the side-by-side grid a
-     second, empty row and cut its list by a third, and a fixed height guarantees nothing when a
-     row can be 248px. The cue's 24px row stays between the two. */
-  @container sf2e-builder-step (width < 676px) {
-    .choice-panel.is-reading {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 3fr) 24px minmax(0, 2fr);
-      row-gap: 8px;
-      > .details-panel { grid-row: 3; grid-column: 1; }
-    }
-  }
-
-  /* One column of cards beside the panel (a step under 800px wide: two columns need 230px each,
-     the panel 420px and the gap 16px, about 940px): the panel holds the description, a click
-     away, so the card keeps its title, meta and boosts and another whole card fits. Only while
-     reading: before a pick the cards are all the page shows and keep their blurb. A card whose
-     blurb is its only line under the name (heritages, exocortexes) keeps it: a bare title tells
-     nothing. The boosts stay because they are what a player compares between cards, and the panel
-     is not narrowed to make room for two columns: there it would be too thin to read. */
-  @container sf2e-builder-step (width < 800px) {
-    .choice-panel.is-reading .choice-inner:has(> :not(.choice-title, .choice-blurb)) > .choice-blurb { display: none; }
   }
 
   /* A list that goes on below fades its last 40px and says "More below" (BuilderApp#updateMore).
@@ -600,13 +550,6 @@
   }
   .has-more > .details-list { mask-image: linear-gradient(black calc(100% - 40px), transparent); }
   .has-more > .more-below { visibility: visible; }
-  /* Five options in a narrow window leave a column about 70px wide: "Choose" keeps its word whole
-     on a slimmer button rather than breaking letter by letter. */
-  @container sf2e-builder-step (width < 676px) {
-    .compare .compare-choose { padding-inline: 4px; }
-    /* So "Surveillance" (89px) fits a 101px column without breaking. */
-    .compare thead th { padding-inline: 6px; }
-  }
 
   .choice-column {
     min-height: 0;
@@ -842,8 +785,7 @@
     /* A body word that does not fit its column breaks at a hyphen, and only a word of ten letters
        or more (at least four before and after the break) is eligible: plain `hyphens: auto` split
        "finesse" into "fi-nesse" although it fits. `anywhere` above stays only for the head.
-       Chromium never hyphenates a capitalised word, so one too long for its column ("Intimidation"
-       under about 1250px of window) still falls back to break-word without a hyphen. */
+       Chromium never hyphenates a capitalised word, so one too long for its column still falls back to break-word without a hyphen. */
     tbody td {
       overflow-wrap: break-word;
       hyphens: auto;
@@ -922,20 +864,6 @@
     }
     .sf-btn { flex-shrink: 0; height: 44px; padding: 0 18px; }
     .sf-btn.is-primary { --sf-cut: 12px; padding: 0 22px 0 20px; }
-  }
-  /* Between two buttons that do not shrink the text got 78px and thirteen lines in a 1095px window,
-     and the list what the footer left. The text takes a row of its own there, and once a card is
-     read the page's intro and the details give the list the height of a whole card: the tallest one
-     is 171px. After the sf2e-builder-step rule for the same panel, which it has to win over. */
-  @container sf2e-builder-main (width < 560px) {
-    .step-foot { flex-wrap: wrap; gap: 8px; }
-    .step-foot p { order: -1; flex-basis: 100%; }
-    .step-foot p:empty { display: none; }
-    /* Why "Create character" is off stays beside it, on the buttons' row. */
-    .step-foot .foot-reason { flex: 1 1 0; max-width: none; }
-    .step-foot .sf-btn.is-primary { margin-left: auto; padding-inline: 12px; }
-    .step-head:has(~ .step-body .choice-panel.is-reading) > p { display: none; }
-    .choice-panel.is-reading { grid-template-rows: minmax(176px, 3fr) 24px minmax(0, 2fr); }
   }
 
   /* ---------------------------------------- */
@@ -1817,12 +1745,6 @@
     gap: 12px;
   }
 
-  /* Beside the portrait, two columns in a step under 480px are narrower than "Gender/Pronouns" (130px),
-     which ran into the next label. */
-  @container sf2e-builder-step (width < 480px) {
-    .review-details { grid-template-columns: minmax(0, 1fr); }
-  }
-
   .review-name,
   .review-detail {
     display: flex;
@@ -1884,10 +1806,7 @@
   }
 
   /* The step's height goes to the list and the cart. The tabs carry a label, and a count while
-     filtering: at 1456 × 836 an icon each wrapped them to three rows and the list showed three
-     whole items; without, two rows. At 1366 × 768 the counts alone made three rows; without them,
-     two, and the list shows seven whole items once scrolled past the suggestion. "Affordable only"
-     sits on the filter's row (main.hbs), out of the tabs. */
+     filtering, but no icon: one each wrapped them to three rows. "Affordable only" sits on the filter's row (main.hbs), out of the tabs. */
   .gear-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -1914,7 +1833,7 @@
   .step-tools > .sf-switch { flex-shrink: 0; }
   /* The counts show only while the filter has text (`is-filtering`, builder-app.js): then they say
      which tabs hold the matches, and removing them would lose that. With an empty filter they only
-     cost room: at 1366 × 768 they wrapped the tabs to three rows. */
+     cost room. */
   .gear-count { color: var(--text-2); font-family: var(--font-data); font-size: 12px; font-weight: 400; }
   .gear-tabs:not(.is-filtering) .gear-count { display: none; }
 
@@ -1998,7 +1917,7 @@
   }
 
   /* Only the cart's lines scroll: Starting, In cart and Left stay at its foot. The lines keep a
-     floor, so on a very short window the whole cart scrolls instead of the lines vanishing. */
+     floor, so under a long list of free items the whole cart scrolls instead of the lines vanishing. */
   .gear-cart {
     display: flex;
     flex-direction: column;
@@ -2046,8 +1965,7 @@
   }
   /* Name and price on one row, the controls on the next. Sharing a row with the name when it fit
      put "−" at a different x on every line (813, 784, 932 px) and dropped armor's × to a third row
-     (97 px); on rows of their own the five kinds of line are 57 to 63 px, and the list shows five
-     whole lines at 1440 × 900. */
+     (97 px); on rows of their own the five kinds of line are 57 to 63 px. */
   .gear-line {
     display: flex;
     flex-wrap: wrap;
@@ -2066,9 +1984,7 @@
 
   /* The controls take a row of their own, in fixed places: quantity, the selects (the rest of the
      width), Worn, ×. A control a line lacks leaves its place empty, so "−" and "×" sit at one x on
-     every line. Where the cart is too narrow for armor's four, Worn goes under the selects and ×
-     keeps its place: armor's four need 213px beside a select that shows "Commercial" whole (113px). */
-  .gear-cart > .gear-lines { container: gear-lines / inline-size; }
+     every line. */
   .gear-controls {
     display: grid;
     flex: 1 0 100%;
@@ -2084,36 +2000,13 @@
     > .sf-switch { grid-area: worn; }
     > .gear-remove { grid-area: remove; }
   }
-  @container gear-lines (width < 335px) {
-    .gear-controls {
-      grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
-      grid-template-areas: "less qty more selects remove" ". . . worn .";
-      > .sf-switch { justify-self: start; }
-    }
-  }
-  /* Narrower still, the selects take a row of their own under the buttons and Worn moves up beside
-     the quantity. A choice's options ("Twin Solar Weapon") are as long. "Paid with" needs 179px for "Free · item level 14 slot", which armor's row only
-     leaves from 392px of cart line; a lone grade needs 113px, which the row above leaves from
-     233px. */
-  @container gear-lines (width < 400px) {
-    .gear-controls:has(.gear-slot-select, .gear-choice) {
-      grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
-      grid-template-areas: "less qty more worn remove" "selects selects selects selects selects";
-      > .sf-switch { justify-self: start; }
-    }
-  }
-  @container gear-lines (width < 240px) {
-    .gear-controls {
-      grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
-      grid-template-areas: "less qty more worn remove" "selects selects selects selects selects";
-      > .sf-switch { justify-self: start; }
-    }
-  }
-  /* Under 213px the buttons, Worn and × no longer fit one row: Worn takes the next one. */
-  @container gear-lines (width < 215px) {
-    .gear-controls:has(> .sf-switch) {
-      grid-template-areas: "less qty more . remove" "worn worn worn worn worn" "selects selects selects selects selects";
-    }
+  /* "Paid with" needs 179px for "Free · item level 14 slot", and a choice's options ("Twin Solar
+     Weapon") are as long: more than armor's row leaves, so the selects take a row of their own under
+     the buttons and Worn moves up beside the quantity. A lone grade fits in the row above. */
+  .gear-controls:has(.gear-slot-select, .gear-choice) {
+    grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
+    grid-template-areas: "less qty more worn remove" "selects selects selects selects selects";
+    > .sf-switch { justify-self: start; }
   }
   /* Grade and slot side by side only where both read whole: each starts at the width of its
      longest option, so they wrap before either is cut. Short labels ("Com") would fit, but a value
@@ -2174,7 +2067,7 @@
      Why the bar looks like this. The button used to centre its content, so a level with five
      chips had its number 33px above one with two: content now starts at the top and the 20
      numbers share one baseline. The bar is about 188px tall and leaves the level itself little
-     room at 1366x768, so nothing here may grow. The chip letters are 13px, one step over the
+     room, so nothing here may grow. The chip letters are 13px, one step over the
      shared 12px mono labels, because the columns are only about 19-23px wide and 13px is what
      makes the letters readable there; the chip's `line-height` keeps it at the 19.6px it was,
      border included. The legend's marks are 8x16px, a column in small, because 12px squares

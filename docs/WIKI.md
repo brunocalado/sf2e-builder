@@ -61,6 +61,8 @@ To delete a draft, open it and click **Discard draft**. The builder asks you to 
 
 ![The builder on the class step: the steps on the left, the classes in the middle with Operative selected, and the character's Hit Points, AC, attributes and to-do list on the right](images/class-step.webp)
 
+The window has one size. Drag its title bar to move it, and it opens in the same place next time. On a screen too small for it, the whole window is drawn smaller.
+
 The left side lists the steps, each with what it holds or what it still needs, such as "2 boosts left". You can click any step, in any order.
 
 The middle is the page you are on. The **i** button on it explains why the choice matters. Long lists have a filter field, which looks for every word you type. A background is also found by the skills, Lore and attributes it gives, a feat by its traits and prerequisites, a spell by its traits, and an item by its traits, damage type, group and category.

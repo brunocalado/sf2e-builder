@@ -10,7 +10,6 @@
 - [Changed] Choices you can leave open (drone, signature spells, extra skills and languages) are listed under "Optional, still open"; "Check with your GM" keeps only what a GM decides.
 - [Fixed] Review no longer says everything is chosen while an optional choice is open, and says when the drone will not be created yet.
 - [Fixed] Picking an ancestry, background or class no longer leaves a horizontal scrollbar under the cards.
-- [Fixed] In a small window the footer no longer squeezes the list: a whole ancestry, background or class card fits.
 - [Fixed] With the Mythic variant on, the legend of Levels 2–20 explains the "M" slots.
 - [Fixed] Review shows skills and languages at the start level, and says which cards are about level 1.
 - [Fixed] When "Affordable only" hides every match, the Equipment filter says so and offers to show them.
@@ -51,10 +50,8 @@
 - [Fixed] A feat that asks for a skill (Assurance, Skill Training) offers the skills your plan allows at that level, instead of only those your class trains.
 - [Fixed] A skill trained by two sources no longer makes its row taller; the whole text is in its tooltip.
 - [Changed] The drone's customization list starts higher, without the empty rows, and the details panel opens with the first option instead of an empty box.
-- [Changed] In a smaller window, opening an option's details hides the cards' descriptions, so more cards fit.
 - [Changed] While you choose a feat, spell or drone option for a level, the level bar shows only the numbers, so the list is much taller. The level's overview keeps the full bar.
 - [Changed] HP, AC and Perception in the right-hand panel change at once with the saves, instead of counting up to the new value.
-- [Fixed] In a narrower builder window the filter stays in the same place from page to page.
 - [Fixed] The exocortex comparison lists all the mods each one gives (Desperate Repair, Targeting Mine and Pinpoint Shot were missing) and keeps the turret's weapons in a row of their own.
 - [Changed] Comparison tables hyphenate long words instead of cutting them anywhere, and the option you chose is marked down its whole column.
 - [Changed] Equipment shows more items at once: the suggestion scrolls with the list, and the category counts appear while you filter.
@@ -88,7 +85,7 @@
 - [Added] With "Interface effects" on, a bright segment travels along the header's amber line and faint dots drift behind the step's content.
 - [Added] Light motion: a page's cards rise in when it opens, and the card you pick is crossed once by an amber band. A new client setting, "Interface effects", turns it off; so does your system's reduced-motion preference.
 - [Changed] Body text and labels are brighter (contrast on a card from 9.0 to 11.6 and from 5.6 to 7.6).
-- [Changed] In a builder window too narrow to show the details panel beside the cards, the cards take three fifths of the height instead of half, so the first row shows whole. A list that goes on below fades out at its end and says "More below".
+- [Changed] A list that goes on below fades out at its end and says "More below".
 - [Changed] A step's title and its tools (filter, "Affordable only", Compare, "Why it matters") share one row and the title is smaller, so the list starts about 55px higher. "Why it matters" is an icon button whose text opens over the page instead of pushing the list down, and no longer opens by itself the first time a page is shown.
 - [Fixed] Typing the character's name in the header no longer makes the page's cards, filter and choice menus react more than once to a key or a change afterwards: pressing Enter on a card after renaming picked it once per keystroke typed.
 - [Fixed] A class feature the builder adds on a level up (a Technomancer's Jailbreak Spell at 3, Reflex Expertise at 5) is now linked to the character's class item, as the level 1 features are, instead of to an id no item on the character has. Characters levelled before this keep the old link until the feature is added again.
@@ -100,7 +97,7 @@
 - [Changed] A card's short text (ancestry, heritage, background, class, drone chassis and the like) is now its description's first sentence, whole, instead of three lines cut mid-sentence; when that sentence is too long for a card, the card shows none and the details panel holds the text. The level timeline's key line ("A ancestry · C class…") is set in the text font, and the "Add Lore" button stays on one line.
 - [Changed] The details panel no longer repeats the page's "Why it matters" or the Coach's first line when nothing is selected: the fold above the list holds the first and the Coach the second. A feat page still lists what fits; any other page shows "Click or focus an option to read it here."
 - [Added] A player's Review step has a "Make this my character" box, checked when the player has no character yet: once the character is created (or its equipment finished), it becomes the player's own character, so they speak as it and select its token by default. A player who already has a character keeps it unless they check the box; a GM is not offered it.
-- [Changed] On the ancestry, heritage, background and class pages the details panel is wider (420px at most screen sizes, about 53 characters a line) and the cards give way, down to one column; in a builder window too narrow for both side by side, the panel moves under the cards instead of squeezing them. Item descriptions, in the details panel and under an equipment row, are set at 15px, and a paragraph an item sets wholly in italics (an ancestry's or class's opening text) is shown upright; italics inside a sentence stay. Feat pages keep their two equal columns.
+- [Changed] On the ancestry, heritage, background and class pages the details panel is wider and the cards give way. Item descriptions, in the details panel and under an equipment row, are set at 15px, and a paragraph an item sets wholly in italics (an ancestry's or class's opening text) is shown upright; italics inside a sentence stay. Feat pages keep their two equal columns.
 - [Changed] The Equipment step gives more of its height to the item list and the cart: the tabs show their name and count without an icon, "Affordable only" sits beside the filter, the "Suggested for <class>" box folds to its title once the cart holds an armor or a weapon (a click opens it again), and a cart line takes one row when its name, price and controls fit.
 - [Added] The builder lists the Items in the world's Items directory beside the compendium entries: ancestries, heritages, backgrounds, classes, feats, spells, familiar abilities and equipment, each only for the players who can observe it. On the ancestry, heritage, background and class pages they sit under a "World" heading. A world Item created, edited, deleted or shown to a player appears as it is in the next builder window, without reloading the page.
 - [Fixed] A planned feat whose compendium or world Item no longer exists (or that a player cannot observe) no longer stops the builder from opening: its slot, bonus feat or Mechanic's Ingenuity feat reads as open and asks for a feat again. The plan keeps it, so it comes back if its module or item does.
@@ -129,7 +126,7 @@
 - [Added] Name and portrait on the Review step; "Create character" waits until the character has a name. The name in the builder's header is editable too.
 - [Changed] Review no longer repeats the numbers of the right-hand panel; each section has an Edit link to its step.
 - [Added] A short "Created …" confirmation before the character sheet opens.
-- [Changed] The builder opens filling the screen and remembers its size and position.
+- [Changed] The builder window has one fixed size, 1600 × 830, and can no longer be resized. On a smaller screen the whole window is drawn smaller. It opens in the middle of the screen the first time and remembers where you moved it.
 - [Changed] "Why it matters" folds away once you have read it on a page; lists use the full height of the window and the equipment cart's totals stay visible.
 - [Changed] Every choice step has a details panel: click (or focus) an option to read all of it, nothing is cut off. Equipment rows open their description in place when you click the item's name.
 - [Added] With no feat chosen, the details panel lists feats whose prerequisites you already meet.

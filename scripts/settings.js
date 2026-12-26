@@ -31,14 +31,14 @@ export function registerSettings() {
     type: Number,
     default: 150
   });
-  // A window's size belongs to a screen, so it is a client setting: per browser, never game data.
+  // A window's place belongs to a screen, so it is a client setting: per browser, never game data.
   game.settings.register(MODULE_ID, SETTINGS.windowPosition, {
     scope: "client",
     config: false,
     type: Object,
     default: null
   });
-  // Motion comfort belongs to the person at the screen: a client setting, like the window's size.
+  // Motion comfort belongs to the person at the screen: a client setting, like the window's place.
   game.settings.register(MODULE_ID, SETTINGS.interfaceEffects, {
     name: "SF2E_BUILDER.Settings.InterfaceEffects.Name",
     hint: "SF2E_BUILDER.Settings.InterfaceEffects.Hint",

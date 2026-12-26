@@ -132,8 +132,8 @@ function increasesDue(state, level) {
  * level's cap allows the rank. A class feature's extra increase is tried first: it takes only its
  * own skills, so it is the tighter fit and leaves the class's free.
  * The coach names the increase instead of the level page reordering to put the increases above the
- * feats: the skill list is some 20 rows and would push the level's feats off the screen at
- * 1366x768, where the body is 257px high. It says "pick another feat" only when no increase here
+ * feats: the skill list is some 20 rows and would push the level's feats out of the
+ * window. It says "pick another feat" only when no increase here
  * would help. Nothing is chosen for the player, and a level already on the sheet gets null.
  * @param {{slugs: string[], need: number}} short  From an unmet prerequisite.
  * @returns {{skill: string, increase: string}|null}  The skill's label and the increase's name.
