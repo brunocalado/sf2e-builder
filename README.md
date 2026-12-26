@@ -4,6 +4,8 @@ SF2e Character Builder makes a Starfinder 2e character in one window of Foundry 
 
 The same window plans levels 2 to 20. If the feat you want at level 8 needs a skill you have not raised, you find out while you are still planning level 3.
 
+![The builder on the class step: the steps on the left, the classes in the middle with Operative selected, and the character's Hit Points, AC, attributes and to-do list on the right](docs/images/class-step.webp)
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Donate-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mestredigital) [![More Modules](https://img.shields.io/badge/Foundry%20VTT-More%20Modules-red?style=for-the-badge&logo=gamepad)](https://mestredigital.online/pages/projetos-en)
 
 **[Read the user guide](docs/WIKI.md)**
@@ -24,6 +26,8 @@ The builder goes through ancestry, background, class, attributes, skills and lan
 ### Planning and levelling up
 
 You can plan as many levels as you want, before or after creating the character. When it is time to level up, open **Builder** on the character sheet and click the **Level up to** button. The builder applies what you planned for that level.
+
+![Choosing a level 2 class feat, with each prerequisite marked as met, not met or unknown](docs/images/level-feat.webp)
 
 It also works on characters made without it. The builder reads the sheet and you continue from the level the character is at.
 

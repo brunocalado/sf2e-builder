@@ -14,3 +14,9 @@ requires, and are declared there.
 Ancestry, class and item art comes from the sf2e system, and icons from the Font Awesome set that
 Foundry core ships. The module points to them by path and copies none of them, so they travel under
 the system's and Foundry's own licences and need no row here.
+
+## Documentation images
+
+The files in `docs/images/` are screenshots of the module running in Foundry VTT, taken for the README
+and the wiki. They are not in the release zip. What they show of the sf2e system, such as class
+icons and rules text, belongs to its owners and stays under the terms listed in the README.

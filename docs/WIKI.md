@@ -57,6 +57,8 @@ To delete a draft, open it and click **Discard draft**. The builder asks you to 
 
 ## The builder window
 
+![The builder on the class step: the steps on the left, the classes in the middle with Operative selected, and the character's Hit Points, AC, attributes and to-do list on the right](images/class-step.webp)
+
 The left side lists the steps, each with what it holds or what it still needs, such as "2 boosts left". You can click any step, in any order.
 
 The middle is the page you are on. The **i** button on it explains why the choice matters. Long lists have a filter field, which looks for every word you type. On a feat page it also searches traits and prerequisites.
@@ -90,6 +92,8 @@ Only a Mechanic who picked the Drone exocortex sees this step. See [Drones, fami
 
 Each row of the table is a source of boosts: ancestry, background, key attribute and the four boosts of level 1. Click a cell to put a boost there and click it again to take it back. The last column says how many boosts the row has left, and the last row shows the resulting modifiers.
 
+![The attribute boosts table, with a row for each source of boosts and the resulting modifiers at the bottom](images/attributes-step.webp)
+
 - Voluntary flaws are optional. You can leave that row empty.
 - The option above the table swaps your ancestry's boosts and flaw for two free boosts.
 - No attribute can go above +4 at level 1.
@@ -121,6 +125,8 @@ From level 3 on, Mystics and Witchwarpers also choose signature spells, one for 
 A level 1 character has 150 credits, unless the GM changed it.
 
 Items are split into Weapons, Armor, Shields, Gear, Augmentations, Consumables, Ammo and Containers. **Affordable only** hides what costs more than you have left. Click an item's name to read its description and **Add** to put it in the cart.
+
+![The equipment step, with the list of weapons, the cart holding a travel suit and a pistol, and the credits left](images/equipment-step.webp)
 
 **Suggested for** your class shows the lowest-priced armor and ranged weapon of the best category you are trained in. You can add one of them, or both with **Add both**.
 
@@ -163,6 +169,8 @@ Some feats need something the builder does not do. When your character has one, 
 The **Levels 2–20** step has a timeline with every level. You can use it before or after creating the character, and you do not have to plan them all.
 
 Each level is marked as **On the sheet**, **Planned**, **Needs a choice** or **Not started**. The letters under it say what the level asks for: A for an ancestry feat, C for a class feat, S for a skill feat, G for a general feat, T for a trained skill, L for a language, ↑ for a skill increase, B for boosts, Sp for spells and D for the drone. FA is the archetype feat, when your game uses Free Archetype.
+
+![The Levels 2–20 step open on level 3, with the timeline on top and the feats and skill increase that level asks for](images/level-timeline.webp)
 
 Click a level to see its choices and what the class gives at that level. Then click a choice to open its page.
 
