@@ -20,7 +20,7 @@ import { toggleBoost, toggleAlternate } from "./attributes.js";
 import { toggleSkill, addLore, removeLore, toggleLanguage, toggleLevelLanguage, toggleTraining } from "./skills.js";
 import { chooseFeat, removeBonusFeat, setBonusNote } from "./feats.js";
 import { bonusSlot } from "../build/feat-slots.js";
-import { itemDescription } from "./details.js";
+import { itemDescription, itemOf } from "./details.js";
 import { toggleSpell } from "./spells.js";
 import { addLine, changeQty, removeLine, setGrade, setLineChoice, setSlot, setStartLevel, toggleWorn } from "./equipment.js";
 import { toggleIncrease, toggleLevelBoost } from "./levels.js";
@@ -35,7 +35,7 @@ import {
   setChassisChoice, setDroneImg, setDroneName, setDronePath, setPickChoice, syncDrone
 } from "./drone.js";
 import { readActor, reconcile } from "../build/read-back.js";
-import { coachText, BoldText, skillLabel, listText, pluralText } from "../helpers.js";
+import { canObserve, coachText, BoldText, skillLabel, listText, pluralText } from "../helpers.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -120,6 +120,7 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
       clearFilter: BuilderApp.#onClearFilter,
       portrait: BuilderApp.#onPortrait,
       gearInfo: BuilderApp.#onGearInfo,
+      openItem: BuilderApp.#onOpenItem,
       ownCharacter: BuilderApp.#onOwnCharacter
     }
   };
@@ -1364,6 +1365,8 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const uuid = option.dataset.uuid;
     body.dataset.uuid = uuid ?? "";
     body.replaceChildren();
+    const sheet = shown.querySelector(".details-sheet");
+    if (sheet) sheet.dataset.uuid = uuid ?? "";
     if (!uuid) return;
     body.classList.add("is-loading");
     const html = await itemDescription(uuid, sheetPreview(this.#state, this.#currentPage().page)).catch(error => {
@@ -1378,11 +1381,13 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Open or close an equipment row's description, in place under the row. */
   async #toggleGearRow(button, open) {
-    const description = button.closest(".gear-row")?.querySelector(".gear-desc");
+    const row = button.closest(".gear-row");
+    const description = row?.querySelector(".gear-desc");
     if (!description) return;
     const uuid = button.dataset.uuid;
     button.setAttribute("aria-expanded", String(open));
     description.hidden = !open;
+    row.querySelector(".gear-sheet").hidden = !open;
     if (open) this.#gearOpen.add(uuid);
     else this.#gearOpen.delete(uuid);
     if (!open || description.dataset.loaded) return;
@@ -1899,6 +1904,16 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #onGearInfo(event, target) {
     return this.#toggleGearRow(target, target.getAttribute("aria-expanded") !== "true");
+  }
+
+  /**
+   * Open the system's own sheet of an item whose description is being read: a weapon's damage, an
+   * armor's bonus or a spell's cast time is on it and not in the description. From a pack, a player
+   * sees it without editing it.
+   */
+  static async #onOpenItem(event, target) {
+    const item = await itemOf(target.dataset.uuid);
+    if (canObserve(item)) item.sheet.render(true);
   }
 
   static #onSheetTab(event, target) {

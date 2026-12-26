@@ -116,7 +116,7 @@ The last page is **Bonus feats**, for feats your GM grants outside the normal sl
 
 ### Spells
 
-Mystics, Technomancers and Witchwarpers see this step. Choose your cantrips and your 1st-rank spells. A Technomancer also chooses the spells prepared for the first day, which can change every day after that. Spells your class or its options grant are already in the list.
+Mystics, Technomancers and Witchwarpers see this step. Choose your cantrips and your 1st-rank spells. A Technomancer also chooses the spells prepared for the first day, which can change every day after that. Spells your class or its options grant are already in the list. **Open item sheet**, beside a spell's description, shows its actions, range and defense.
 
 If the page says your tradition is missing, go back to the Class step and choose the option it names.
 
@@ -126,7 +126,7 @@ From level 3 on, Mystics and Witchwarpers also choose signature spells, one for 
 
 A level 1 character has 150 credits, unless the GM changed it.
 
-Items are split into Weapons, Armor, Shields, Gear, Augmentations, Consumables, Ammo and Containers. **Affordable only** hides what costs more than you have left. Click an item's name to read its description and **Add** to put it in the cart.
+Items are split into Weapons, Armor, Shields, Gear, Augmentations, Consumables, Ammo and Containers. **Affordable only** hides what costs more than you have left. Click an item's name to read its description and **Add** to put it in the cart. **Open item sheet**, under the description, shows its numbers, such as a weapon's damage.
 
 ![The equipment step, with the list of weapons, the cart holding a travel suit and a pistol, and the credits left](images/equipment-step.webp)
 

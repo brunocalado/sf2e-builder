@@ -26,7 +26,7 @@ clearOnRebuild(() => items.clear());
  * @param {string} uuid
  * @returns {Promise<Item|null>}
  */
-function itemOf(uuid) {
+export function itemOf(uuid) {
   let promise = items.get(uuid);
   if (!promise) {
     promise = foundry.utils.fromUuid(uuid);

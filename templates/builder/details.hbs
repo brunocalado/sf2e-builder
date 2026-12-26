@@ -4,6 +4,7 @@
   <div class="details-shown" hidden>
     <h3 class="feat-detail-name"></h3>
     <div class="details-facts"></div>
+    {{#if details.openSheet}}<button type="button" class="sf-btn is-small details-sheet" data-action="openItem"><span>{{localize "SF2E_BUILDER.Details.OpenSheet"}}</span></button>{{/if}}
     <div class="feat-detail-body"></div>
   </div>
   <div class="details-empty">

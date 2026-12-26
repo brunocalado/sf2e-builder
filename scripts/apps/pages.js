@@ -412,6 +412,8 @@ function panelContext(state, page, options, eyebrow) {
     context: footContext(state, page)
   };
   context.details = emptyDetails();
+  // A spell's cast time, range and defense are on its sheet, not in its description.
+  context.details.openSheet = ["spells", "signature"].includes(page.kind);
   if (page.kind === "board") context.board = boardContext(state);
   else if (page.kind === "skills") context.skills = skillsContext(state);
   else if (page.kind === "languages") context.languages = languagesContext(state);

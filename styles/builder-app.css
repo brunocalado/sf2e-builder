@@ -1555,6 +1555,7 @@
     .details-empty[hidden] { display: none; }
   }
 
+  .details-sheet { margin-bottom: 14px; }
   .details-facts {
     display: flex;
     flex-direction: column;
@@ -1919,6 +1920,8 @@
       .gear-fit { margin-top: 0; }
     }
     > .gear-desc { grid-column: 1 / -1; }
+    > .gear-sheet { grid-column: 1 / -1; justify-self: start; margin-top: 10px; }
+    > .gear-sheet[hidden] { display: none; }
   }
   .gear-price { margin-left: auto; color: var(--text-1); font-family: var(--font-data); font-size: 13px; white-space: nowrap; }
   .gear-fit { margin-top: 2px; color: var(--text-2); font-size: 13px; }

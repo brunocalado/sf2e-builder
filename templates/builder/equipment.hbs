@@ -40,6 +40,7 @@
         <span class="gear-price">{{price}}</span>
         <button type="button" class="sf-btn is-small gear-add" data-action="gearAdd" data-uuid="{{uuid}}"><span>{{#if inCart}}{{localize "SF2E_BUILDER.Gear.AddMore"}}{{else}}{{localize "SF2E_BUILDER.Gear.Add"}}{{/if}}</span></button>
         <div class="gear-desc feat-detail-body" id="gear-desc-{{@index}}" hidden></div>
+        <button type="button" class="sf-btn is-small gear-sheet" data-action="openItem" data-uuid="{{uuid}}" hidden><span>{{localize "SF2E_BUILDER.Details.OpenSheet"}}</span></button>
       </li>
       {{else}}
       <li class="feat-empty">{{localize "SF2E_BUILDER.Gear.None"}}</li>

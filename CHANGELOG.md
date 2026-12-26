@@ -1,6 +1,7 @@
 # Unreleased
 
 - [Added] Items that ask a choice (Solarian crystals, Dragon Gland, Energy Shielding, Pain Journal, Hook Claws) can be bought in the Equipment step, and the choice is made in the cart.
+- [Added] "Open item sheet" in an expanded gear row and in a spell's details shows the item's own numbers.
 - [Added] Changing the ancestry, heritage, background or class says what it cleared from the plan, with a button to undo it.
 - [Fixed] At level 19 a Mystic or a Witchwarper picks two 10th-rank spells for the repertoire, as the class gives, instead of one.
 - [Fixed] The drone of Mechanic Dedication is asked for, and created, at the level that takes the feat, instead of holding up the character at level 1.

@@ -255,7 +255,8 @@
     "Details": {
       "Empty": "Click or focus an option to read it here.",
       "Fits": "A few whose prerequisites you meet",
-      "FitsMore": "The list beside this one holds every feat this slot takes."
+      "FitsMore": "The list beside this one holds every feat this slot takes.",
+      "OpenSheet": "Open item sheet"
     },
     "Compare": {
       "Open": "Open comparison",
