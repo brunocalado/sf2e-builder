@@ -309,6 +309,7 @@
      it. Rows hold the parts in order; an absent timeline takes no space, because the spacing is
      margins, not a grid gap. The dot grid is gone: the column has no empty gutter at any size. */
   .builder-main {
+    container: sf2e-builder-main / inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -921,6 +922,20 @@
     }
     .sf-btn { flex-shrink: 0; height: 44px; padding: 0 18px; }
     .sf-btn.is-primary { --sf-cut: 12px; padding: 0 22px 0 20px; }
+  }
+  /* Between two buttons that do not shrink the text got 78px and thirteen lines in a 1095px window,
+     and the list what the footer left. The text takes a row of its own there, and once a card is
+     read the page's intro and the details give the list the height of a whole card: the tallest one
+     is 171px. After the sf2e-builder-step rule for the same panel, which it has to win over. */
+  @container sf2e-builder-main (width < 560px) {
+    .step-foot { flex-wrap: wrap; gap: 8px; }
+    .step-foot p { order: -1; flex-basis: 100%; }
+    .step-foot p:empty { display: none; }
+    /* Why "Create character" is off stays beside it, on the buttons' row. */
+    .step-foot .foot-reason { flex: 1 1 0; max-width: none; }
+    .step-foot .sf-btn.is-primary { margin-left: auto; padding-inline: 12px; }
+    .step-head:has(~ .step-body .choice-panel.is-reading) > p { display: none; }
+    .choice-panel.is-reading { grid-template-rows: minmax(176px, 3fr) 24px minmax(0, 2fr); }
   }
 
   /* ---------------------------------------- */
