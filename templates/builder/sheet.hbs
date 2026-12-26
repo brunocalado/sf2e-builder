@@ -12,7 +12,7 @@
     <div class="sheet-name">{{sheet.drone.name}}</div>
     <div class="sheet-sub">{{sheet.drone.subtitle}}</div>
     <div class="sheet-tiles">
-      {{#each sheet.drone.tiles}}<div class="tile"><div class="tile-value" data-number="{{value}}">{{value}}</div><div class="tile-label">{{label}}</div></div>{{/each}}
+      {{#each sheet.drone.tiles}}<div class="sf-tile"><b data-number="{{value}}">{{value}}</b><span>{{label}}</span></div>{{/each}}
     </div>
     <div class="sheet-attributes">
       {{#each sheet.drone.attributes}}<div class="attribute"><div class="attribute-value" data-number="{{value}}">{{value}}</div><div class="attribute-label">{{label}}</div></div>{{/each}}
@@ -31,7 +31,7 @@
     <div class="sheet-name">{{sheet.name}}</div>
     {{#if sheet.subtitle}}<div class="sheet-sub">{{sheet.subtitle}}</div>{{/if}}
     <div class="sheet-tiles">
-      {{#each sheet.tiles}}<div class="tile"><div class="tile-value" data-number="{{value}}">{{value}}</div><div class="tile-label">{{label}}</div></div>{{/each}}
+      {{#each sheet.tiles}}<div class="sf-tile"><b data-number="{{value}}">{{value}}</b><span>{{label}}</span></div>{{/each}}
     </div>
     <div class="sheet-attributes">
       {{#each sheet.attributes}}<div class="attribute{{#if key}} is-key{{/if}}"><div class="attribute-value" data-number="{{value}}">{{value}}</div><div class="attribute-label">{{label}}</div></div>{{/each}}

@@ -877,12 +877,6 @@
       display: flex;
       margin-top: 8px;
       overflow-wrap: normal;
-      /* The chosen column: current state, so the picks' border and tint, never the primary's fill. */
-      &.is-selected,
-      &.is-selected:hover:not(:disabled) {
-        --sf-line: var(--accent);
-        --sf-fill: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--bg-card);
-      }
     }
     tbody th {
       overflow-wrap: normal;
@@ -965,37 +959,13 @@
     margin-top: 16px;
   }
 
-  /* A HUD readout: corner brackets inside the padding, top left and bottom right (the chamfer
-     takes the top right), so they never reach the number or the label. */
-  .tile {
-    position: relative;
-    padding: 10px 12px;
-    background: var(--bg-card);
-    box-shadow: inset 0 0 0 1px var(--border);
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border: 0 solid var(--text-4);
-      pointer-events: none;
-    }
-    &::before { top: 3px; left: 3px; border-width: 1px 0 0 1px; }
-    &::after { right: 3px; bottom: 3px; border-width: 0 1px 1px 0; }
+  /* The panel's numbers are its headline, so they are larger than the shared tile's. */
+  .sheet-tiles .sf-tile {
+    gap: 0;
+    b { font-size: 24px; line-height: 1.2; font-variant-numeric: normal; }
+    span { font-weight: inherit; line-height: inherit; letter-spacing: 0.12em; }
   }
 
-  .tile-value {
-    color: var(--text-1);
-    font-family: var(--font-data);
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-
-  .tile-label,
   .attribute-label {
     color: var(--text-2);
     font-family: var(--font-data);
