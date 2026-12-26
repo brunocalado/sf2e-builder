@@ -44,8 +44,8 @@ export function reviewContext(state, stepIds, canOpen, atStart) {
     .map(step => ({ step, label: t(`Steps.${step}`), items: pending.filter(issue => issue.step === step).map(issue => issue.text) }))
     .filter(group => group.items.length);
 
-  // What the rules don't allow and the GM may: never pending.
-  const warnings = [...new Set(issues.filter(issue => (issue.kind === "warning") && (issue.level <= 1)).map(issue => issue.text))];
+  // The choices the player may leave open, and what the rules don't allow and the GM may: never pending.
+  const texts = open => [...new Set(issues.filter(issue => (issue.kind === "warning") && (!!issue.open === open) && (issue.level <= 1)).map(issue => issue.text))];
 
   // Notes (never pending) for what the sheet has to finish, once each however often it was taken.
   const reminders = [...new Set(issues.filter(issue => (issue.kind === "info") && issue.reminder && (issue.level <= 1)).map(issue => issue.text))];
@@ -86,7 +86,8 @@ export function reviewContext(state, stepIds, canOpen, atStart) {
 
   return {
     open,
-    warnings,
+    optional: texts(true),
+    warnings: texts(false),
     reminders,
     name: issues.find(issue => (issue.step === "review") && (issue.kind === "pending"))?.text ?? "",
     edit,

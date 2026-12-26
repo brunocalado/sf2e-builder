@@ -410,6 +410,10 @@ export function levelContext(state, level, pages) {
     compare = stats(view.after).map((row, index) => ({ ...row, before: was[index]?.value, changed: String(was[index]?.value) !== String(row.value) }));
   }
 
+  // The choices the player may leave open, or what there is to check with the GM.
+  const warnings = open => [...new Set((state.plannerIssues ?? [])
+    .filter(issue => (issue.kind === "warning") && (!!issue.open === open) && (issue.level === level)).map(issue => issue.text))];
+
   const summary = items.map(item => item.label);
   if (training) summary.push(t("Levels.Training"));
   if (languages) summary.push(t("Levels.Languages"));
@@ -429,7 +433,8 @@ export function levelContext(state, level, pages) {
     boosts,
     bonus: bonusContext(state, level, pages, readOnly),
     compare,
-    warnings: [...new Set((state.plannerIssues ?? []).filter(issue => (issue.kind === "warning") && (issue.level === level)).map(issue => issue.text))],
+    optional: warnings(true),
+    warnings: warnings(false),
     reminders: [...new Set((state.plannerIssues ?? []).filter(issue => (issue.kind === "info") && issue.reminder && (issue.level === level)).map(issue => issue.text))],
     open: open.map(issue => issue.text)
   };

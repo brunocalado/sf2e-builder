@@ -21,6 +21,7 @@
       "LevelUpWorking": "Levelling up…",
       "LevelUpOpen": { "one": "Level {level} still has {count} choice to make in Levels 2–20.", "other": "Level {level} still has {count} choices to make in Levels 2–20." },
       "LevelUpWarnings": { "one": "Level {level} has {count} thing to check with your GM.", "other": "Level {level} has {count} things to check with your GM." },
+      "LevelUpOptional": { "one": "Level {level} has {count} optional choice open.", "other": "Level {level} has {count} optional choices open." },
       "DroneCreate": "Create {name}",
       "DroneBring": "Bring {name} to level {level}",
       "DroneNoGM": "A GM must be connected for you to create {name}.",
@@ -314,6 +315,8 @@
       "New": "New",
       "Done": "Done ({count})",
       "Conflict": "Conflict",
+      "Optional": "Optional, still open",
+      "OptionalNote": "You can go on without these.",
       "Warnings": "Check with your GM",
       "WarningsNote": "These do not stop you."
     },
@@ -457,6 +460,7 @@
       "DefaultName": "New character"
     },
     "Validate": {
+      "StartOptional": { "one": "Levels 2–{level} have {count} optional choice open in Levels 2–20.", "other": "Levels 2–{level} have {count} optional choices open in Levels 2–20." },
       "Missing": {
         "ancestry": "Choose an ancestry.",
         "heritage": "Choose a heritage.",
@@ -678,6 +682,8 @@
       "Done": "{name} is ready.",
       "Created": "Created {name}. Opening the sheet…",
       "Ready": "Everything is chosen. Creating writes the character; the plan stays on it for the levels to come.",
+      "ReadyOptional": { "one": "You can create the character now. {count} optional choice is still open.", "other": "You can create the character now. {count} optional choices are still open." },
+      "ReadyDrone": "You can create the character now. {name} will not be created yet: its pages still have choices open.",
       "LevelUp": {
         "NotNext": "Level {level} can't be applied now: the builder raises a character one level at a time, from the level it is at.",
         "Pending": { "one": "Level {level} still has {count} choice to make.", "other": "Level {level} still has {count} choices to make." },

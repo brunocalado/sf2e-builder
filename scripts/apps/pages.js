@@ -40,6 +40,7 @@ import { reviewContext, lockedCards } from "./review.js";
 import { equipmentContext } from "./equipment.js";
 import { companionOptions, companionContext } from "./companion.js";
 import { companionEntry } from "../build/companions.js";
+import { droneArrival } from "../build/drone.js";
 import { arrivalOf, chassisCard, chassisCompare, chassisOptions, droneContext, droneData, droneName, planCards } from "./drone.js";
 import { loadGear } from "../build/catalogue.js";
 import { previewInfo } from "../build/preview.js";
@@ -694,7 +695,17 @@ function footContext(state, page) {
   if (page.kind === "review") {
     if (state.gearOpen) return t("Create.FinishReady");
     const open = state.issues.filter(issue => (issue.kind === "pending") && (issue.level <= 1)).length;
-    return open ? t("Foot.Review", { count: open }) : t("Create.Ready");
+    if (open) return t("Foot.Review", { count: open });
+    // The drone is created with the character only when nothing is open at the level it arrives at
+    // (BuilderApp#bringDrone).
+    const arrival = droneArrival(sheetPreview(state, page));
+    const droneIssues = (arrival > 1) ? (state.plannerIssues ?? []) : state.issues;
+    if ((arrival !== null) && droneIssues.some(issue => issue.open && (issue.level <= arrival) && issue.page?.startsWith("drone:"))) {
+      return t("Create.ReadyDrone", { name: droneName(state) });
+    }
+    // The line for the planned levels stands for all that is open in them, and brings their number.
+    const optional = state.issues.filter(issue => issue.open && (issue.level <= 1)).reduce((sum, issue) => sum + (issue.count ?? 1), 0);
+    return optional ? pluralText("SF2E_BUILDER.Create.ReadyOptional", optional) : t("Create.Ready");
   }
   if (page.kind === "equipment") {
     if (state.gearView?.readOnly) return t("Gear.ReadOnly");
@@ -1060,7 +1071,7 @@ function finishChecklist(state, newSteps) {
     isNew: newSteps.has(step),
     items: pending.get(step).map(item).sort((a, b) => Number(b.conflict) - Number(a.conflict))
   }));
-  groups.push(...warningGroup(state.issues.filter(issue => issue.level <= 1), item));
+  groups.push(...warningGroups(state.issues.filter(issue => issue.level <= 1), item));
   const done = steps.filter(step => stepDone(state, step, pending))
     .map(step => ({ label: t(`Steps.${step}`), text: stepSummary(state, step) }));
   return {
@@ -1074,13 +1085,17 @@ function finishChecklist(state, newSteps) {
 }
 
 /**
- * The list's last group: what the rules don't allow and the GM may. Apart from the steps' groups, and
- * in no count, because nothing in it is left to do.
- * @returns {object[]}  One group, or none.
+ * The list's last groups: the choices the player may leave open, then what the rules don't allow and
+ * the GM may. Apart from the steps' groups, and in no count, because nothing in them has to be done.
+ * @returns {object[]}  Up to two groups.
  */
-function warningGroup(issues, item) {
-  const items = issues.filter(issue => issue.kind === "warning").map(issue => ({ ...item(issue), warning: true }));
-  return items.length ? [{ label: t("Sheet.Warnings"), note: t("Sheet.WarningsNote"), items }] : [];
+function warningGroups(issues, item) {
+  const items = open => issues.filter(issue => (issue.kind === "warning") && (!!issue.open === open))
+    .map(issue => ({ ...item(issue), warning: true }));
+  return [
+    { label: t("Sheet.Optional"), note: t("Sheet.OptionalNote"), items: items(true) },
+    { label: t("Sheet.Warnings"), note: t("Sheet.WarningsNote"), items: items(false) }
+  ].filter(group => group.items.length);
 }
 
 /**
@@ -1101,7 +1116,7 @@ function levelChecklist(state, level, issues) {
   const item = issue => ({ text: issue.text, conflict: !!issue.conflict, ...levelIssuePage(level, issue, ids) });
   return {
     count: pending.length,
-    groups: [...(pending.length ? [{ label: null, items: pending.map(item) }] : []), ...warningGroup(issues, item)],
+    groups: [...(pending.length ? [{ label: null, items: pending.map(item) }] : []), ...warningGroups(issues, item)],
     done: chosenAt(state, level).filter(Boolean).map(text => ({ label: null, text }))
   };
 }

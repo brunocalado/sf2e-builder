@@ -38,6 +38,13 @@
     </div>
   </section>
   {{> "modules/sf2e-builder/templates/builder/review-cards.hbs" review=review}}
+  {{#if review.optional.length}}
+  <section class="sheet-reminders">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Sheet.Optional"}}</h2>
+    <p>{{localize "SF2E_BUILDER.Sheet.OptionalNote"}}</p>
+    <ul>{{#each review.optional}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
   {{#if review.warnings.length}}
   <section class="sheet-reminders">
     <h2 class="group-label">{{localize "SF2E_BUILDER.Sheet.Warnings"}}</h2>

@@ -180,7 +180,7 @@ Prerequisites are checked against your plan at that level. A feat that needs exp
 
 A second dedication feat shows ✗ until you take two feats of the first archetype, and the dedication of your own class always does. With Free Archetype on, the first of these is a ?, because the GM may set that rule aside.
 
-When a boost raises your Intelligence modifier, the level gives you one more trained skill (or Lore) and one more language. A feat that teaches languages, such as Multilingual, gives them at the level you take it. A feat that trains a skill you already have, such as Soldier Dedication, gives you another skill instead, unless the feat says otherwise. A pick you leave open does not stop the level: it is listed under **Check with your GM**.
+When a boost raises your Intelligence modifier, the level gives you one more trained skill (or Lore) and one more language. A feat that teaches languages, such as Multilingual, gives them at the level you take it. A feat that trains a skill you already have, such as Soldier Dedication, gives you another skill instead, unless the feat says otherwise. A pick you leave open does not stop the level: it is listed under **Optional, still open**.
 
 A Mechanic gets one more skill increase and one more skill feat at levels 3, 7 and 15, from Mechanic's Ingenuity. Both must be for Computers or Crafting.
 

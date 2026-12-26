@@ -106,6 +106,13 @@
   </div>
   {{/if}}
 
+  {{#if level.optional.length}}
+  <section class="sheet-reminders">
+    <h2 class="group-label">{{localize "SF2E_BUILDER.Sheet.Optional"}}</h2>
+    <p>{{localize "SF2E_BUILDER.Sheet.OptionalNote"}}</p>
+    <ul>{{#each level.optional}}<li>{{this}}</li>{{/each}}</ul>
+  </section>
+  {{/if}}
   {{#if level.warnings.length}}
   <section class="sheet-reminders">
     <h2 class="group-label">{{localize "SF2E_BUILDER.Sheet.Warnings"}}</h2>

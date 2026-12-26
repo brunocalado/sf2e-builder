@@ -386,7 +386,10 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     await this.#rebuildPlanner();
     state.startView = null;
     if (!creating || (start <= 1)) return;
-    const open = state.plannerIssues.filter(issue => (issue.kind === "pending") && (issue.level > Math.max(state.actorLevel, 1)) && (issue.level <= start)).length;
+    const planned = state.plannerIssues.filter(issue => (issue.level > Math.max(state.actorLevel, 1)) && (issue.level <= start));
+    const open = planned.filter(issue => issue.kind === "pending").length;
+    const optional = planned.filter(issue => (issue.kind === "warning") && issue.open).length;
+    if (optional) state.issues.push({ step: "levels", level: 1, kind: "warning", open: true, count: optional, text: pluralText("SF2E_BUILDER.Validate.StartOptional", optional, { level: start }) });
     if (open) state.issues.push({ step: "equipment", level: 1, kind: "pending", text: pluralText("SF2E_BUILDER.Validate.Gear.StartOpen", open, { level: start }) });
     state.startView = await buildPreview(state.plan, { ...options, level: start });
   }
@@ -732,23 +735,25 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * The header's "Level up to N" button, for the owner of a created character: N is always the
-   * next level, and the button waits until the plan's level N has nothing left to choose. What there
-   * is to check with the GM is said beside it and holds nothing back.
+   * next level, and the button waits until the plan's level N has nothing left to choose. What may stay
+   * open and what there is to check with the GM are said beside it and hold nothing back.
    */
   #levelUpContext() {
     const state = this.#state;
     const level = state.actorLevel + 1;
     if ((state.locked !== "Created") || state.gearOpen || (state.actorLevel < 1) || (level > MAX_LEVEL)
       || !state.plan.class || !this.actor.isOwner) return null;
-    const count = kind => state.plannerIssues.filter(issue => (issue.kind === kind) && (issue.level === level)).length;
-    const open = count("pending");
-    const warnings = count("warning");
+    const issues = state.plannerIssues.filter(issue => issue.level === level);
+    const open = issues.filter(issue => issue.kind === "pending").length;
+    const notes = [
+      ["LevelUpOptional", issues.filter(issue => (issue.kind === "warning") && issue.open).length],
+      ["LevelUpWarnings", issues.filter(issue => (issue.kind === "warning") && !issue.open).length]
+    ].filter(([, count]) => count).map(([key, count]) => pluralText(`SF2E_BUILDER.Header.${key}`, count, { level }));
     return {
       level,
       label: game.i18n.format("SF2E_BUILDER.Header.LevelUp", { level }),
       disabled: this.#creating || !state.planner || (open > 0),
-      tooltip: open ? pluralText("SF2E_BUILDER.Header.LevelUpOpen", open, { level })
-        : warnings ? pluralText("SF2E_BUILDER.Header.LevelUpWarnings", warnings, { level }) : ""
+      tooltip: open ? pluralText("SF2E_BUILDER.Header.LevelUpOpen", open, { level }) : notes.join(" ")
     };
   }
 

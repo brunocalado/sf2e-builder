@@ -3,7 +3,9 @@
 - [Added] Changing the ancestry, heritage, background or class says what it cleared from the plan, with a button to undo it.
 - [Fixed] At level 19 a Mystic or a Witchwarper picks two 10th-rank spells for the repertoire, as the class gives, instead of one.
 - [Fixed] The drone of Mechanic Dedication is asked for, and created, at the level that takes the feat, instead of holding up the character at level 1.
-- [Changed] Choices still open on a drone's pages no longer stop the character or the level: they are listed under "Check with your GM", and the drone waits for its "Create" or "Bring to level" button.
+- [Changed] Choices you can leave open (drone, signature spells, extra skills and languages) are listed under "Optional, still open"; "Check with your GM" keeps only what a GM decides.
+- [Fixed] Review no longer says everything is chosen while an optional choice is open, and says when the drone will not be created yet.
+- [Changed] Choices still open on a drone's pages no longer stop the character or the level: they are listed under "Optional, still open", and the drone waits for its "Create" or "Bring to level" button.
 - [Added] Mystics and Witchwarpers choose their signature spells from level 3 on, and the sheet gets them marked.
 - [Added] "Still to do on the sheet" covers Additional Lore and its later increases, innate cantrips, and the cantrips of a spellcasting dedication.
 - [Fixed] A class feature you gain a second time (Paradox, from the dedication of your own class) has a choice of its own, and no longer keeps the level from being finished.

@@ -10,11 +10,13 @@
  * Validators for the build rules sf2e leaves to its UI. Each is written for one rule; sf2e 1.7.2
  * enforces none of them in its data (CharacterPF2e prepares whatever the source holds).
  *
- * An issue: { step, level, kind: "pending"|"warning"|"info", text, page?, conflict?, target? }.
+ * An issue: { step, level, kind: "pending"|"warning"|"info", text, page?, open?, conflict?, target? }.
  * "pending" is a choice not made, or one that can't be written as it is: it blocks finishing the
  * level. "warning" is a choice the rules don't allow, which only the table can settle: it is listed
- * where the player looks for what is left, and never stops the creation or a level-up. `page` names
- * the page of the step it belongs to when the step has several. `conflict` marks a pick another source already gives, which the player must undo rather
+ * where the player looks for what is left, and never stops the creation or a level-up. `open` marks
+ * the warnings that are the player's own: a choice left open, or one to make again, which no GM has to
+ * settle. They are listed apart from the GM's. `page` names the page of the step it belongs to when the
+ * step has several. `conflict` marks a pick another source already gives, which the player must undo rather
  * than complete; `target` is the one control that resolves the issue, as an attribute and its value
  * on the page (`{ attr: "data-skill", value: "thievery" }`). Issues live in memory only.
  */
@@ -289,16 +291,16 @@ function skillIncreases(plan, preview) {
 
 /**
  * The trained skills, Lores and languages the levels above 1 give (skills.js): as many picks as each
- * gives, and none known without it. Warnings, because a GM may allow otherwise, and nothing at a
- * level the character has reached.
+ * gives, and none known without it. Warnings, because a GM may allow otherwise (one left open is the
+ * player's own), and nothing at a level the character has reached.
  */
 function laterTraining(plan, preview, reached) {
   const issues = [];
   const { sluggify } = game.pf2e.system;
   for (let level = Math.max(reached + 1, 2); level <= preview.level; level++) {
-    const warn = (page, text) => issues.push({ step: "levels", level, kind: "warning", page, text });
+    const warn = (page, text, extra) => issues.push({ step: "levels", level, kind: "warning", page, text, ...extra });
     const count = (page, key, taken, allowed) => {
-      if (taken < allowed) warn(page, n(`${key}.Open`, allowed - taken, { level }));
+      if (taken < allowed) warn(page, n(`${key}.Open`, allowed - taken, { level }), { open: true });
       else if (taken > allowed) warn(page, n(`${key}.TooMany`, taken - allowed, { level }));
     };
     const training = trainingPicks(plan, preview, level);
@@ -500,7 +502,7 @@ function signatureSpells(plan, preview, catalogue, reached) {
       const text = uuid
         ? t("Signature.Gone", { spell: catalogue.byUuid.get(uuid)?.name ?? uuid, rank })
         : t("Signature.Open", { rank });
-      issues.push({ step: "levels", level, kind: "warning", page: "signature", text });
+      issues.push({ step: "levels", level, kind: "warning", open: true, page: "signature", text });
     }
   }
   return issues;
@@ -648,6 +650,7 @@ function drone(plan, preview, catalogue, droneLevel) {
     step: step(problem.level),
     level: problem.level,
     kind: "warning",
+    open: true,
     text: problem.text,
     page: problem.page
   }));
