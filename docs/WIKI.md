@@ -67,7 +67,7 @@ The middle is the page you are on. The **i** button on it explains why the choic
 
 Click an option to read its full description before you decide. What you picked is highlighted, a lock marks what the character gets automatically, and a dashed outline marks what you cannot take now.
 
-The right side is the character sheet as it would be with your choices so far. It shows Hit Points, AC, Perception, saves, class DC, attributes, Bulk and the credits you have left. Under it are:
+The right side is the character sheet as it would be with your choices so far. It shows Hit Points, AC, Perception, saves, class DC, the spell DC and spell attack of a class that casts spells, attributes, Bulk and the credits you have left. Under it are:
 
 - **Coach**, with advice about the page you are on. It explains the rules behind a choice and points out overlaps, such as a skill that both your background and your class train.
 - **To finish level 1**, the list of what is missing. Click an item to go to it.

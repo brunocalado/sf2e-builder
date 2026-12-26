@@ -30,7 +30,7 @@
 
 import { MODULE_ID, MAX_LEVEL } from "../constants.js";
 import { buildPreview, previewInfo, creationSources, choiceFlag } from "./preview.js";
-import { casterOf, slotsAt, laterLists, signaturePicks } from "./spellcasting.js";
+import { casterOf, entrySource, slotsAt, laterLists, signaturePicks } from "./spellcasting.js";
 import { savePlan } from "./plan-store.js";
 import { loadCatalogue } from "./catalogue.js";
 import { validate } from "./validate.js";
@@ -425,24 +425,6 @@ async function spellSources(plan, preview) {
     items.push(focusEntry, source);
   }
   return { items, focusPoints };
-}
-
-/** A spellcasting entry as sf2e's own entry dialog writes it, trained as the level-1 pregens' entries are. */
-function entrySource(caster, category) {
-  const preparationType = game.i18n.localize(CONFIG.PF2E.preparationType[category]);
-  const traditionSpells = game.i18n.localize(CONFIG.PF2E.magicTraditions[caster.tradition]);
-  return {
-    _id: foundry.utils.randomID(),
-    name: game.i18n.format("PF2E.SpellCastingFormat", { preparationType, traditionSpells }),
-    type: "spellcastingEntry",
-    system: {
-      prepared: { value: category, ...((category === "prepared") ? { flexible: false } : {}) },
-      tradition: { value: caster.tradition },
-      ability: { value: caster.ability },
-      proficiency: { value: 1, slug: "" },
-      spelldc: { value: 0, dc: 0 }
-    }
-  };
 }
 
 function spellSource(spell, uuid, entryId, signature = false) {

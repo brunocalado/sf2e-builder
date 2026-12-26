@@ -19,7 +19,7 @@
  */
 
 import { slotsAt, slotLabel } from "../build/feat-slots.js";
-import { casterOf, laterLists, signaturePicks, signatureRanks } from "../build/spellcasting.js";
+import { casterOf, laterLists, signaturePicks, signatureRanks, spellNumbers } from "../build/spellcasting.js";
 import { attributeModifiers, rankAt, checkPrerequisites } from "../build/prerequisites.js";
 import { languagePicks, trainingPicks } from "../build/skills.js";
 import { trainedAt } from "../build/ranks.js";
@@ -258,6 +258,9 @@ function stats(preview) {
   ];
   const classDC = preview.classDC?.dc?.value;
   if (classDC) rows.push({ label: t("Levels.ClassDC"), value: classDC });
+  // Last: the comparison pairs the rows of two levels by position.
+  const spells = spellNumbers(preview);
+  if (spells) rows.push({ label: t("Levels.SpellDC"), value: spells.dc }, { label: t("Levels.SpellAttack"), value: signed(spells.attack) });
   return rows;
 }
 

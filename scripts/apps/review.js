@@ -12,9 +12,9 @@
  * the panel's are; the feats, the features and the spells are level 1's and say so when the start is
  * above it, since the Levels step shows the picks of twenty levels better than a card could.
  *
- * The panel beside it already shows HP, AC, Perception, the attributes, the saves, the class DC
- * and the drone's numbers (its own tab), so Review leaves those out. Attacks are the exception:
- * the panel has no row for them.
+ * The panel beside it already shows HP, AC, Perception, the attributes, the saves, the class DC, a
+ * caster's spell DC and spell attack, and the drone's numbers (its own tab), so Review leaves those
+ * out. Attacks are the exception: the panel has no row for them.
  */
 
 import { bonusSlot, slotsAt, slotLabel } from "../build/feat-slots.js";

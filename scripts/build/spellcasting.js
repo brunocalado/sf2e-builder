@@ -161,6 +161,41 @@ export function casterOf(preview) {
   };
 }
 
+/** A spellcasting entry as sf2e's own entry dialog writes it, trained as the level-1 pregens' entries are. */
+export function entrySource(caster, category) {
+  const preparationType = game.i18n.localize(CONFIG.PF2E.preparationType[category]);
+  const traditionSpells = game.i18n.localize(CONFIG.PF2E.magicTraditions[caster.tradition]);
+  return {
+    _id: foundry.utils.randomID(),
+    name: game.i18n.format("PF2E.SpellCastingFormat", { preparationType, traditionSpells }),
+    type: "spellcastingEntry",
+    system: {
+      prepared: { value: category, ...((category === "prepared") ? { flexible: false } : {}) },
+      tradition: { value: caster.tradition },
+      ability: { value: caster.ability },
+      proficiency: { value: 1, slug: "" },
+      spelldc: { value: 0, dc: 0 }
+    }
+  };
+}
+
+/**
+ * A caster's spell DC and spell attack as sf2e computes them, or null for a class that casts nothing
+ * or whose tradition or key attribute is not chosen yet. Read from an entry of its own beside the
+ * preview: one among its items would change the roll options every predicate reads.
+ * @param {Actor} preview
+ * @returns {{dc: number, attack: number}|null}
+ */
+export function spellNumbers(preview) {
+  const caster = casterOf(preview);
+  if (!caster?.tradition || !caster.ability) return null;
+  // sf2e reads an unpicked key attribute as Strength, which no caster uses.
+  if (!caster.config.ability && !preview.class.system.keyAbility.selected) return null;
+  const entry = new CONFIG.Item.documentClass(entrySource(caster, caster.prepared), { parent: preview });
+  const statistic = entry.buildStatistic();
+  return statistic ? { dc: statistic.dc.value, attack: statistic.check.mod } : null;
+}
+
 /** Whether a catalogue spell may go in a list of this tradition and rank (0 for cantrips). */
 export function spellFits(entry, tradition, rank) {
   if (entry?.type !== "spell") return false;

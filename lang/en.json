@@ -871,6 +871,8 @@
       "Database": "Spell database",
       "RankSpells": "Rank {rank} spells",
       "ClassDC": "Class DC",
+      "SpellDC": "Spell DC",
+      "SpellAttack": "Spell attack",
       "AtThisLevel": "At this level",
       "Cap": "highest rank here: {rank}",
       "CapFrom": "{rank} from level {level}",

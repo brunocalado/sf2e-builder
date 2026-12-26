@@ -46,7 +46,7 @@ import { loadGear } from "../build/catalogue.js";
 import { previewInfo } from "../build/preview.js";
 import { ICONS, MAX_LEVEL } from "../constants.js";
 import { gearBudget, startLevelOf, startingWealth } from "../gear/wealth.js";
-import { casterOf, levelOneLists, laterLists, signaturePicks, signatureRanks } from "../build/spellcasting.js";
+import { casterOf, levelOneLists, laterLists, signaturePicks, signatureRanks, spellNumbers } from "../build/spellcasting.js";
 import * as ancestryCoach from "../coach/ancestry.js";
 import * as backgroundCoach from "../coach/background.js";
 import * as classCoach from "../coach/class.js";
@@ -1035,6 +1035,7 @@ export function sheetContext(state, page, name, newSteps) {
   ].filter(Boolean).join(" · ");
 
   const classDC = preview.classDC?.dc?.value;
+  const spells = spellNumbers(preview);
   const key = cls ? preview.system.details.keyability?.value : null;
 
   return {
@@ -1048,7 +1049,8 @@ export function sheetContext(state, page, name, newSteps) {
     stats: [
       { label: t("Drone.Sheet.Saves"), value: ["fortitude", "reflex", "will"]
         .map(save => `${game.i18n.localize(CONFIG.PF2E.saves[save])} ${signed(preview.saves?.[save]?.mod ?? 0)}`).join(" · ") },
-      ...(classDC ? [{ label: t("Levels.ClassDC"), value: classDC }] : [])
+      ...(classDC ? [{ label: t("Levels.ClassDC"), value: classDC }] : []),
+      ...(spells ? [{ label: t("Levels.SpellDC"), value: spells.dc }, { label: t("Levels.SpellAttack"), value: signed(spells.attack) }] : [])
     ],
     attributes: ATTRIBUTES.map(attribute => ({
       label: attribute.toUpperCase(),
