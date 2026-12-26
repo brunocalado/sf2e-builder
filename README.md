@@ -47,10 +47,10 @@ The [user guide](docs/WIKI.md) explains each step, the settings for the GM and w
 Install it with this manifest link:
 
 ```
-https://raw.githubusercontent.com/brunocalado/sf2e-builder/main/module.json
+https://github.com/brunocalado/sf2e-builder/releases/latest/download/module.json
 ```
 
-It needs Foundry VTT v14 and the Starfinder 2e system 1.7.2 or later. It also requires the SF2e Toolkit module, which holds the look shared by the SF2e modules.
+It needs Foundry VTT v14 and the Starfinder 2e system 1.7.2 or later. It also requires the [SF2e Toolkit](https://github.com/brunocalado/sf2e-toolkit) module, which holds the look shared by the SF2e modules.
 
 ## Feedback
 
@@ -58,13 +58,17 @@ If you find a bug or have an idea, [open an issue](https://github.com/brunocalad
 
 ## License
 
-The module's code is licensed under the GNU General Public License version 3. The ORC License and Paizo's Community Use Policy below cover only the Paizo material the module uses: the rules text in its Drones compendium and the Paizo names and terms it mentions. They do not apply to the code.
+The module's code is licensed under the GNU General Public License version 3. The ORC License and Paizo's Community Use Policy below cover only the Paizo material the module uses: the rules text in its Drones compendium, the rules and tables it applies, and the Paizo names and terms it mentions. They do not apply to the code.
 
 [docs/ASSETS.md](docs/ASSETS.md) lists every asset.
 
-The Drones compendium holds rules text from Starfinder Tech Core, used under the ORC License. It contains no Reserved Material.
+The Drones compendium holds rules text from Starfinder Tech Core, and the builder applies rules and tables from Starfinder Player Core and Starfinder GM Core. All of it is used under the ORC License. The module contains no Reserved Material.
 
 ORC Notice: This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including [paizo.com/orclicense](https://paizo.com/orclicense), [azoralaw.com/orclicense](https://azoralaw.com/orclicense), and others. All warranties are disclaimed as set forth therein.
+
+*Starfinder Player Core* © 2025 Paizo Inc. Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight.
+
+*Starfinder GM Core* © 2025 Paizo Inc. Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight.
 
 *Starfinder Tech Core* © 2026 Paizo Inc. Authors: James Abendroth, Alexander Augunas, Kate Baker, James Beck, Vishesh Bhartiya, Harry Bigle, Joseph Blomquist, Tineke Bolleman, Jessica Catalan, Brite Cheney, John Curtin, Alison Cybe, Kim Frandsen, Sasha Laranoa Harving, Dustin Knight, Derry Luttrell, Mahpiya, Randal Meyer, Solomon St. John, Tony Saunders, Abbey Schnell, Sam W Tennyson, Aras Yazgan.
 

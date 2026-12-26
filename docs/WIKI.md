@@ -22,13 +22,13 @@ How to build a Starfinder 2e character, plan its levels and level it up, for pla
 
 ## Install
 
-You need Foundry VTT v14 and the Starfinder 2e system (`sf2e`) 1.7.2 or later. The SF2e Toolkit module (`sf2e-toolkit`) is required as well: it holds the look shared by the SF2e modules.
+You need Foundry VTT v14 and the Starfinder 2e system (`sf2e`) 1.7.2 or later. The [SF2e Toolkit](https://github.com/brunocalado/sf2e-toolkit) module (`sf2e-toolkit`) is required as well: it holds the look shared by the SF2e modules.
 
 1. In Foundry's setup screen, open **Add-on Modules** and click **Install Module**.
 2. Paste this manifest link:
 
    ```
-   https://raw.githubusercontent.com/brunocalado/sf2e-builder/main/module.json
+   https://github.com/brunocalado/sf2e-builder/releases/latest/download/module.json
    ```
 
 3. Launch your world, open **Manage Modules** and enable **SF2e Character Builder**.
