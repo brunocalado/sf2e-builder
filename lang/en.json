@@ -722,6 +722,8 @@
       "Filter": "Filter items",
       "FilterEmpty": "No {tab} match \"{text}\".",
       "FilterElsewhere": "{count} in {tab}",
+      "FilterDear": { "one": "{count} match for \"{text}\" costs more than you have left.", "other": "{count} matches for \"{text}\" cost more than you have left." },
+      "FilterShowDear": "Show items over your budget",
       "Affordable": "Affordable only",
       "Meta": "Level {level} · Bulk {bulk}",
       "Credits": "{credits} cr",

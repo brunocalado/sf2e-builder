@@ -1132,15 +1132,18 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     const elsewhere = [];
     let current = null;
+    // The matches "Affordable only" hides, in every tab.
+    let dear = 0;
     if (this.#gearSearch) {
       for (const count of this.element.querySelectorAll(".gear-tab[data-tab] .gear-count")) {
         const button = count.closest(".gear-tab");
         const tab = button.dataset.tab;
-        const n = this.#gearSearch.filter(entry => (entry.tab === tab) && matches(entry.text)).length;
+        const n = this.#gearSearch.filter(entry => (entry.tab === tab) && !entry.dear && matches(entry.text)).length;
         count.textContent = n;
         if (button.classList.contains("is-selected")) current = button.dataset.label;
         else if (n) elsewhere.push({ tab, label: button.dataset.label, n });
       }
+      dear = this.#gearSearch.filter(entry => entry.dear && matches(entry.text)).length;
     }
     const text = words.join(" ");
     // While the filter has text the results start at the top of the list, under no suggestion, and
@@ -1154,28 +1157,35 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#updateMore();
       return;
     }
-    // A list with no rows at all keeps its own "nothing to choose" line.
-    empty.hidden = !text || !rows || (shown > 0);
+    // A list with no rows at all keeps its own "nothing to choose" line, unless its price is what
+    // hides a match.
+    empty.hidden = !text || !(rows || dear) || (shown > 0);
+    const none = this.element.querySelector(".gear-list .feat-empty:not(.filter-empty)");
+    if (none) none.hidden = !empty.hidden;
     // The buttons are rebuilt on every keystroke and never re-render, so the filter keeps the focus.
     empty.querySelectorAll(".filter-elsewhere").forEach(button => button.remove());
     if (!empty.hidden) {
-      empty.querySelector(".filter-empty-text").textContent = current
-        ? game.i18n.format("SF2E_BUILDER.Gear.FilterEmpty", { tab: current.toLowerCase(), text: this.#filter.trim() })
+      empty.querySelector(".filter-empty-text").textContent = (dear && !elsewhere.length)
+        ? pluralText("SF2E_BUILDER.Gear.FilterDear", dear, { text: this.#filter.trim() })
+        : current ? game.i18n.format("SF2E_BUILDER.Gear.FilterEmpty", { tab: current.toLowerCase(), text: this.#filter.trim() })
         : game.i18n.format(`SF2E_BUILDER.Filter.Empty.${empty.dataset.noun}`, { text: this.#filter.trim() });
       // The tabs that have matches are offered as buttons; the filter never jumps to the only one
       // itself, because the list would move under the typist and the filter would lose the focus.
       const clear = empty.querySelector(".filter-clear");
-      for (const { tab, label, n } of elsewhere) {
+      const offer = (label, data) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "sf-btn filter-elsewhere";
-        button.dataset.action = "gearTab";
-        button.dataset.tab = tab;
+        Object.assign(button.dataset, data);
         const text = document.createElement("span");
-        text.textContent = game.i18n.format("SF2E_BUILDER.Gear.FilterElsewhere", { count: n, tab: label });
+        text.textContent = label;
         button.append(text);
         clear.before(button);
+      };
+      for (const { tab, label, n } of elsewhere) {
+        offer(game.i18n.format("SF2E_BUILDER.Gear.FilterElsewhere", { count: n, tab: label }), { action: "gearTab", tab });
       }
+      if (dear) offer(game.i18n.localize("SF2E_BUILDER.Gear.FilterShowDear"), { action: "gearAffordable" });
     }
     this.#updateMore();
   }
@@ -1547,9 +1557,12 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.render({ parts: ["main"] });
   }
 
-  static #onGearAffordable() {
+  static async #onGearAffordable(event, target) {
     this.#affordable = !this.#affordable;
-    return this.render({ parts: ["main"] });
+    await this.render({ parts: ["main"] });
+    // The filter's own button ("Show items over your budget") is gone after the render: the focus
+    // goes back to where the player typed.
+    if (target.matches(".filter-elsewhere")) this.element.querySelector(".choice-filter input")?.focus();
   }
 
   static #onGearAdd(event, target) {

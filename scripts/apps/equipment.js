@@ -131,18 +131,20 @@ export function equipmentContext(state, { tab, affordable, readOnly, suggest }) 
   if (readOnly || !gear) return context;
 
   const inTab = GEAR_TABS.find(t => t.id === tab) ?? GEAR_TABS[0];
-  const all = [...gear.byUuid.values()].filter(entry => !affordable || (indexCredits(entry) <= left))
-    .map(entry => ({ entry, text: gearText(entry) }));
-  // What the filter counts in every tab, the one not shown included (BuilderApp#applyFilter).
-  context.search = all.map(({ entry, text }) => ({ tab: GEAR_TABS.find(({ test }) => test(entry))?.id, text }));
+  const all = [...gear.byUuid.values()].map(entry => {
+    const price = indexCredits(entry);
+    return { entry, text: gearText(entry), price, dear: affordable && (price > left) };
+  });
+  // What the filter counts in every tab, the one not shown included, and the matches "Affordable
+  // only" hides, which it names when no other is left (BuilderApp#applyFilter).
+  context.search = all.map(({ entry, text, dear }) => ({ tab: GEAR_TABS.find(({ test }) => test(entry))?.id, text, dear }));
   context.tabs = GEAR_TABS.map(({ id }) => ({
-    id, label: t(`Gear.Tab.${id}`), current: id === inTab.id, count: context.search.filter(entry => entry.tab === id).length
+    id, label: t(`Gear.Tab.${id}`), current: id === inTab.id, count: context.search.filter(entry => (entry.tab === id) && !entry.dear).length
   }));
   const inCart = new Set(lines.map(line => line.uuid));
   context.suggestion = suggestion(state, inCart, wealth.credits, left, suggest);
-  context.rows = all.filter(({ entry }) => inTab.test(entry))
+  context.rows = all.filter(({ entry, dear }) => !dear && inTab.test(entry))
     .sort(({ entry: a }, { entry: b }) => ((a.system?.level?.value ?? 0) - (b.system?.level?.value ?? 0)) || a.name.localeCompare(b.name, game.i18n.lang))
-    .map(({ entry, text }) => ({ entry, text, price: indexCredits(entry) }))
     .map(({ entry, text, price }) => ({
       uuid: entry.uuid,
       name: entry.name,
