@@ -48,6 +48,12 @@
     {{/if}}
   </section>
   {{/if}}
+  {{#if sheet.undo}}
+  <section class="sheet-undo" role="status">
+    <p>{{sheet.undo.text}}</p>
+    <button type="button" class="sf-btn is-small" data-action="undoOrigin"><span>{{localize "SF2E_BUILDER.Undo.Button"}}</span></button>
+  </section>
+  {{/if}}
   {{#if sheet.coach.length}}
   <section class="sheet-coach">
     <div class="sheet-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>{{localize "SF2E_BUILDER.Sheet.Coach"}}</div>

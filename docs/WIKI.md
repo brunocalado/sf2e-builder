@@ -53,6 +53,8 @@ Three words come up through this page:
 
 You can close the window at any point. Every choice is saved to the draft as you make it, and the header says **Draft saved**. Next time, **Create character** lists your unfinished characters so you can continue one or choose **Start a new character**. The builder opens at the first page that still needs something.
 
+Changing your ancestry, heritage, background or class can clear picks that no longer fit. The right side then says what was cleared, and **Undo** puts the plan back as it was. The button stays until your next choice.
+
 To delete a draft, open it and click **Discard draft**. The builder asks you to confirm, because this cannot be undone.
 
 ## The builder window

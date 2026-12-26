@@ -1020,6 +1020,14 @@
     text-transform: uppercase;
   }
 
+  .sheet-undo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    p { margin: 0; color: var(--text-1); line-height: 1.5; }
+  }
+
   .sheet-coach {
     .sheet-label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .sheet-label svg { color: var(--text-2); }

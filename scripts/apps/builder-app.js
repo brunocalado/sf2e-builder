@@ -79,6 +79,7 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     // The header's close button needs no action: ApplicationV2 handles data-action="close" itself.
     actions: {
       choose: BuilderApp.#onChoose,
+      undoOrigin: BuilderApp.#onUndoOrigin,
       next: BuilderApp.#onNext,
       back: BuilderApp.#onBack,
       step: BuilderApp.#onStep,
@@ -449,14 +450,20 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
    * Change the plan, rebuild the preview, and drop every answer the change made unreachable: a
    * ChoiceSet the previous preview met and the new one does not (the Mystic's connection after
    * Mystic → Soldier). Answers the level-1 preview never meets are kept.
+   *
+   * A change of ancestry, heritage, background or class (`origin`) clears picks made elsewhere, so
+   * the plan is kept as it was: the right panel says what was cleared and offers it back. Undo rather
+   * than a confirmation, which would interrupt a player comparing classes by clicking them. Any other
+   * change accepts the clearing.
    */
-  #change(mutate, target) {
+  #change(mutate, target, origin = null) {
     this.#busy(target);
     this.#queue = this.#queue.then(async () => {
       const state = this.#state;
       // The planner's preview meets every level's ChoiceSets; without it, level 1's only.
       const choices = () => (state.plannerInfo ?? state.info).choices;
       const before = new Set(choices().map(c => c.key));
+      const kept = origin ? foundry.utils.deepClone(state.plan) : null;
       const result = mutate(state.plan);
       if (result === false) return;
       // A refused pick changes nothing; the coach says why.
@@ -473,6 +480,10 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
       if (syncDrone(state)) await this.#rebuild();
       const after = new Set(choices().map(c => c.key));
       for (const key of before) if (!after.has(key)) delete state.plan.choices[key];
+      // Trying a third class keeps the first plan: the player is still comparing.
+      const undone = (origin && (state.undo?.origin === origin)) ? state.undo.plan : kept;
+      const losses = origin ? planLosses(undone, state.plan, origin, state.catalogue) : [];
+      state.undo = losses.length ? { origin, plan: undone, losses } : null;
       this.#saveSoon();
       await this.render();
     }).catch(error => {
@@ -1445,7 +1456,15 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     // The chassis stays open until the drone exists, whatever level the character has reached.
     if ((page.kind === "chassis") ? droneReadOnly(this.#state, 1) : this.#onSheet(page)) return;
     this.#picked = target.closest(".choice")?.dataset.index ?? null;
-    return this.#change(plan => choose(plan, page, value, this.#state.catalogue), target);
+    return this.#change(plan => choose(plan, page, value, this.#state.catalogue), target, (page.kind === "pick") ? page.type : null);
+  }
+
+  /** Put back the plan as it was before the ancestry, heritage, background or class changed. */
+  static #onUndoOrigin(event, target) {
+    const { undo } = this.#state;
+    if (undo) return this.#change(() => {
+      this.#state.plan = undo.plan;
+    }, target);
   }
 
   static #onNext(event, target) {
@@ -2016,4 +2035,53 @@ function dropFeats(plan, test) {
     if (!feats) continue;
     for (const slot of Object.keys(feats)) if (test(slot)) delete feats[slot];
   }
+}
+
+/**
+ * What a change of ancestry, heritage, background or class took out of the plan, as short texts. The
+ * pick itself is not among them: the player just made it.
+ * @param {object} before
+ * @param {object} after
+ * @param {string} origin  The pick that changed: "ancestry", "heritage", "background" or "class".
+ * @param {Catalogue} catalogue
+ * @returns {string[]}
+ */
+function planLosses(before, after, origin, catalogue) {
+  const losses = [];
+  const count = (key, amount) => {
+    if (amount > 0) losses.push(pluralText(`SF2E_BUILDER.Undo.${key}`, amount));
+  };
+  /** How many keys of an object are filled before and empty after. */
+  const gone = (was, is) => Object.keys(was ?? {}).filter(key => was[key] && !is?.[key]).length;
+  /** The same over an object of every level's data. */
+  const goneAtLevels = field => Object.entries(before.levels ?? {})
+    .reduce((sum, [level, data]) => sum + gone(data[field], after.levels?.[level]?.[field]), 0);
+
+  if ((origin !== "heritage") && before.heritage && !after.heritage) {
+    losses.push(catalogue.byUuid.get(before.heritage)?.name ?? game.i18n.localize("SF2E_BUILDER.Page.heritage.Name"));
+  }
+  const was = before.boosts;
+  const is = after.boosts;
+  count("Boosts", gone(was.ancestry, is.ancestry) + gone(was.background, is.background) + gone(was.ancestryAlternate, is.ancestryAlternate));
+  count("Flaws", gone(was.ancestryFlaws, is.ancestryFlaws) + gone(was.voluntaryFlaws, is.voluntaryFlaws));
+  if (was.keyAbility && !is.keyAbility) losses.push(game.i18n.localize("SF2E_BUILDER.Undo.Key"));
+  count("Feats", goneAtLevels("feats"));
+  // The Technomancer's prepared spells are spells of the database: counted there.
+  const spells = plan => Object.values(plan.levels ?? {})
+    .reduce((sum, { spells: lists }) => sum + [lists?.cantrips, ...Object.values(lists?.ranks ?? {})].flat().filter(Boolean).length, 0);
+  count("Spells", spells(before) - spells(after));
+  count("Signature", goneAtLevels("signature"));
+  count("Choices", Object.keys(before.choices).filter(key => !(key in after.choices)).length);
+  if (companionPicks(after) < companionPicks(before)) losses.push(game.i18n.localize("SF2E_BUILDER.Undo.Companions"));
+  return losses;
+}
+
+/** How many picks a plan holds for a familiar, a pet or a drone. */
+function companionPicks({ levels, companions }) {
+  const drone = companions?.drone;
+  return [
+    ...Object.values(levels ?? {}).flatMap(data => Object.values(data.companions ?? {}).map(card => card.abilities)),
+    ...Object.values(drone?.customizations ?? {}),
+    ...Object.values(drone?.specializations ?? {})
+  ].flat().filter(Boolean).length + (drone?.path ? 1 : 0);
 }

@@ -916,6 +916,36 @@
         "Dedication": { "one": "take {count} more {archetype} feat first", "other": "take {count} more {archetype} feats first" }
       }
     },
+    "Undo": {
+      "Text": "Changing your {step} cleared {losses}.",
+      "Button": "Undo",
+      "Boosts": {
+        "one": "{count} attribute boost",
+        "other": "{count} attribute boosts"
+      },
+      "Flaws": {
+        "one": "{count} attribute flaw",
+        "other": "{count} attribute flaws"
+      },
+      "Key": "the key attribute",
+      "Feats": {
+        "one": "{count} feat",
+        "other": "{count} feats"
+      },
+      "Spells": {
+        "one": "{count} spell",
+        "other": "{count} spells"
+      },
+      "Signature": {
+        "one": "{count} signature spell",
+        "other": "{count} signature spells"
+      },
+      "Choices": {
+        "one": "{count} answered choice",
+        "other": "{count} answered choices"
+      },
+      "Companions": "picks of your companion or drone"
+    },
     "Kept": {
       "Title": "Kept as is",
       "Text": "The plan can't hold these. They stay on the character untouched.",

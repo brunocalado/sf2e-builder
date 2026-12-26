@@ -1,5 +1,6 @@
 # Unreleased
 
+- [Added] Changing the ancestry, heritage, background or class says what it cleared from the plan, with a button to undo it.
 - [Fixed] At level 19 a Mystic or a Witchwarper picks two 10th-rank spells for the repertoire, as the class gives, instead of one.
 - [Fixed] The drone of Mechanic Dedication is asked for, and created, at the level that takes the feat, instead of holding up the character at level 1.
 - [Changed] Choices still open on a drone's pages no longer stop the character or the level: they are listed under "Check with your GM", and the drone waits for its "Create" or "Bring to level" button.

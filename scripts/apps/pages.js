@@ -1030,6 +1030,7 @@ export function sheetContext(state, page, name, newSteps) {
     })),
     key: key ? t("Sheet.Key", { attribute: key.toUpperCase() }) : null,
     gear: ["equipment", "review"].includes(page?.step) ? gearSheet(state, preview) : null,
+    undo: state.undo ? { text: t("Undo.Text", { step: t(`Page.${state.undo.origin}.Name`).toLowerCase(), losses: listText(state.undo.losses) }) } : null,
     coach: [...(state.notice ? [state.notice] : []), ...(COACHES[page?.step]?.hints(state) ?? [])],
     finishLabel: t("Sheet.ToFinish", { level: atLevel ?? 1 }),
     finish: atLevel ? levelChecklist(state, atLevel, issues) : finishChecklist(state, newSteps ?? new Set())
