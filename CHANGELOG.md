@@ -9,6 +9,7 @@
 - [Changed] The filter finds a background by the skills, Lore and attributes it gives, gear by trait, damage type, group and category, and spells by trait.
 - [Changed] Choices you can leave open (drone, signature spells, extra skills and languages) are listed under "Optional, still open"; "Check with your GM" keeps only what a GM decides.
 - [Fixed] Review no longer says everything is chosen while an optional choice is open, and says when the drone will not be created yet.
+- [Fixed] Picking an ancestry, background or class no longer leaves a horizontal scrollbar under the cards.
 - [Fixed] Review shows skills and languages at the start level, and says which cards are about level 1.
 - [Fixed] When "Affordable only" hides every match, the Equipment filter says so and offers to show them.
 - [Changed] Choices still open on a drone's pages no longer stop the character or the level: they are listed under "Optional, still open", and the drone waits for its "Create" or "Bring to level" button.

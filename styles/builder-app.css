@@ -2579,8 +2579,9 @@
 
     /* The card just picked is crossed once by a violet band. z-index -1 inside the isolated inner
        box paints it over the box's own background and under its text; the selected box's chamfer
-       clip-path clips it. */
-    &:not(.no-fx) .choice.is-just-picked .choice-inner { isolation: isolate; }
+       clip-path clips it. The band ends outside the box, where clip-path hides it but still leaves
+       it to scroll to: the overflow is clipped too, or the list gets a horizontal scrollbar. */
+    &:not(.no-fx) .choice.is-just-picked .choice-inner { isolation: isolate; overflow: clip; }
     &:not(.no-fx) .choice.is-just-picked .choice-inner::after {
       content: "";
       position: absolute;
