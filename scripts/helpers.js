@@ -33,6 +33,11 @@ function moduleLang() {
   return [...shipped].some(l => l.lang === game.i18n.lang) ? game.i18n.lang : "en";
 }
 
+/** The text a list's filter matches: each fact as the player reads it and, for a slug, as the data holds it. */
+export function searchText(...facts) {
+  return facts.flat().filter(Boolean).join(" ").toLowerCase();
+}
+
 const listFormatters = {};
 let pluralRules;
 let creditsFormat;

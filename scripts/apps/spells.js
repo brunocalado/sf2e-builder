@@ -17,6 +17,7 @@
 import {
   casterOf, levelOneLists, spellLists, knownBefore, repertoireAt, signatureRanks, spellFits
 } from "../build/spellcasting.js";
+import { searchText } from "../helpers.js";
 
 const RARITIES = new Set(["common", "uncommon", "rare", "unique"]);
 const HIDDEN_TRAITS = new Set(["cantrip", "concentrate", "manipulate"]);
@@ -148,7 +149,7 @@ function spellRow(option, index) {
     index,
     uuid: option.value,
     name: option.label,
-    search: option.label.toLowerCase(),
+    search: searchText(option.label, (system.traits?.value ?? []).flatMap(trait => [trait, game.i18n.localize(CONFIG.PF2E.spellTraits?.[trait] ?? trait)])),
     rank: rank ? t("Spells.Rank", { rank }) : t("Spells.Cantrip"),
     rarity: (rarity !== "common") ? game.i18n.localize(CONFIG.PF2E.rarityTraits[rarity]) : null,
     traits: (system.traits?.value ?? [])

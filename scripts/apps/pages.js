@@ -28,7 +28,7 @@ import { choiceOptions } from "../build/preview.js";
 import { firstSentence, summarize } from "../build/summary.js";
 import { slotsAt, slotLabel } from "../build/feat-slots.js";
 import { skillPicks } from "../build/skills.js";
-import { attributeLabel, skillLabel, creditsText, listText, pluralText, boostSlotText } from "../helpers.js";
+import { attributeLabel, skillLabel, creditsText, listText, pluralText, boostSlotText, searchText } from "../helpers.js";
 import { boardContext } from "./attributes.js";
 import { skillsContext, languagesContext } from "./skills.js";
 import { featOptions, featRow, featChecks, bonusSlots, plannedFeat, levelPreview } from "./feats.js";
@@ -255,6 +255,17 @@ export function pageContext(state, page, options, { compare = false } = {}) {
   return context;
 }
 
+/**
+ * What the filter matches on a background: its name, the skills and Lores it trains, and the
+ * attributes of its limited boosts. The free boost offers all six on every card, which would make
+ * each attribute match every background.
+ */
+function backgroundText({ label, entry }) {
+  const { trainedSkills, boosts } = entry.system;
+  const attributes = Object.values(boosts ?? {}).map(boost => boost.value ?? []).filter(value => value.length < 6).flat();
+  return searchText(label, (trainedSkills?.value ?? []).map(skillLabel), trainedSkills?.lore ?? [], attributes.map(attributeLabel));
+}
+
 /** The pages of option cards: the picks, the key attribute and the ChoiceSets. */
 function cardsContext(state, page, options, eyebrow, compare) {
   const { plan, catalogue, summaries } = state;
@@ -268,7 +279,7 @@ function cardsContext(state, page, options, eyebrow, compare) {
   const cards = options.map((option, index) => ({
     index,
     name: option.label,
-    search: option.label.toLowerCase(),
+    search: (page.type === "background") ? backgroundText(option) : option.label.toLowerCase(),
     // The details panel fetches the description of an option that is an item.
     uuid: isItemUuid(option.value) ? option.value : (option.doc?.uuid ?? null),
     selected: sameValue(option.value, selected),

@@ -21,7 +21,7 @@ import { previewInfo } from "../build/preview.js";
 import { indexCredits } from "../gear/price.js";
 import { gearBudget, isPermanent, startLevelOf, startingWealth } from "../gear/wealth.js";
 import { MAX_LEVEL } from "../constants.js";
-import { creditsText } from "../helpers.js";
+import { creditsText, searchText } from "../helpers.js";
 
 /** The list's tabs, in order, and which entries each holds. */
 export const GEAR_TABS = [
@@ -131,21 +131,22 @@ export function equipmentContext(state, { tab, affordable, readOnly, suggest }) 
   if (readOnly || !gear) return context;
 
   const inTab = GEAR_TABS.find(t => t.id === tab) ?? GEAR_TABS[0];
-  const all = [...gear.byUuid.values()].filter(entry => !affordable || (indexCredits(entry) <= left));
+  const all = [...gear.byUuid.values()].filter(entry => !affordable || (indexCredits(entry) <= left))
+    .map(entry => ({ entry, text: gearText(entry) }));
   // What the filter counts in every tab, the one not shown included (BuilderApp#applyFilter).
-  context.search = all.map(entry => ({ tab: GEAR_TABS.find(({ test }) => test(entry))?.id, text: entry.name.toLowerCase() }));
+  context.search = all.map(({ entry, text }) => ({ tab: GEAR_TABS.find(({ test }) => test(entry))?.id, text }));
   context.tabs = GEAR_TABS.map(({ id }) => ({
     id, label: t(`Gear.Tab.${id}`), current: id === inTab.id, count: context.search.filter(entry => entry.tab === id).length
   }));
   const inCart = new Set(lines.map(line => line.uuid));
   context.suggestion = suggestion(state, inCart, wealth.credits, left, suggest);
-  context.rows = all.filter(inTab.test)
-    .sort((a, b) => ((a.system?.level?.value ?? 0) - (b.system?.level?.value ?? 0)) || a.name.localeCompare(b.name, game.i18n.lang))
-    .map(entry => ({ entry, price: indexCredits(entry) }))
-    .map(({ entry, price }) => ({
+  context.rows = all.filter(({ entry }) => inTab.test(entry))
+    .sort(({ entry: a }, { entry: b }) => ((a.system?.level?.value ?? 0) - (b.system?.level?.value ?? 0)) || a.name.localeCompare(b.name, game.i18n.lang))
+    .map(({ entry, text }) => ({ entry, text, price: indexCredits(entry) }))
+    .map(({ entry, text, price }) => ({
       uuid: entry.uuid,
       name: entry.name,
-      search: entry.name.toLowerCase(),
+      search: text,
       level: entry.system?.level?.value ?? 0,
       price: priceText(price, entry.system?.price?.per),
       bulk: bulkText(entry.system?.bulk?.value),
@@ -156,6 +157,19 @@ export function equipmentContext(state, { tab, affordable, readOnly, suggest }) 
       inCart: inCart.has(entry.uuid)
     }));
   return context;
+}
+
+/** What the filter matches on an item: its name, traits, damage type, group and category. */
+function gearText(entry) {
+  const { traits, damage, group, category } = entry.system ?? {};
+  const config = CONFIG.PF2E;
+  const labels = config.Item.documentClasses[entry.type]?.validTraits ?? {};
+  // Only weapons and armor have a group; a consumable's category is in a table of its own.
+  const groups = (entry.type === "armor") ? config.armorGroups : config.weaponGroups;
+  const categories = { weapon: config.weaponCategories, armor: config.armorCategories, consumable: config.consumableCategories }[entry.type];
+  const fact = (table, slug) => slug ? [slug, game.i18n.localize(table?.[slug] ?? slug)] : [];
+  return searchText(entry.name, (traits?.value ?? []).flatMap(trait => fact(labels, trait)),
+    fact(config.damageTypes, damage?.damageType), fact(groups, group), fact(categories, category));
 }
 
 /**

@@ -63,7 +63,7 @@ To delete a draft, open it and click **Discard draft**. The builder asks you to 
 
 The left side lists the steps, each with what it holds or what it still needs, such as "2 boosts left". You can click any step, in any order.
 
-The middle is the page you are on. The **i** button on it explains why the choice matters. Long lists have a filter field, which looks for every word you type. On a feat page it also searches traits and prerequisites.
+The middle is the page you are on. The **i** button on it explains why the choice matters. Long lists have a filter field, which looks for every word you type. A background is also found by the skills, Lore and attributes it gives, a feat by its traits and prerequisites, a spell by its traits, and an item by its traits, damage type, group and category.
 
 Click an option to read its full description before you decide. What you picked is highlighted, a lock marks what the character gets automatically, and a dashed outline marks what you cannot take now.
 
