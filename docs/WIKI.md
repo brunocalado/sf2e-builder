@@ -282,7 +282,9 @@ The builder does not cover:
 - installing upgrades, buying kits and selling items;
 - choosing a deity;
 - retraining and going down a level;
-- importing from Pathbuilder.
+- importing from Pathbuilder;
+- typing attribute modifiers by hand;
+- the biography: appearance, backstory, beliefs and the rest of that tab (the builder writes only pronouns, age, home world and port of call).
 
 Do these on the character sheet.
 
