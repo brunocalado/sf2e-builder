@@ -1921,12 +1921,12 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onDiscard() {
     if (this.#creating || !canDiscard(this.actor)) return;
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      classes: [MODULE_ID, TOOLKIT_ID, "sf-window", "themed", "theme-dark"],
-      window: { title: "SF2E_BUILDER.Header.Discard" },
-      content: `<p>${game.i18n.format("SF2E_BUILDER.Header.DiscardConfirm", { name: foundry.utils.escapeHTML(this.actor.name) })}</p>`,
-      yes: { label: "SF2E_BUILDER.Header.Discard", icon: "", class: "sf-btn is-primary" },
-      no: { label: "SF2E_BUILDER.Header.DiscardKeep", icon: "", class: "sf-btn" }
+    const confirmed = await game.modules.get(TOOLKIT_ID).api.confirm({
+      module: MODULE_ID,
+      title: "SF2E_BUILDER.Header.Discard",
+      text: game.i18n.format("SF2E_BUILDER.Header.DiscardConfirm", { name: this.actor.name }),
+      yes: "SF2E_BUILDER.Header.Discard",
+      no: "SF2E_BUILDER.Header.DiscardKeep"
     });
     if (!confirmed) return;
     this.#discarded = true;
