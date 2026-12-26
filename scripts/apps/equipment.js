@@ -11,10 +11,11 @@
  * The list reads the gear index; the cart reads the preview, where every line is priced and
  * prepared by sf2e (see build/preview.js and gear/price.js).
  *
- * The cart is `plan.gear.lines`: [{ uuid, qty, grade, worn?, slot? }]. `grade: null` keeps the
+ * The cart is `plan.gear.lines`: [{ uuid, qty, grade, worn?, slot?, choices? }]. `grade: null` keeps the
  * entry's own grade; `worn` exists only on armor, and at most one armor is worn. `slot` puts a
  * permanent item in one of the free slots of a start above level 1 (see gear/wealth.js); a line in
- * a slot is always one item. `plan.gear.startLevel` is the level the character is created at.
+ * a slot is always one item. `choices` answers what the item asks when it is created, by flag.
+ * `plan.gear.startLevel` is the level the character is created at.
  */
 
 import { previewInfo } from "../build/preview.js";
@@ -100,7 +101,7 @@ export function equipmentContext(state, { tab, affordable, readOnly, suggest }) 
       index,
       name: price?.missing ? t("Gear.Gone") : (price?.name || entry?.name || ""),
       missing: !!price?.missing,
-      blocked: !!price?.hasChoice,
+      open: !!price?.choices.some(({ status }) => !["ok", "inactive"].includes(status)),
       qty: line.qty,
       inSlot: !!slot,
       slots,
@@ -108,6 +109,17 @@ export function equipmentContext(state, { tab, affordable, readOnly, suggest }) 
       grades: (!readOnly && hasGradeChoice(entry)) ? Object.entries(CONFIG.PF2E.grades).map(([value, label]) => ({
         value, label: game.i18n.localize(label), selected: value === current
       })) : null,
+      // A choice with one option left is answered by itself, as the system's prompt does.
+      choices: readOnly ? [] : (price?.choices ?? []).filter(choice => !choice.preset && (choice.status !== "inactive") && (choice.options.length > 1))
+        .map(({ flag, prompt, status, answer, options }) => ({
+          flag,
+          label: prompt ? game.i18n.localize(prompt) : t("Gear.ChoiceLabel"),
+          options: [
+            { value: "", label: t("Gear.Choose"), selected: status !== "ok" },
+            // By position: a value may be an object, which an <option> cannot hold.
+            ...options.map((option, i) => ({ value: i, label: option.label, selected: (status === "ok") && foundry.utils.objectsEqual({ value: option.value }, { value: answer }) }))
+          ]
+        })),
       armor: entry?.type === "armor",
       worn: !!line.worn
     };
@@ -154,7 +166,6 @@ export function equipmentContext(state, { tab, affordable, readOnly, suggest }) 
       bulk: bulkText(entry.system?.bulk?.value),
       rarity: ((entry.system?.traits?.rarity ?? "common") !== "common") ? game.i18n.localize(CONFIG.PF2E.rarityTraits[entry.system.traits.rarity]) : null,
       fit: fitLine(preview, entry),
-      blocked: asksChoice(entry) ? t("Gear.Blocked") : null,
       short: shortText(plan, wealth, entry, price, left),
       inCart: inCart.has(entry.uuid)
     }));
@@ -187,7 +198,7 @@ function shortText(plan, wealth, entry, price, left) {
   return t("Gear.Short", { credits: creditsText(short) });
 }
 
-/** An item whose ChoiceSet the builder cannot answer: it is bought on the sheet. */
+/** An item that asks a choice: each one bought is a line of its own, with an answer of its own. */
 function asksChoice(entry) {
   return (entry.system?.rules ?? []).some(rule => rule.key === "ChoiceSet");
 }
@@ -290,7 +301,8 @@ function bulkText(value) {
 /* -------------------------------------------- */
 
 /**
- * Add one of an item. Another of a line already in the cart raises its quantity. Above level 1, a
+ * Add one of an item. Another of a line already in the cart raises its quantity, unless the item asks
+ * a choice, which the second may answer otherwise. Above level 1, a
  * permanent item goes in the lowest free slot it fits, if any.
  */
 export function addLine(plan, entry) {
@@ -303,7 +315,7 @@ export function addLine(plan, entry) {
     lines.push(line);
     return;
   }
-  const same = lines.find(line => (line.uuid === entry.uuid) && !line.grade && !line.slot && (entry.type !== "armor"));
+  const same = !asksChoice(entry) && lines.find(line => (line.uuid === entry.uuid) && !line.grade && !line.slot && (entry.type !== "armor"));
   if (same) {
     same.qty += 1;
     return;
@@ -347,6 +359,14 @@ export function setGrade(plan, index, grade, gear) {
   const value = (grade === entry.system.grade) ? null : grade;
   if (line.grade === value) return false;
   line.grade = value;
+}
+
+/** Answer a choice of a line's item; `value` undefined takes the answer back. */
+export function setLineChoice(plan, index, flag, value) {
+  const line = plan.gear?.lines[index];
+  if (!line || (line.choices?.[flag] === value)) return false;
+  if (value === undefined) delete line.choices[flag];
+  else (line.choices ??= {})[flag] = value;
 }
 
 /** Wear an armor, or take it off; wearing one takes off the others. */

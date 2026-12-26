@@ -22,7 +22,7 @@ import { chooseFeat, removeBonusFeat, setBonusNote } from "./feats.js";
 import { bonusSlot } from "../build/feat-slots.js";
 import { itemDescription } from "./details.js";
 import { toggleSpell } from "./spells.js";
-import { addLine, changeQty, removeLine, setGrade, setSlot, setStartLevel, toggleWorn } from "./equipment.js";
+import { addLine, changeQty, removeLine, setGrade, setLineChoice, setSlot, setStartLevel, toggleWorn } from "./equipment.js";
 import { toggleIncrease, toggleLevelBoost } from "./levels.js";
 import { toggleAbility, setCompanionName, setCompanionImg } from "./companion.js";
 import { syncCompanions } from "../build/companions.js";
@@ -1006,6 +1006,14 @@ export class BuilderApp extends HandlebarsApplicationMixin(ApplicationV2) {
       select.addEventListener("change", event => {
         const { value, dataset } = event.currentTarget;
         this.#change(plan => setGrade(plan, Number(dataset.index), value, this.#state.gear));
+      });
+    }
+    for (const select of all("select.gear-choice")) {
+      select.addEventListener("change", event => {
+        const { value, dataset } = event.currentTarget;
+        const index = Number(dataset.index);
+        const choice = previewInfo(this.#state.preview).gear.lines[index]?.choices.find(({ flag }) => flag === dataset.flag);
+        this.#change(plan => setLineChoice(plan, index, dataset.flag, value ? choice?.options[Number(value)]?.value : undefined));
       });
     }
     for (const select of all("select.gear-slot-select")) {

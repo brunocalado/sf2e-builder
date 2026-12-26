@@ -29,13 +29,13 @@
  */
 
 import { MODULE_ID, MAX_LEVEL } from "../constants.js";
-import { buildPreview, previewInfo, creationSources } from "./preview.js";
+import { buildPreview, previewInfo, creationSources, choiceFlag } from "./preview.js";
 import { casterOf, slotsAt, laterLists, signaturePicks } from "./spellcasting.js";
 import { savePlan } from "./plan-store.js";
 import { loadCatalogue } from "./catalogue.js";
 import { validate } from "./validate.js";
 import { lineSource, priceLine } from "../gear/price.js";
-import { spend } from "../gear/wealth.js";
+import { spend, startLevelOf } from "../gear/wealth.js";
 import { writeCompanion } from "./companions.js";
 import { writeDrone } from "./drone-apply.js";
 import { boostSlot, gradualBoosts, systemBoosts } from "./boosts.js";
@@ -487,10 +487,10 @@ export async function applyGear(actor, plan) {
   } catch (error) {
     throw new CreateError(t("GearFailed", { error: error.message }));
   }
-  if (prices.some(price => price.hasChoice)) throw new CreateError(t("GearFailed", { error: t("GearChoice") }));
   const { left } = spend(plan, prices);
   if (left < 0) throw new CreateError(t("GearFailed", { error: t("GearOver") }));
   const sources = await Promise.all(lines.map(lineSource));
+  await answerGear(plan, sources);
 
   const before = new Set(actor.items.map(item => item.id));
   const treasure = actor.itemTypes.treasure.map(item => ({ _id: item.id, "system.price.value": foundry.utils.deepClone(item._source.system.price.value) }));
@@ -509,6 +509,26 @@ export async function applyGear(actor, plan) {
     throw new CreateError(t("GearFailed", { error: error.message }));
   }
   return actor;
+}
+
+/**
+ * Write the cart's answers into the sources' ChoiceSets: only `selection`, since sf2e writes the rest
+ * (the item's name, the roll option) as it creates the item. A required one left without an answer,
+ * or with one no longer offered, is refused: sf2e does not check an answer it is given, and without
+ * one it opens its prompt in the middle of the creation.
+ */
+async function answerGear(plan, sources) {
+  if (!sources.some(source => source.system.rules?.some(rule => rule.key === "ChoiceSet"))) return;
+  const { gear } = previewInfo(await buildPreview(plan, { level: startLevelOf(plan) }));
+  for (const [index, source] of sources.entries()) {
+    for (const rule of source.system.rules ?? []) {
+      if (rule.key !== "ChoiceSet") continue;
+      const choice = gear.lines[index].choices.find(({ flag }) => flag === choiceFlag(rule, source));
+      if (choice?.status === "inactive") continue;
+      if (choice?.status !== "ok") throw new CreateError(t("GearFailed", { error: t("GearChoice") }));
+      if (!choice.preset) rule.selection = choice.answer;
+    }
+  }
 }
 
 /** Delete every item this creation added; the actor's own data was not changed before step 5. */

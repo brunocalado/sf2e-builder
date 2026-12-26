@@ -27,7 +27,7 @@
       </li>
       {{/if}}
       {{#each gear.rows}}
-      <li class="feat-row gear-row{{#if blocked}} is-unavailable{{/if}}" data-search="{{search}}" data-uuid="{{uuid}}">
+      <li class="feat-row gear-row" data-search="{{search}}" data-uuid="{{uuid}}">
         <div class="gear-row-main">
           <div class="feat-head">
             <button type="button" class="feat-name gear-more" data-action="gearInfo" data-uuid="{{uuid}}" aria-expanded="false" aria-controls="gear-desc-{{@index}}">{{name}}<svg class="why-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -35,11 +35,10 @@
             <span class="feat-meta">{{localize "SF2E_BUILDER.Gear.Meta" level=level bulk=bulk}}</span>
             {{#if fit}}<span class="gear-fit{{#unless fit.trained}} is-untrained{{/unless}}">{{fit.text}}</span>{{/if}}
           </div>
-          {{#if blocked}}<div class="gear-fit">{{blocked}}</div>{{/if}}
           {{#if short}}<div class="gear-fit is-short">{{short}}</div>{{/if}}
         </div>
         <span class="gear-price">{{price}}</span>
-        {{#unless blocked}}<button type="button" class="sf-btn is-small gear-add" data-action="gearAdd" data-uuid="{{uuid}}"><span>{{#if inCart}}{{localize "SF2E_BUILDER.Gear.AddMore"}}{{else}}{{localize "SF2E_BUILDER.Gear.Add"}}{{/if}}</span></button>{{/unless}}
+        <button type="button" class="sf-btn is-small gear-add" data-action="gearAdd" data-uuid="{{uuid}}"><span>{{#if inCart}}{{localize "SF2E_BUILDER.Gear.AddMore"}}{{else}}{{localize "SF2E_BUILDER.Gear.Add"}}{{/if}}</span></button>
         <div class="gear-desc feat-detail-body" id="gear-desc-{{@index}}" hidden></div>
       </li>
       {{else}}
@@ -75,7 +74,7 @@
     <h3 class="group-label">{{#if gear.readOnly}}{{localize "SF2E_BUILDER.Gear.Bought"}}{{else}}{{localize "SF2E_BUILDER.Gear.Cart"}}{{/if}}</h3>
     <ul class="gear-lines">
       {{#each gear.cart}}
-      <li class="gear-line{{#if (or missing blocked)}} is-open{{/if}}" data-line="{{index}}">
+      <li class="gear-line{{#if (or missing open)}} is-open{{/if}}" data-line="{{index}}">
         <div class="feat-head"><span class="feat-name">{{name}}</span><span class="gear-price">{{price}}</span></div>
         {{#if ../gear.readOnly}}
         <div class="feat-meta">{{localize "SF2E_BUILDER.Gear.Qty" qty=qty}}{{#if worn}} · {{localize "SF2E_BUILDER.Gear.Worn"}}{{/if}}</div>
@@ -86,7 +85,7 @@
           <span class="gear-qty">{{qty}}</span>
           <button type="button" class="gear-step" data-action="gearQty" data-index="{{index}}" data-delta="1" aria-label="{{localize "SF2E_BUILDER.Gear.More"}}">+</button>
           {{/unless}}
-          {{#if (or grades slots)}}
+          {{#if (or grades slots choices.length)}}
           <div class="gear-selects">
           {{#if grades}}
           <span class="sf-select">
@@ -96,6 +95,14 @@
             <i class="fa-solid fa-chevron-down" inert></i>
           </span>
           {{/if}}
+          {{#each choices}}
+          <span class="sf-select">
+            <select class="gear-choice" data-index="{{../index}}" data-flag="{{flag}}" aria-label="{{label}}">
+              {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+            <i class="fa-solid fa-chevron-down" inert></i>
+          </span>
+          {{/each}}
           {{#if slots}}
           <span class="sf-select">
             <select class="gear-slot-select" data-index="{{index}}" aria-label="{{localize "SF2E_BUILDER.Gear.PaidWith"}}">

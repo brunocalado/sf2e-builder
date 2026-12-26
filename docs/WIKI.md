@@ -143,7 +143,7 @@ The sheet on the right changes as you buy, so you can see what an armor does to 
 
 You cannot create the character while the cart costs more than you have. Credits you do not spend are kept on a credstick, and an empty cart is fine.
 
-Some items ask for a choice when they are added to a character. Those cannot be bought here, and the row says so. Buy them on the sheet afterwards.
+Some items ask for a choice, such as a Solarian's crystals. Pick it in the cart, on the item's own line. The same item bought twice can have a different choice each time.
 
 ## Creating the character
 

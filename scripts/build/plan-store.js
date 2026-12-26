@@ -38,10 +38,12 @@ import { MODULE_ID, FLAG_PLAN, PLAN_VERSION } from "../constants.js";
  * sf2e files them under Bonus Feats, and their ChoiceSet answers keyed by `<uuid>@bonus-<level>-<index>`.
  * `extra` (optional) holds what a class feature's text adds at a level (Mechanic's Ingenuity: one
  * skill increase, one skill feat), read in build/extra-slots.js; an absent key reads as nothing picked.
- *   gear: { lines: [{ uuid, qty, grade, worn? }], applied? }   (optional; absent reads as an empty cart)
+ *   gear: { lines: [{ uuid, qty, grade, worn?, slot?, choices?: { "<flag>": value } }], startLevel?, applied? }
+ *                (optional; absent reads as an empty cart)
  *   companions: { drone: { name, img, chassis, choices, customizations, path, specializations } }
  *                (optional; the Mechanic's drone, by slug of this module's pack: build/drone.js)
  * }
+ * A gear line's `choices` answer the ChoiceSets of its own item; absent reads as nothing answered.
  * `gear.applied` is set once the cart and the credstick were written to the created character.
  * Skill increases name a skill slug or a lore's slug ("underworld-lore").
  */

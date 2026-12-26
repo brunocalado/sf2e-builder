@@ -23,6 +23,7 @@
 
 import { clearOnRebuild, loadCatalogue } from "./catalogue.js";
 import { lineSource, priceLine } from "../gear/price.js";
+import { startLevelOf } from "../gear/wealth.js";
 import { BOOST_SETS, gradualBoosts, systemBoosts } from "./boosts.js";
 import { bonusSlot, timesTakable } from "./feat-slots.js";
 import { extraFeatures, extraFeats } from "./extra-slots.js";
@@ -53,10 +54,21 @@ const previewData = new WeakMap();
  * @property {boolean} missing  The uuid no longer resolves (a pack was removed).
  * @property {number} credits   The whole line, quantity and grade included.
  * @property {number} level
- * @property {string} name      As sf2e prepares it ("Tactical Semi-Auto Pistol").
+ * @property {string} name      As sf2e prepares it ("Tactical Semi-Auto Pistol"), its answers included.
  * @property {string} rarity
  * @property {string} type
- * @property {boolean} hasChoice  The item holds a ChoiceSet, whose prompt creating it would open.
+ * @property {LineChoice[]} choices  Its ChoiceSets, whose prompt creating it would open unanswered.
+ */
+
+/**
+ * @typedef {object} LineChoice  A ChoiceEntry's own fields, with its options: the cart asks it.
+ * @property {string} flag      The key of the answer in the line's `choices`.
+ * @property {string} [prompt]
+ * @property {"ok"|"missing"|"invalid"|"optional"|"inactive"} status
+ * @property {*} answer
+ * @property {string} [label]   The answer's label.
+ * @property {boolean} preset   Answered by the pack.
+ * @property {{value: *, label: string}[]} options
  */
 
 /**
@@ -128,7 +140,7 @@ export async function buildPreview(plan, { level = 1, name, img } = {}) {
   };
 
   const levelOneRanks = ctx.levelOneRanks = (level > 1) ? await baseRanks(plan) : null;
-  const gear = await gearEntries(plan);
+  const gear = await gearEntries(plan, level);
   const top = await topLevelEntries(ctx);
   const lores = loreSources(ctx, top, levelOneRanks);
   const system = actorSystem(ctx, levelOneRanks);
@@ -136,12 +148,14 @@ export async function buildPreview(plan, { level = 1, name, img } = {}) {
   let grants = seedGrants(level, top);
   let actor;
   let choices;
+  let gearItems;
   let entriesById;
   for (let pass = 0; pass < MAX_PASSES; pass++) {
     const answered = await answeredEntries(ctx, top, grants);
     choices = answered.flatMap(e => e.choices);
     const entries = answered.map(e => ({ ...e, source: foundry.utils.deepClone(e.source) }));
     linkGrants(entries, grants);
+    gearItems = await answeredGear(ctx, gear.entries, answered);
     entriesById = new Map(entries.map(e => [e.source._id, e]));
     actor = new CONFIG.Actor.documentClass({
       name: name ?? game.i18n.localize("SF2E_BUILDER.Preview.DefaultName"),
@@ -149,7 +163,7 @@ export async function buildPreview(plan, { level = 1, name, img } = {}) {
       type: "character",
       // Construction cleans the given data in place and keeps it as the source: no pass shares it.
       system: foundry.utils.deepClone(system),
-      items: [...entries.map(e => e.source), ...foundry.utils.deepClone(lores), ...gear.sources.map(s => foundry.utils.deepClone(s))]
+      items: [...entries.map(e => e.source), ...foundry.utils.deepClone(lores), ...gearItems.map(e => foundry.utils.deepClone(e.source))]
     });
     const expected = expectedGrants(actor, entriesById);
     if (sameGrants(expected, grants)) break;
@@ -157,29 +171,73 @@ export async function buildPreview(plan, { level = 1, name, img } = {}) {
   }
   lastGrants.set(level, grants);
 
-  markInactiveChoices(actor, choices);
+  markInactiveChoices(actor, [...choices, ...gearItems.flatMap(e => e.choices)]);
+  const lines = await gearLines(plan, level, gear.lines, gearItems, actor);
   previewData.set(actor, {
     level,
     choices,
     levelOneRanks: levelOneRanks ?? ranksOf(actor),
     grants: [...grants].map(([key, grant]) => ({ key, granter: grant.granter, uuid: grant.uuid, id: ctx.idFor(key) })),
-    gear: { lines: gear.lines, spent: gear.lines.reduce((sum, line) => sum + line.credits, 0) }
+    gear: { lines, spent: lines.reduce((sum, line) => sum + line.credits, 0) }
   });
   return actor;
 }
 
-/** The cart's item sources and prices. A line whose item no longer resolves adds nothing. */
-async function gearEntries(plan) {
+/**
+ * The cart's items, as entries whose ChoiceSets are not answered yet, and its lines with their
+ * prices. A line whose item no longer resolves adds nothing. `given` holds the line's own answers,
+ * which are never in the plan's `choices`: a cart may hold one item twice with two answers.
+ */
+async function gearEntries(plan, level) {
   const lines = plan.gear?.lines ?? [];
   const results = await Promise.all(lines.map(async (line, index) => {
     try {
       const [source, price] = await Promise.all([lineSource(line), priceLine(line)]);
-      return { source, line: { index, uuid: line.uuid, missing: false, ...price } };
+      const entry = { key: `gear:${index}`, index, step: "equipment", level, source, given: line.choices ?? {}, choices: [] };
+      return { entry, line: { index, uuid: line.uuid, missing: false, ...price, choices: [] } };
     } catch {
-      return { source: null, line: { index, uuid: line.uuid, missing: true, credits: 0, level: 0, name: "", rarity: "common", type: "", traits: [], hasChoice: false } };
+      return { entry: null, line: { index, uuid: line.uuid, missing: true, credits: 0, level: 0, name: "", rarity: "common", type: "", traits: [], choices: [] } };
     }
   }));
-  return { sources: results.map(r => r.source).filter(Boolean), lines: results.map(r => r.line) };
+  return { entries: results.map(r => r.entry).filter(Boolean), lines: results.map(r => r.line) };
+}
+
+/** Whether an item's source asks a choice when it is created. */
+const holdsChoice = source => (source.system.rules ?? []).some(rule => rule.key === "ChoiceSet");
+
+/** The cart's entries with their ChoiceSets answered, each a copy, on a character that holds `answered`. */
+async function answeredGear(ctx, entries, answered) {
+  const result = [];
+  for (const entry of entries) {
+    const copy = holdsChoice(entry.source) ? { ...entry, source: foundry.utils.deepClone(entry.source) } : entry;
+    if (copy !== entry) await answerChoices(ctx, copy, answered);
+    result.push(copy);
+  }
+  return result;
+}
+
+/**
+ * The cart's lines with what their items ask. The gear is written once the character stands at its
+ * start level, so its choices are read there whatever level the preview is of: a Solarian's "twin
+ * solar weapon" needs a feat that a level-1 preview does not hold.
+ */
+async function gearLines(plan, level, lines, entries, actor) {
+  const asking = entries.filter(entry => entry.choices.length);
+  if (!asking.length) return lines;
+  const start = startLevelOf(plan);
+  if (level !== start) return previewInfo(await buildPreview(plan, { level: start })).gear.lines;
+  const result = [...lines];
+  for (const { index, source, choices } of asking) {
+    result[index] = {
+      ...lines[index],
+      name: actor.items.get(source._id)?.name ?? lines[index].name,
+      choices: await Promise.all(choices.map(async choice => ({
+        flag: choice.flag, prompt: choice.prompt, status: choice.status, answer: choice.answer, label: choice.label, preset: !!choice.preset,
+        options: (await choiceOptions(choice)).map(({ value, label }) => ({ value, label }))
+      })))
+    };
+  }
+  return result;
 }
 
 /**
@@ -424,7 +482,9 @@ let rankCache = { key: null, ranks: null };
 async function baseRanks(plan) {
   const key = JSON.stringify({ ...plan, levels: { 1: plan.levels?.[1] ?? null } });
   if (rankCache.key !== key) {
-    const preview = await buildPreview(plan, { level: 1 });
+    // Without the cart, which gives no rank and may be read at the start level, whose preview needs
+    // these ranks.
+    const preview = await buildPreview({ ...plan, gear: null }, { level: 1 });
     rankCache = { key, ranks: ranksOf(preview) };
   }
   return rankCache.ranks;
@@ -468,7 +528,8 @@ async function answeredEntries(ctx, top, grants) {
  * Write the plan's answers into an entry's ChoiceSet rules, with what sf2e's ChoiceSet preCreate
  * would write alongside: the roll option's item slug and the adjusted name.
  * @param {object} ctx
- * @param {{key: string, step: string, level: number, source: object, grant?: object}} entry
+ * @param {{key: string, step: string, level: number, source: object, grant?: object, given?: object}} entry
+ *   `given` holds a cart line's own answers, by flag.
  * @param {object[]} others  The entries on the character when this one arrives.
  */
 async function answerChoices(ctx, entry, others) {
@@ -512,7 +573,13 @@ async function answerChoices(ctx, entry, others) {
     // whatever selection the granted item holds. Nobody is asked for it.
     const preset = preselected[flag];
     const isPreset = (preset !== undefined) && (preset !== null);
-    const answer = isPreset ? preset : ctx.plan.choices?.[key];
+    let answer = isPreset ? preset : entry.given ? entry.given[flag] : ctx.plan.choices?.[key];
+    if (entry.given && !isPreset) {
+      // As sf2e's own prompt does: the only option left is the answer, and nobody is asked. A cart
+      // line shows no choice then, so no answer could be stored for it.
+      const options = offeredAgain(await inflatedChoices(ctx, state, source, index, priorSelections));
+      if (options.length === 1) answer = options[0].value;
+    }
     choice.answer = answer;
     if (isPreset) choice.preset = true;
     if ((answer === undefined) || (answer === null)) {

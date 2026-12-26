@@ -41,7 +41,8 @@ async function sourceFor(uuid) {
 }
 
 /**
- * The source a cart line creates on the actor, and the preview adds to its items.
+ * The source a cart line creates on the actor, and the preview adds to its items. Its ChoiceSets are
+ * not answered: the options depend on the character (build/preview.js).
  * @param {{uuid: string, qty: number, grade: string|null, worn?: boolean}} line
  * @returns {Promise<object>}  A source with a fresh `_id`.
  */
@@ -60,7 +61,7 @@ export async function lineSource({ uuid, qty, grade, worn }) {
 /**
  * The price of a cart line as sf2e prepares it.
  * @param {{uuid: string, qty: number, grade: string|null}} line
- * @returns {Promise<{credits: number, level: number, rarity: string, name: string, type: string, traits: string[], hasChoice: boolean}>}
+ * @returns {Promise<{credits: number, level: number, rarity: string, name: string, type: string, traits: string[]}>}
  */
 export async function priceLine(line) {
   const source = await lineSource(line);
@@ -71,8 +72,7 @@ export async function priceLine(line) {
     rarity: item.rarity,
     name: item.name,
     type: item.type,
-    traits: [...(item.system.traits?.value ?? [])],
-    hasChoice: (source.system.rules ?? []).some(rule => rule.key === "ChoiceSet")
+    traits: [...(item.system.traits?.value ?? [])]
   };
 }
 

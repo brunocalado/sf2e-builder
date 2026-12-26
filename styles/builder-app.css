@@ -2074,11 +2074,11 @@
     }
   }
   /* Narrower still, the selects take a row of their own under the buttons and Worn moves up beside
-     the quantity. "Paid with" needs 179px for "Free · item level 14 slot", which armor's row only
+     the quantity. A choice's options ("Twin Solar Weapon") are as long. "Paid with" needs 179px for "Free · item level 14 slot", which armor's row only
      leaves from 392px of cart line; a lone grade needs 113px, which the row above leaves from
      233px. */
   @container gear-lines (width < 400px) {
-    .gear-controls:has(.gear-slot-select) {
+    .gear-controls:has(.gear-slot-select, .gear-choice) {
       grid-template-columns: 28px 20px 28px minmax(0, 1fr) 28px;
       grid-template-areas: "less qty more worn remove" "selects selects selects selects selects";
       > .sf-switch { justify-self: start; }

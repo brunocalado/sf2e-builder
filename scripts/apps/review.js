@@ -157,10 +157,16 @@ function gearRows(plan, preview) {
   const gear = previewInfo(preview)?.gear;
   if (!gear) return null;
   const { free } = gearBudget(plan, preview);
-  return gear.lines.filter(line => !line.missing).map(line => ({
-    label: (plan.gear.lines[line.index].qty > 1) ? `${line.name} ×${plan.gear.lines[line.index].qty}` : line.name,
-    value: free.has(line.index) ? t("Gear.Free", { level: free.get(line.index).level }) : t("Gear.Credits", { credits: creditsText(line.credits) })
-  }));
+  return gear.lines.filter(line => !line.missing).map(line => {
+    // sf2e puts most answers in the item's name; the others are added here.
+    const answers = line.choices.filter(choice => (choice.status === "ok") && (choice.options.length > 1) && !line.name.includes(choice.label)).map(choice => choice.label);
+    const name = answers.length ? `${line.name} (${answers.join(", ")})` : line.name;
+    const { qty } = plan.gear.lines[line.index];
+    return {
+      label: (qty > 1) ? `${name} ×${qty}` : name,
+      value: free.has(line.index) ? t("Gear.Free", { level: free.get(line.index).level }) : t("Gear.Credits", { credits: creditsText(line.credits) })
+    };
+  });
 }
 
 

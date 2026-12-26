@@ -667,7 +667,7 @@ function drone(plan, preview, catalogue, droneLevel) {
 
 /**
  * The cart fits the starting wealth, and every line can be created: its item still resolves, and
- * holds no ChoiceSet, whose prompt creating it would open. A line in a slot is of the slot's level or
+ * every ChoiceSet it holds is answered, or creating it would open the system's prompt. A line in a slot is of the slot's level or
  * lower; a consumable there is a warning, since GM Core leaves a new character's items to the GM and
  * the player. A line paid with credits keeps to the start level's cap. An empty cart is fine; what
  * is not spent is kept on a credstick, and an unused slot gives nothing.
@@ -685,7 +685,10 @@ function startingGear(plan, preview) {
       issue("pending", t("Gear.Missing"), target);
       continue;
     }
-    if (line.hasChoice) issue("pending", t("Gear.Choice", { item: line.name }), target);
+    for (const { status, options } of line.choices) {
+      if (["ok", "inactive"].includes(status)) continue;
+      issue("pending", t(options.length ? "Gear.Choice" : "Gear.ChoiceNone", { item: line.name }), target);
+    }
     const slot = free.get(line.index);
     if (slot) {
       if (!isPermanent(line)) issue("warning", t("Gear.SlotPermanent", { item: line.name }), target);
