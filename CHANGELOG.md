@@ -1,4 +1,4 @@
-# Unreleased
+# 0.0.1
 
 - [Added] Items that ask a choice (Solarian crystals, Dragon Gland, Energy Shielding, Pain Journal, Hook Claws) can be bought in the Equipment step, and the choice is made in the cart.
 - [Added] "Open item sheet" in an expanded gear row and in a spell's details shows the item's own numbers.
